@@ -7,7 +7,11 @@ const { kind } = Astro.props;
   <ellipse class="shadow" cx="80" cy="143" rx="58" ry="5" />
   {kind === "boots" && (
     <g>
-      <!-- a trail-marker post behind a pair of walking boots -->
+      <!-- walking boots at a trail marker, with bush behind -->
+      <path class="hill" d="M0 142 C20 112 52 104 80 112 C108 98 140 104 160 130 V142 Z" />
+      <g class="shrub"><circle cx="22" cy="116" r="16" /><circle cx="40" cy="108" r="14" /><circle cx="140" cy="112" r="15" /><circle cx="128" cy="104" r="12" /></g>
+      <path class="gum" d="M96 142 C98 120 94 100 88 86 M94 110 C100 98 108 92 114 84" />
+      <g class="shrub hi"><ellipse cx="86" cy="76" rx="18" ry="12" /><ellipse cx="114" cy="74" rx="16" ry="11" /><ellipse cx="100" cy="62" rx="16" ry="11" /></g>
       <rect class="post" x="112" y="40" width="7" height="102" rx="2" />
       <path class="marker" d="M115.5 30 L132 56 H99 Z" />
       <g class="boot">
@@ -69,25 +73,29 @@ const { kind } = Astro.props;
 <style>
   .art { width: 100%; height: auto; overflow: visible; }
   .shadow { fill: color-mix(in srgb, var(--ink) 14%, transparent); }
-  .post { fill: var(--bark); }
-  .marker { fill: var(--ochre); }
-  .boot path:first-child { fill: #8a5a34; }
-  .boot.back path:first-child { fill: #6e4527; }
-  .sole { fill: #2c2622; }
-  .lace { fill: none; stroke: #e9d8b8; stroke-width: 2.4; stroke-linecap: round; }
-  .wood { fill: #8a5a34; } .wood-top { fill: #6e4527; }
-  .badge { fill: var(--ochre); }
-  .stem { fill: none; stroke: #2c2622; stroke-width: 3; stroke-linecap: round; }
-  .mic { fill: #3a3f42; }
+  .hill { fill: color-mix(in srgb, var(--eucalypt) 35%, var(--paper)); }
+  .shrub circle, .shrub ellipse { fill: var(--eucalypt); }
+  .shrub.hi ellipse { fill: #6f9f74; }
+  .gum { fill: none; stroke: #d9cbb4; stroke-width: 5; stroke-linecap: round; }
+  .post { fill: #e9dcc4; stroke: #6d756f; stroke-width: 1.5; }
+  .marker { fill: #e08a2c; }
+  .boot path:first-child { fill: #d27a35; }
+  .boot.back path:first-child { fill: #b8642a; }
+  .sole { fill: #2f3b3f; }
+  .lace { fill: none; stroke: #fff4e2; stroke-width: 2.4; stroke-linecap: round; }
+  .wood { fill: #3f6f86; } .wood-top { fill: #2f566a; }
+  .badge { fill: #f2b632; }
+  .stem { fill: none; stroke: #2f3b3f; stroke-width: 3; stroke-linecap: round; }
+  .mic { fill: #2f3b3f; }
   .bubble { fill: var(--paper); stroke: var(--eucalypt-deep); stroke-width: 2.5; stroke-linejoin: round; }
   .bubble-text { fill: none; stroke: var(--eucalypt); stroke-width: 3; stroke-linecap: round; }
-  .bed { fill: #8a5a34; } .soil { fill: #4a3424; }
+  .bed { fill: #e0a35c; } .soil { fill: #6b4a32; }
   .sprout path { fill: none; stroke: var(--eucalypt); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  .can path:first-child { fill: #4f7f8a; }
-  .spout, .handle { fill: none; stroke: #4f7f8a; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .can path:first-child { fill: #3f8ea0; }
+  .spout, .handle { fill: none; stroke: #3f8ea0; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
   .drops circle { fill: #7fb3c4; }
-  .leg, .aerial { fill: none; stroke: #2c2622; stroke-width: 3.5; stroke-linecap: round; }
-  .tv { fill: #2c2622; }
+  .leg, .aerial { fill: none; stroke: #2f3b3f; stroke-width: 3.5; stroke-linecap: round; }
+  .tv { fill: #2f3b3f; }
   .pitch { fill: #4f8a69; }
   .lines { fill: none; stroke: rgba(255,255,255,0.7); stroke-width: 1.8; }
   .ball { fill: #fff; }

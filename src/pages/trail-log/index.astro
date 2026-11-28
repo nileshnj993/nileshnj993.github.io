@@ -41,6 +41,7 @@ const icons: Record<string, string> = {
         <button type="button" data-filter={k} aria-pressed={k === "all" ? "true" : "false"}>{label}</button>
       ))}
     </div>
+    <div class="log-grid">
     {years.length > 0 && (
       <aside class="register" aria-label="My walking, by year" hidden>
         {years.map((y, i) => (
@@ -85,11 +86,14 @@ const icons: Record<string, string> = {
         ))}
       </aside>
     )}
-    <ol class="posts">
-      {posts.map((p) => <li data-track={p.data.track}><PostCard post={p} /></li>)}
-    </ol>
-    <p class="empty muted" hidden>Nothing on this track yet. Soon.</p>
-    <p class="rss muted"><a href="/rss.xml">Follow along with RSS</a></p>
+      <div class="log-main">
+        <ol class="posts">
+          {posts.map((p) => <li data-track={p.data.track}><PostCard post={p} /></li>)}
+        </ol>
+        <p class="empty muted" hidden>Nothing on this track yet. Soon.</p>
+        <p class="rss muted"><a href="/rss.xml">Follow along with RSS</a></p>
+      </div>
+    </div>
   </section>
 </BaseLayout>
 
@@ -132,13 +136,13 @@ const icons: Record<string, string> = {
   /* A trail-register ticket: perforated stub of personal bests, inked like stamps */
   .register {
     --edge: color-mix(in srgb, var(--granite) 55%, transparent);
-    position: relative; max-width: 800px; margin: 4px 0 26px;
+    position: relative; margin: 0;
     background:
       repeating-linear-gradient(0deg, transparent 0 27px, color-mix(in srgb, var(--eucalypt) 9%, transparent) 27px 28px),
       color-mix(in srgb, var(--paper-2) 92%, var(--paper));
     border: 1.5px solid var(--edge); border-radius: 6px;
     box-shadow: 0 10px 24px -16px rgba(0,0,0,0.4);
-    transform: rotate(-0.4deg);
+    transform: rotate(0.8deg);
   }
   .register[hidden], .reg-year[hidden] { display: none; }
   .reg-year { display: grid; }
@@ -198,6 +202,24 @@ const icons: Record<string, string> = {
   }
   .filters button:hover { border-color: var(--eucalypt); }
   .filters button[aria-pressed="true"] { background: var(--eucalypt-deep); border-color: var(--eucalypt-deep); color: var(--paper); }
-  .posts { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; max-width: 800px; }
+  .posts { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .log-grid { display: grid; grid-template-columns: minmax(0, 800px); gap: 20px 36px; align-items: start; }
+  .log-main { grid-row: 2; }
+  @media (min-width: 940px) {
+    .log-grid { grid-template-columns: minmax(0, 1fr) 320px; }
+    .log-main { grid-row: 1; grid-column: 1; }
+    .register { grid-column: 2; grid-row: 1; position: sticky; top: 24px; margin: 0; }
+    .register .reg-totals { grid-template-columns: 1fr 1fr; }
+    .register .reg-totals > div { padding: 0 0 0 14px; }
+    .register .reg-totals > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .register .reg-stamps { padding: 14px 10px 16px; justify-content: center; }
+    .register .reg-stamps .reg-kicker { writing-mode: horizontal-tb; transform: none; width: 100%; text-align: center; }
+    .register .reg-stamps ul { justify-content: center; gap: 4px; }
+    .register .stamp { width: 90px; height: 90px; }
+    .register .stamp strong { font-size: 0.86rem; }
+    .register .stamp span { font-size: 0.52rem; max-width: 62px; }
+    .register .reg-totals dd:not(.note) { font-size: 1.35rem; white-space: normal; }
+    .register .reg-main { padding: 18px 18px 16px; }
+  }
   .rss { padding-block: 28px 56px; font-size: 0.95rem; }
 </style>
