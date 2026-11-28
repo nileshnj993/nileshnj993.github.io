@@ -1,7 +1,7 @@
 ---
 title: Watching sport
 teaser: Usually while second-guessing the tactics.
-plant: grasstree
+picture: tv
 order: 4
 ---
 

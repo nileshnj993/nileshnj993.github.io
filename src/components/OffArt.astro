@@ -1,0 +1,97 @@
+---
+// Small flat illustrations for "Off the trail", drawn in a 160×150 box with the ground at y=142.
+interface Props { kind: string }
+const { kind } = Astro.props;
+---
+<svg class={`art art-${kind}`} viewBox="0 0 160 150" aria-hidden="true">
+  <ellipse class="shadow" cx="80" cy="143" rx="58" ry="5" />
+  {kind === "boots" && (
+    <g>
+      <!-- a trail-marker post behind a pair of walking boots -->
+      <rect class="post" x="112" y="40" width="7" height="102" rx="2" />
+      <path class="marker" d="M115.5 30 L132 56 H99 Z" />
+      <g class="boot">
+        <path d="M30 140 V96 c0-6 4-10 10-10 h16 c4 0 6 3 6 6 v22 l20 10 c6 3 9 7 9 12 v4 z" />
+        <path class="sole" d="M28 140 h65 v-6 H28 z" />
+        <path class="lace" d="M48 96 h12 M48 104 h12 M50 112 h12" />
+      </g>
+      <g class="boot back">
+        <path d="M64 140 V102 c0-5 3-8 8-8 h13 c3 0 5 2 5 5 v18 l16 8 c5 2 7 6 7 10 v5 z" />
+        <path class="sole" d="M62 140 h52 v-5 H62 z" />
+      </g>
+    </g>
+  )}
+  {kind === "lectern" && (
+    <g>
+      <!-- a lectern, a microphone and a speech bubble -->
+      <path class="wood" d="M52 70 h56 l-8 72 H60 z" />
+      <path class="wood-top" d="M44 62 h72 l-6 12 H50 z" />
+      <rect class="badge" x="70" y="88" width="20" height="20" rx="10" />
+      <path class="stem" d="M94 62 C96 46 104 38 112 34" />
+      <rect class="mic" x="108" y="24" width="10" height="16" rx="5" transform="rotate(35 113 32)" />
+      <path class="bubble" d="M24 18 h56 a10 10 0 0 1 10 10 v14 a10 10 0 0 1 -10 10 H44 l-10 10 v-10 h-10 a10 10 0 0 1 -10 -10 V28 a10 10 0 0 1 10 -10 z" />
+      <path class="bubble-text" d="M28 31 h40 M28 40 h28" />
+    </g>
+  )}
+  {kind === "garden" && (
+    <g>
+      <!-- a raised bed of seedlings and a watering can -->
+      <rect class="bed" x="14" y="108" width="98" height="34" rx="3" />
+      <path class="soil" d="M18 110 h90 v6 H18 z" />
+      <g class="sprout">
+        <path d="M34 108 V92 M34 98 c-8 -2 -10 -8 -10 -12 c6 0 10 4 10 12 M34 96 c6 -6 12 -6 14 -4 c-2 6 -8 8 -14 6" />
+        <path d="M62 108 V86 M62 94 c-9 -2 -12 -10 -11 -14 c7 0 11 5 11 14 M62 92 c7 -7 14 -7 16 -4 c-3 7 -9 8 -16 6" />
+        <path d="M90 108 V94 M90 100 c-7 -2 -9 -7 -9 -10 c5 0 9 4 9 10 M90 98 c5 -5 10 -5 12 -3 c-2 5 -7 6 -12 5" />
+      </g>
+      <g class="can">
+        <path d="M112 142 V108 c0-4 3-6 6-6 h22 c3 0 6 2 6 6 v34 z" />
+        <path class="spout" d="M114 114 L92 94 L88 98" />
+        <path class="handle" d="M140 110 c10 0 12 16 2 20" />
+      </g>
+      <g class="drops"><circle cx="84" cy="80" r="2.2" /><circle cx="78" cy="86" r="2" /><circle cx="88" cy="88" r="1.8" /></g>
+    </g>
+  )}
+  {kind === "tv" && (
+    <g>
+      <!-- a telly showing a match, on a little stand -->
+      <path class="leg" d="M58 128 L50 142 M102 128 L110 142" />
+      <rect class="tv" x="20" y="42" width="120" height="86" rx="10" />
+      <rect class="pitch" x="30" y="52" width="100" height="66" rx="4" />
+      <path class="lines" d="M80 52 V118 M30 85 h100" />
+      <circle class="lines" cx="80" cy="85" r="12" />
+      <circle class="ball" cx="104" cy="74" r="5" />
+      <path class="aerial" d="M80 42 L62 18 M80 42 L100 16" />
+      <rect class="score" x="34" y="56" width="30" height="10" rx="2" />
+    </g>
+  )}
+</svg>
+
+<style>
+  .art { width: 100%; height: auto; overflow: visible; }
+  .shadow { fill: color-mix(in srgb, var(--ink) 14%, transparent); }
+  .post { fill: var(--bark); }
+  .marker { fill: var(--ochre); }
+  .boot path:first-child { fill: #8a5a34; }
+  .boot.back path:first-child { fill: #6e4527; }
+  .sole { fill: #2c2622; }
+  .lace { fill: none; stroke: #e9d8b8; stroke-width: 2.4; stroke-linecap: round; }
+  .wood { fill: #8a5a34; } .wood-top { fill: #6e4527; }
+  .badge { fill: var(--ochre); }
+  .stem { fill: none; stroke: #2c2622; stroke-width: 3; stroke-linecap: round; }
+  .mic { fill: #3a3f42; }
+  .bubble { fill: var(--paper); stroke: var(--eucalypt-deep); stroke-width: 2.5; stroke-linejoin: round; }
+  .bubble-text { fill: none; stroke: var(--eucalypt); stroke-width: 3; stroke-linecap: round; }
+  .bed { fill: #8a5a34; } .soil { fill: #4a3424; }
+  .sprout path { fill: none; stroke: var(--eucalypt); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .can path:first-child { fill: #4f7f8a; }
+  .spout, .handle { fill: none; stroke: #4f7f8a; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .drops circle { fill: #7fb3c4; }
+  .leg, .aerial { fill: none; stroke: #2c2622; stroke-width: 3.5; stroke-linecap: round; }
+  .tv { fill: #2c2622; }
+  .pitch { fill: #4f8a69; }
+  .lines { fill: none; stroke: rgba(255,255,255,0.7); stroke-width: 1.8; }
+  .ball { fill: #fff; }
+  .score { fill: rgba(255,255,255,0.85); }
+  :root[data-theme="dark"] .tv, :root[data-theme="dark"] .sole { fill: #0f1314; }
+  :root[data-theme="dark"] .leg, :root[data-theme="dark"] .aerial, :root[data-theme="dark"] .stem { stroke: #a99a86; }
+</style>

@@ -8,7 +8,7 @@ const offTrail = defineCollection({
     title: z.string(),
     teaser: z.string(),
     order: z.number().default(99),
-    plant: z.enum(["gum", "wattle", "grasstree", "saltbush", "banksia"]).optional(),
+    picture: z.enum(["boots", "lectern", "garden", "tv"]).optional(),
   }),
 });
 

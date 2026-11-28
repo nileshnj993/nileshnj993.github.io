@@ -84,6 +84,7 @@ Each dropdown under *Off the trail* on the About page is a file in `src/content/
 title: Community gardens
 teaser: The one line shown before it's opened.
 order: 3          # position in the list
+picture: garden   # boots, lectern, garden or tv (optional)
 ---
 
 Write as much as you like here, in Markdown: paragraphs, lists, links, headings.
