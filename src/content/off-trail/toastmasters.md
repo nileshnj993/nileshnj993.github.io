@@ -1,6 +1,7 @@
 ---
 title: Toastmasters
 teaser: Three years with the Travelators club in Bangalore.
+plant: wattle
 order: 2
 ---
 

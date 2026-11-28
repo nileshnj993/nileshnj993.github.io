@@ -1,6 +1,7 @@
 ---
 title: Bushwalking
 teaser: Most weekends, somewhere around Melbourne.
+plant: gum
 order: 1
 ---
 

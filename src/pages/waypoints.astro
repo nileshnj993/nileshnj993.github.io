@@ -118,7 +118,7 @@ const sideTrails = await Promise.all(
             {s.hasMore ? (
               <button type="button" class="note" popovertarget={`st-${s.id}`}>
                 <strong>{s.name}</strong><span>{s.teaser}</span>
-                <span class="more">Take the detour <span aria-hidden="true">→</span></span>
+                <span class="more">Read more <span aria-hidden="true">→</span></span>
               </button>
             ) : (
               <div class="note"><strong>{s.name}</strong><span>{s.teaser}</span></div>

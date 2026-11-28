@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection, render } from "astro:content";
+import Bush from "../components/Bush.astro";
 
 // The career, as a waymarked trail. Oldest first: you walk it from the trailhead to "you are here".
 const markers = [
@@ -86,19 +87,24 @@ const offTrail = await Promise.all(
 
   <section class="wrap" aria-labelledby="off-h">
     <h2 id="off-h">Off the trail</h2>
-    <ul class="off">
-      {offTrail.map((o) => (
-        <li>
-          <details>
-            <summary>
-              <span class="off-head">
-                <strong>{o.title}</strong>
-                <span>{o.teaser}</span>
-              </span>
-              <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg></span>
-            </summary>
-            <div class="off-body"><o.Content /></div>
-          </details>
+    <p class="muted">A few things that grow alongside the work. Pick a bush.</p>
+    <ul class="grove">
+      {offTrail.map((o, i) => (
+        <li style={`--tilt:${[-3, 2.5, -1.5, 3][i % 4]}deg; --lift:${[0, 18, 6, 22][i % 4]}px`}>
+          <button type="button" class="plant" popovertarget={`ot-${o.id}`}>
+            <Bush kind={o.plant ?? ["gum", "wattle", "saltbush", "grasstree", "banksia"][i % 5]} />
+            <span class="tag">
+              <span class="tack" aria-hidden="true"></span>
+              <strong>{o.title}</strong>
+              <span>{o.teaser}</span>
+            </span>
+          </button>
+          <div class="note-pop" id={`ot-${o.id}`} popover>
+            <span class="tack" aria-hidden="true"></span>
+            <button type="button" class="close" popovertarget={`ot-${o.id}`} popovertargetaction="hide" aria-label="Close note">×</button>
+            <h3>{o.title}</h3>
+            <div class="pop-body"><o.Content /></div>
+          </div>
         </li>
       ))}
     </ul>
@@ -163,34 +169,40 @@ const offTrail = await Promise.all(
   .where { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ochre); margin-bottom: 0.3em; }
 
   /* ---- off the trail ---- */
-  .off { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; max-width: 760px; }
-  .off details {
-    border-radius: var(--radius);
-    border: 1.5px solid color-mix(in srgb, var(--granite) 40%, transparent);
-    border-left: 4px solid var(--eucalypt);
-    background: color-mix(in srgb, var(--paper) 90%, transparent);
-    transition: border-color 160ms ease;
+  .grove { list-style: none; padding: 0 0 28px; margin: 20px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 28px 24px; max-width: 860px; }
+  .grove li { transform: translateY(var(--lift)); }
+  .plant { all: unset; box-sizing: border-box; cursor: pointer; display: grid; justify-items: center; width: 100%; }
+  .plant :global(.bush) { max-width: 170px; transition: transform 220ms ease; transform-origin: 50% 95%; }
+  .plant:hover :global(.bush), .plant:focus-visible :global(.bush) { transform: rotate(-2deg) scale(1.03); }
+  .plant:focus-visible .tag { outline: 3px solid var(--eucalypt); outline-offset: 3px; }
+  .tag {
+    position: relative; margin-top: -12px; width: min(100%, 190px); display: grid; gap: 2px; text-align: left;
+    padding: 14px 14px 12px; background: var(--paper); color: var(--ink-soft); font-size: 0.88rem; line-height: 1.35;
+    border: 1px solid color-mix(in srgb, var(--granite) 50%, transparent); box-shadow: 0 6px 14px -8px rgba(0,0,0,0.35);
+    transform: rotate(var(--tilt)); transition: transform 200ms ease;
   }
-  .off details:hover, .off details[open] { border-color: var(--eucalypt); }
-  .off summary {
-    list-style: none; cursor: pointer;
-    display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    padding: 12px 14px 12px 18px;
+  .plant:hover .tag { transform: rotate(0deg) translateY(-2px); }
+  .tag strong { font-family: var(--font-serif); font-size: 1.02rem; color: var(--ink); }
+  .tack { position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #e9a35e, var(--ochre) 60%, #7a4417); box-shadow: 0 2px 3px rgba(0,0,0,0.3); }
+  .note-pop {
+    width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 64px); margin: auto; padding: 28px 28px 24px;
+    border: 1px solid color-mix(in srgb, var(--granite) 50%, transparent); background: var(--paper); color: var(--ink);
+    box-shadow: 0 24px 48px -16px rgba(0,0,0,0.45); transform: rotate(-0.6deg); overflow: visible;
   }
-  .off summary::-webkit-details-marker { display: none; }
-  .off-head { display: grid; gap: 1px; min-width: 0; }
-  .off-head strong { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; }
-  .off-head span { color: var(--ink-soft); }
-  .chev {
-    flex: none; width: 34px; height: 34px; border-radius: 50%;
-    display: grid; place-items: center;
-    border: 1.5px solid var(--granite); color: var(--ink);
-    transition: transform 200ms ease, background-color 160ms ease;
+  .note-pop::backdrop { background: rgba(20, 24, 26, 0.45); }
+  .note-pop .tack { top: -8px; }
+  .note-pop h3 { margin: 0 40px 10px 0; font-size: 1.4rem; }
+  .pop-body { color: var(--ink-soft); }
+  .pop-body :global(p:last-child) { margin-bottom: 0; }
+  .close { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+    border: 1px solid color-mix(in srgb, var(--granite) 60%, transparent); background: var(--paper-2); color: var(--ink); font-size: 1.3rem; line-height: 1; }
+  @media (max-width: 520px) {
+    .grove { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+    .grove li { transform: translateY(calc(var(--lift) / 2)); }
+    .tag { padding: 12px 10px 10px; font-size: 0.82rem; }
   }
-  .chev svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .off summary:hover .chev { background: var(--paper-2); }
-  .off details[open] .chev { transform: rotate(180deg); }
-  .off-body { padding: 0 18px 6px; max-width: 64ch; }
+  @media (prefers-reduced-motion: reduce) { .plant :global(.bush), .tag { transition: none; } }
 
   .resume { padding-block: 32px 56px; }
   .resume a { font-weight: 600; }

@@ -1,6 +1,7 @@
 ---
 title: Community gardens
 teaser: Weeding, composting and general upkeep.
+plant: saltbush
 order: 3
 ---
 

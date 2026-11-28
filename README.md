@@ -114,6 +114,6 @@ links:
     url: https://github.com/...
 ---
 
-Anything written here (or any links above) gives the note a "Take the detour" link
+Anything written here (or any links above) gives the note a "Read more" link
 that opens it up larger, with room for as much as you like.
 ```
