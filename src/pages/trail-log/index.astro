@@ -204,10 +204,10 @@ const icons: Record<string, string> = {
   .filters button:hover { border-color: var(--eucalypt); }
   .filters button[aria-pressed="true"] { background: var(--eucalypt-deep); border-color: var(--eucalypt-deep); color: var(--paper); }
   .posts { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-  .log-grid { display: grid; grid-template-columns: minmax(0, 800px); gap: 20px 36px; align-items: start; }
+  .log-grid { display: grid; grid-template-columns: minmax(0, 800px); gap: 20px clamp(20px, 3vw, 36px); align-items: start; }
   .log-main { grid-row: 2; }
-  @media (min-width: 940px) {
-    .log-grid { grid-template-columns: minmax(0, 1fr) 320px; }
+  @media (min-width: 720px) {
+    .log-grid { grid-template-columns: minmax(0, 1fr) clamp(260px, 30vw, 320px); }
     .log-main { grid-row: 1; grid-column: 1; }
     .register { grid-column: 2; grid-row: 1; position: sticky; top: 24px; margin: 0; }
     .register .reg-totals { grid-template-columns: 1fr 1fr; }
