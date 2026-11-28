@@ -7,14 +7,15 @@ const posts = await getPosts();
 const filters = [["all", "Everything"], ...Object.entries(TRACKS).map(([k, v]) => [k, v.label])] as const;
 import at from "../../data/alltrails.json";
 const fmt = (n: number) => n.toLocaleString("en-AU", { maximumFractionDigits: 1 });
-const totals = [
-  at.distanceKm != null && { label: "Walked", value: `${fmt(at.distanceKm)} km` },
-  at.elevationM != null && { label: "Climbed", value: `${fmt(at.elevationM)} m` },
-  at.completed != null && { label: "Walks", value: String(at.completed) },
-  at.movingTime && { label: "On the move", value: at.movingTime },
+type Year = (typeof at.years)[number];
+const totalsFor = (y: Year) => [
+  y.distanceKm != null && { label: "Walked", value: `${fmt(y.distanceKm)} km` },
+  y.elevationM != null && { label: "Climbed", value: `${fmt(y.elevationM)} m` },
+  y.completed != null && { label: "Walks", value: String(y.completed) },
+  y.movingTime && { label: "On the move", value: y.movingTime },
 ].filter(Boolean) as { label: string; value: string }[];
-const monthMax = Math.max(1, ...at.months.map((m) => m ?? 0));
-const MONTHS = "JFMAMJJASOND";
+const years = [...at.years].sort((a, b) => a.year - b.year);
+const latest = years.length - 1;
 const icons: Record<string, string> = {
   path: "M5 19c3-1 3-5 7-6s5-4 7-8",
   peak: "M3 19l6-10 4 6 2-3 6 7zM9 9V4l3 1-3 1",
@@ -36,41 +37,48 @@ const icons: Record<string, string> = {
         <button type="button" data-filter={k} aria-pressed={k === "all" ? "true" : "false"}>{label}</button>
       ))}
     </div>
-    {totals.length > 0 && (
-      <aside class="register" aria-label={`My walking in ${at.year}`} hidden>
-        <div class="reg-main">
-          <p class="reg-kicker">Trail register · {at.year}</p>
-          <dl class="reg-totals">
-            {totals.map((t) => <div><dt>{t.label}</dt><dd>{t.value}</dd></div>)}
-          </dl>
-          {at.months.some((m) => m) && (
-            <div class="reg-months" role="img" aria-label="Kilometres walked each month">
-              {at.months.map((m, i) => (
-                <span class:list={["bar", { empty: !m }]} style={`--h:${((m ?? 0) / monthMax) * 100}%`} title={m ? `${m} km` : undefined}>
-                  <i></i><b>{MONTHS[i]}</b>
-                </span>
-              ))}
+    {years.length > 0 && (
+      <aside class="register" aria-label="My walking, by year" hidden>
+        {years.map((y, i) => (
+          <div class="reg-year" data-year={y.year} hidden={i !== latest}>
+            <div class="reg-main">
+              <div class="reg-top">
+                <p class="reg-kicker">Trail register · <span class="reg-yr">{y.year}</span></p>
+                {years.length > 1 && (
+                  <div class="reg-nav">
+                    <button type="button" data-step="-1" aria-label={`Show ${years[i - 1]?.year ?? ""}`} disabled={i === 0}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+                    </button>
+                    <button type="button" data-step="1" aria-label={`Show ${years[i + 1]?.year ?? ""}`} disabled={i === latest}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                    </button>
+                  </div>
+                )}
+              </div>
+              <dl class="reg-totals">
+                {totalsFor(y).map((t) => <div><dt>{t.label}</dt><dd>{t.value}</dd></div>)}
+              </dl>
+              <p class="reg-foot">
+                {at.profileUrl && <a href={at.profileUrl}>Follow along on AllTrails <span aria-hidden="true">→</span></a>}
+                {y.updated && i === latest && <span class="muted">Updated {y.updated}</span>}
+              </p>
             </div>
-          )}
-          <p class="reg-foot">
-            {at.profileUrl && <a href={at.profileUrl}>Follow along on AllTrails <span aria-hidden="true">→</span></a>}
-            {at.updated && <span class="muted">Updated {at.updated}</span>}
-          </p>
-        </div>
-        {at.bests.length > 0 && (
-          <div class="reg-stamps" aria-label="Personal bests">
-            <p class="reg-kicker">Personal bests</p>
-            <ul>
-              {at.bests.map((b, i) => (
-                <li class="stamp" style={`--r:${[-8, 6, -3, 9][i % 4]}deg`}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[b.icon] ?? icons.path} /></svg>
-                  <strong>{b.value}</strong>
-                  <span>{b.label}</span>
-                </li>
-              ))}
-            </ul>
+            {y.bests.length > 0 && (
+              <div class="reg-stamps" aria-label={`Personal bests in ${y.year}`}>
+                <p class="reg-kicker">Personal bests</p>
+                <ul>
+                  {y.bests.map((b, j) => (
+                    <li class="stamp" style={`--r:${[-8, 6, -3, 9][j % 4]}deg`}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[b.icon] ?? icons.path} /></svg>
+                      <strong>{b.value}</strong>
+                      <span>{b.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
-        )}
+        ))}
       </aside>
     )}
     <ol class="posts">
@@ -100,6 +108,16 @@ const icons: Record<string, string> = {
     if (t === "all") url.searchParams.delete("track"); else url.searchParams.set("track", t);
     history.replaceState(null, "", url);
   }));
+  // year arrows on the trail register
+  const yearCards = [...document.querySelectorAll<HTMLElement>(".reg-year")];
+  yearCards.forEach((card, i) => card.querySelectorAll<HTMLButtonElement>(".reg-nav button").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const next = yearCards[i + Number(btn.dataset.step)];
+      if (!next) return;
+      card.hidden = true; next.hidden = false;
+      next.querySelector<HTMLButtonElement>(`.reg-nav button[data-step="${btn.dataset.step}"]:not([disabled])`)?.focus()
+        ?? next.querySelector<HTMLButtonElement>(".reg-nav button:not([disabled])")?.focus();
+    })));
   const initial = new URLSearchParams(location.search).get("track");
   if (initial && [...buttons].some((b) => b.dataset.filter === initial)) apply(initial);
 </script>
@@ -111,7 +129,6 @@ const icons: Record<string, string> = {
   .register {
     --edge: color-mix(in srgb, var(--granite) 55%, transparent);
     position: relative; max-width: 800px; margin: 4px 0 26px;
-    display: grid; grid-template-columns: minmax(0, 1fr) 260px;
     background:
       repeating-linear-gradient(0deg, transparent 0 27px, color-mix(in srgb, var(--eucalypt) 9%, transparent) 27px 28px),
       color-mix(in srgb, var(--paper-2) 92%, var(--paper));
@@ -119,17 +136,20 @@ const icons: Record<string, string> = {
     box-shadow: 0 10px 24px -16px rgba(0,0,0,0.4);
     transform: rotate(-0.4deg);
   }
-  .register[hidden] { display: none; }
-  .reg-main { padding: 20px 24px 18px; display: grid; gap: 14px; }
+  .register[hidden], .reg-year[hidden] { display: none; }
+  .reg-year { display: grid; grid-template-columns: minmax(0, 1fr) 260px; }
+  .reg-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .reg-nav { display: flex; gap: 6px; }
+  .reg-nav button { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+    border: 1.5px solid var(--edge); background: var(--paper); color: var(--ink); }
+  .reg-nav button:hover:not([disabled]) { border-color: var(--eucalypt); color: var(--eucalypt-deep); }
+  .reg-nav button[disabled] { opacity: 0.35; cursor: default; }
+  .reg-nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .reg-main { padding: 20px 24px 18px; display: grid; gap: 18px; align-content: space-between; }
   .reg-kicker { margin: 0; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ochre); font-weight: 700; }
-  .reg-totals { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px 18px; }
+  .reg-totals { margin: 0; display: flex; flex-wrap: wrap; gap: 14px 32px; }
   .reg-totals dt { font-size: 0.82rem; color: var(--ink-soft); }
-  .reg-totals dd { margin: 0; font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.4rem, 3vw, 1.8rem); line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--eucalypt-deep); }
-  .reg-months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; height: 64px; align-items: end; }
-  .bar { display: grid; grid-template-rows: 1fr auto; height: 100%; gap: 3px; text-align: center; }
-  .bar i { align-self: end; height: max(var(--h), 3px); border-radius: 3px 3px 1px 1px; background: color-mix(in srgb, var(--eucalypt) 70%, transparent); }
-  .bar.empty i { background: color-mix(in srgb, var(--granite) 35%, transparent); }
-  .bar b { font-weight: 600; font-size: 0.68rem; color: var(--ink-soft); }
+  .reg-totals dd { margin: 0; font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.4rem, 3vw, 1.8rem); line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--eucalypt-deep); }
   .reg-foot { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; font-size: 0.9rem; }
   .reg-foot a { font-weight: 700; }
   .reg-stamps { position: relative; padding: 20px 20px 18px 24px; border-left: 2px dashed var(--edge); display: grid; gap: 10px; align-content: start; }
@@ -149,7 +169,8 @@ const icons: Record<string, string> = {
   .stamp strong { font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.1; }
   .stamp span { font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; max-width: 80px; line-height: 1.15; }
   @media (max-width: 680px) {
-    .register { grid-template-columns: 1fr; transform: none; }
+    .register { transform: none; }
+    .reg-year { grid-template-columns: 1fr; }
     .reg-stamps { border-left: 0; border-top: 2px dashed var(--edge); padding: 18px 16px; }
     .reg-stamps::before, .reg-stamps::after { display: none; }
     .reg-main { padding: 18px 18px 16px; }

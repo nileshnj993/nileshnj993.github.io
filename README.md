@@ -97,7 +97,7 @@ Write as much as you like here, in Markdown: paragraphs, lists, links, headings.
 
 The *Trail register* card only shows when the Bushwalks filter is picked. Its numbers live in
 `src/data/alltrails.json`: copy them from your AllTrails profile (Stats → Year) now and then.
-`months` is kilometres per month, January to December. `bests` are the personal bests shown as
+Each year is its own entry in `years`; add a new one at the end and arrows appear to move between years. `bests` are the personal bests shown as
 stamps; `icon` can be `path`, `peak` or `streak`. Leave a value as `null` (or a list empty) to hide it.
 
 ## Side trails (Waypoints page)
@@ -114,6 +114,6 @@ links:
     url: https://github.com/...
 ---
 
-Anything written here (or any links above) gives the note a "Read the note" button
+Anything written here (or any links above) gives the note a "Take the detour" link
 that opens it up larger, with room for as much as you like.
 ```
