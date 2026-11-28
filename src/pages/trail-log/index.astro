@@ -4,7 +4,8 @@ import PostCard from "../../components/PostCard.astro";
 import { getPosts, TRACKS } from "../../lib/posts";
 
 const posts = await getPosts();
-const filters = [["all", "Everything"], ...Object.entries(TRACKS).map(([k, v]) => [k, v.label])] as const;
+const DEFAULT = "bushwalks";
+const filters = (["bushwalks", "ai", "off-track"] as const).map((k) => [k, TRACKS[k].short] as const);
 import at from "../../data/alltrails.json";
 const fmt = (n: number) => n.toLocaleString("en-AU", { maximumFractionDigits: 1 });
 type Year = (typeof at.years)[number];
@@ -31,19 +32,19 @@ const icons: Record<string, string> = {
     <p class="eyebrow">Writing</p>
     <h1>Trail Log</h1>
     <p class="prose lead">
-      Thoughts on AI, write-ups of walks around Melbourne, and the odd detour. Pick a track, or read the lot.
+      Thoughts on AI, write-ups of walks around Melbourne, and the odd detour.
     </p>
   </section>
 
   <section class="wrap">
     <div class="filters" role="group" aria-label="Filter by track">
       {filters.map(([k, label]) => (
-        <button type="button" data-filter={k} aria-pressed={k === "all" ? "true" : "false"}>{label}</button>
+        <button type="button" data-filter={k} aria-pressed={k === DEFAULT ? "true" : "false"}>{label}</button>
       ))}
     </div>
     <div class="log-grid">
     {years.length > 0 && (
-      <aside class="register" aria-label="My walking, by year" hidden>
+      <aside class="register" aria-label="My walking, by year">
         {years.map((y, i) => (
           <div class="reg-year" data-year={y.year} hidden={i !== latest}>
             <div class="reg-main">
@@ -88,7 +89,7 @@ const icons: Record<string, string> = {
     )}
       <div class="log-main">
         <ol class="posts">
-          {posts.map((p) => <li data-track={p.data.track}><PostCard post={p} /></li>)}
+          {posts.map((p) => <li data-track={p.data.track} hidden={p.data.track !== DEFAULT}><PostCard post={p} /></li>)}
         </ol>
         <p class="empty muted" hidden>Nothing on this track yet. Soon.</p>
         <p class="rss muted"><a href="/rss.xml">Follow along with RSS</a></p>
@@ -103,17 +104,17 @@ const icons: Record<string, string> = {
   const empty = document.querySelector<HTMLElement>(".empty");
   function apply(track: string) {
     let shown = 0;
-    items.forEach((li) => { const on = track === "all" || li.dataset.track === track; li.hidden = !on; if (on) shown++; });
+    items.forEach((li) => { const on = li.dataset.track === track; li.hidden = !on; if (on) shown++; });
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === track)));
     if (empty) empty.hidden = shown > 0;
     const reg = document.querySelector<HTMLElement>(".register");
     if (reg) reg.hidden = track !== "bushwalks";
   }
   buttons.forEach((b) => b.addEventListener("click", () => {
-    const t = b.dataset.filter || "all";
+    const t = b.dataset.filter || "bushwalks";
     apply(t);
     const url = new URL(location.href);
-    if (t === "all") url.searchParams.delete("track"); else url.searchParams.set("track", t);
+    if (t === "bushwalks") url.searchParams.delete("track"); else url.searchParams.set("track", t);
     history.replaceState(null, "", url);
   }));
   // year arrows on the trail register
