@@ -92,3 +92,10 @@ Write as much as you like here, in Markdown: paragraphs, lists, links, headings.
 ## Feed
 
 `/rss.xml` lists every published post (drafts are left out).
+
+## AllTrails stats (Trail Log → Bushwalks)
+
+The *Boots on the ground* box only shows when the Bushwalks filter is picked. Until you fill in
+`src/data/alltrails.json`, it counts the walks written up on this site. To show your AllTrails
+totals and badges instead, copy them from your AllTrails profile into that file (any value left as
+`null` is hidden) and add today's date as `updated`.

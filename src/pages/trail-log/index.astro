@@ -6,6 +6,16 @@ import { getPosts, TRACKS } from "../../lib/posts";
 const posts = await getPosts();
 const walks = posts.filter((p) => p.data.walk);
 const totalKm = walks.reduce((s, p) => s + (p.data.walk?.distanceKm ?? 0), 0);
+const totalClimb = walks.reduce((s, p) => s + (p.data.walk?.elevationM ?? 0), 0);
+import at from "../../data/alltrails.json";
+const preview = import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_DRAFTS === "1";
+// AllTrails numbers win when filled in; otherwise fall back to the walks written up here.
+const boots = [
+  { label: "Walks", value: at.activities ?? walks.length },
+  { label: "Distance", value: `${(at.distanceKm ?? totalKm).toLocaleString("en-AU", { maximumFractionDigits: 1 })} km` },
+  { label: "Climbed", value: `${(at.elevationM ?? totalClimb).toLocaleString("en-AU")} m` },
+  ...(at.timeHours ? [{ label: "On the move", value: `${at.timeHours} h` }] : []),
+];
 const filters = [["all", "Everything"], ...Object.entries(TRACKS).map(([k, v]) => [k, v.label])] as const;
 ---
 <BaseLayout title="Trail Log" description="Nilesh Jain writes about AI, bushwalks around Melbourne, and whatever else is off-track.">
@@ -15,9 +25,6 @@ const filters = [["all", "Everything"], ...Object.entries(TRACKS).map(([k, v]) =
     <p class="prose lead">
       Thoughts on AI, write-ups of walks around Melbourne, and the odd detour. Pick a track, or read the lot.
     </p>
-    {walks.length > 0 && (
-      <p class="tally"><strong>{walks.length}</strong> walks logged · <strong>{totalKm.toFixed(1)} km</strong> on foot so far</p>
-    )}
   </section>
 
   <section class="wrap">
@@ -26,6 +33,23 @@ const filters = [["all", "Everything"], ...Object.entries(TRACKS).map(([k, v]) =
         <button type="button" data-filter={k} aria-pressed={k === "all" ? "true" : "false"}>{label}</button>
       ))}
     </div>
+    {walks.length > 0 && (
+      <aside class="boots" aria-label="Walking so far" hidden>
+        <div class="boots-head">
+          <h2>Boots on the ground</h2>
+          <p class="muted">{at.activities != null ? `From my AllTrails profile${at.updated ? `, as of ${at.updated}` : ""}.` : "Walks written up here so far."}</p>
+        </div>
+        <dl>
+          {boots.map((b) => <div><dt>{b.label}</dt><dd>{b.value}</dd></div>)}
+        </dl>
+        {at.badges.length > 0 ? (
+          <ul class="badges" aria-label="AllTrails badges">
+            {at.badges.map((b: string) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.7 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z"/></svg>{b}</li>)}
+          </ul>
+        ) : preview && <p class="muted badges-todo">[placeholder: AllTrails badges and totals go here once you send them]</p>}
+        {at.profileUrl && <a class="at-link" href={at.profileUrl}>My AllTrails profile <span aria-hidden="true">→</span></a>}
+      </aside>
+    )}
     <ol class="posts">
       {posts.map((p) => <li data-track={p.data.track}><PostCard post={p} /></li>)}
     </ol>
@@ -43,6 +67,8 @@ const filters = [["all", "Everything"], ...Object.entries(TRACKS).map(([k, v]) =
     items.forEach((li) => { const on = track === "all" || li.dataset.track === track; li.hidden = !on; if (on) shown++; });
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === track)));
     if (empty) empty.hidden = shown > 0;
+    const boots = document.querySelector<HTMLElement>(".boots");
+    if (boots) boots.hidden = track !== "bushwalks";
   }
   buttons.forEach((b) => b.addEventListener("click", () => {
     const t = b.dataset.filter || "all";
@@ -58,8 +84,20 @@ const filters = [["all", "Everything"], ...Object.entries(TRACKS).map(([k, v]) =
 <style>
   .page-head { padding-top: clamp(80px, 14vw, 150px); padding-bottom: 8px; }
   .lead { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--ink-soft); }
-  .tally { font-size: 0.95rem; color: var(--ink-soft); }
-  .tally strong { color: var(--eucalypt-deep); }
+  .boots { max-width: 800px; margin: 0 0 20px; padding: 16px 20px 18px; border-radius: var(--radius);
+    background: color-mix(in srgb, var(--paper-2) 80%, transparent); border-left: 4px solid var(--eucalypt); display: grid; gap: 10px; }
+  .boots[hidden] { display: none; }
+  .boots h2 { font-size: 1.25rem; margin: 0; }
+  .boots-head p { margin: 2px 0 0; font-size: 0.9rem; }
+  .boots dl { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; }
+  .boots dt { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ochre); font-weight: 700; }
+  .boots dd { margin: 0; font-family: var(--font-serif); font-weight: 600; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+  .badges { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .badges li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 8px; border-radius: 999px; font-size: 0.88rem; font-weight: 600;
+    background: color-mix(in srgb, var(--eucalypt) 16%, transparent); color: var(--eucalypt-deep); }
+  .badges svg { width: 15px; height: 15px; fill: var(--ochre); }
+  .badges-todo { margin: 0; font-size: 0.9rem; }
+  .at-link { font-weight: 600; justify-self: start; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 20px; }
   .filters button {
     font: 600 0.95rem var(--font-sans); cursor: pointer;

@@ -111,12 +111,17 @@ const sideTrails = [
 
   <section class="wrap side" aria-labelledby="side-h">
     <h2 id="side-h">Side trails</h2>
-    <p class="muted">Smaller university projects, for the curious.</p>
-    <ul>
-      {sideTrails.map((s) => (
-        <li><strong>{s.name}.</strong> {s.text}</li>
-      ))}
-    </ul>
+    <p class="muted">Little experiments along the way. Nothing too big, just things I wanted to try.</p>
+    <div class="scatter">
+      <svg class="detour" viewBox="0 0 800 260" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-10 60 C 120 10, 180 200, 330 150 S 520 20, 600 120 S 760 240, 810 170" />
+      </svg>
+      <ul>
+        {sideTrails.map((s) => (
+          <li><span class="tack" aria-hidden="true"></span><strong>{s.name}</strong><span>{s.text}</span></li>
+        ))}
+      </ul>
+    </div>
   </section>
 </BaseLayout>
 
@@ -169,8 +174,32 @@ const sideTrails = [
 
   .side { padding-block: 40px 56px; }
   .side h2 { margin-bottom: 0.2em; }
-  .side ul { margin: 12px 0 0; padding-left: 1.2em; max-width: var(--measure); display: grid; gap: 8px; }
-  .side li::marker { color: var(--ochre); }
+  .scatter { position: relative; max-width: 860px; margin-top: 18px; }
+  .detour { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .detour path { fill: none; stroke: var(--ochre); stroke-width: 2.5; stroke-dasharray: 2 9; stroke-linecap: round; opacity: 0.7; vector-effect: non-scaling-stroke; }
+  .scatter ul { position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start; }
+  .scatter li {
+    position: relative; flex: 0 1 300px; display: grid; gap: 4px;
+    padding: 18px 18px 16px; font-size: 0.95rem; color: var(--ink-soft);
+    background: var(--paper); border: 1px solid color-mix(in srgb, var(--granite) 50%, transparent);
+    box-shadow: 0 6px 14px -8px rgba(0,0,0,0.35);
+    transform: rotate(var(--tilt, -2deg)) translateY(var(--drop, 0));
+    transition: transform 200ms ease;
+  }
+  .scatter li strong { font-family: var(--font-serif); font-size: 1.08rem; color: var(--ink); }
+  .scatter li:nth-child(3n+1) { --tilt: -2.5deg; --drop: 0px; margin-left: 2%; }
+  .scatter li:nth-child(3n+2) { --tilt: 2deg; --drop: 46px; }
+  .scatter li:nth-child(3n) { --tilt: -1deg; --drop: 12px; margin-left: 8%; }
+  .scatter li:hover { transform: rotate(0deg) translateY(var(--drop, 0)) scale(1.02); }
+  .tack { position: absolute; top: -7px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #e9a35e, var(--ochre) 60%, #7a4417); box-shadow: 0 2px 3px rgba(0,0,0,0.3); }
+  @media (max-width: 640px) {
+    .scatter ul { gap: 22px; }
+    .scatter li { flex-basis: 100%; margin-left: 0 !important; --drop: 0px !important; }
+    .scatter li:nth-child(even) { margin-left: 10% !important; margin-right: -2%; }
+    .scatter li:nth-child(odd) { margin-right: 10%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .scatter li { transition: none; } }
 
   @media (max-width: 520px) {
     summary { grid-template-columns: 30px minmax(0, 1fr) 32px; gap: 12px; padding: 14px; }

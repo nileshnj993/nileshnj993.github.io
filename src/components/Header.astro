@@ -15,10 +15,15 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
 <header class="site-header">
   <div class="wrap bar">
     <a class="marker" href="/" aria-label="Nilesh Jain, back to the trailhead">
-      <svg class="marker-icon" viewBox="0 0 32 32" aria-hidden="true">
-        <!-- a trail marker triangle on a post -->
-        <rect x="14.5" y="14" width="3" height="16" rx="1" />
-        <path d="M16 2 L28 20 H4 Z" />
+      <svg class="marker-icon" viewBox="0 0 40 40" aria-hidden="true">
+        <!-- a chunky laneway bird, in the spirit of Melbourne street art -->
+        <g class="bird-legs"><path d="M17 31 L16 38 M16 38 h-3 M16 38 h2.5 M23 31 L24 38 M24 38 h-2.5 M24 38 h3" /></g>
+        <path class="bird-tail" d="M6 22 L1 17 L3 25 Z" />
+        <ellipse class="bird-body" cx="19" cy="21" rx="14" ry="12" />
+        <path class="bird-wing" d="M10 21 q6 -2 11 4 q-7 3 -11 -4 z" />
+        <path class="bird-beak" d="M31.5 16 l7 2.2 l-7 2.6 z" />
+        <circle class="bird-eye" cx="25" cy="15" r="5" />
+        <circle class="bird-pupil" cx="26.5" cy="15.5" r="2.2" />
       </svg>
       <span class="marker-name">Nilesh Jain</span>
     </a>
@@ -78,9 +83,19 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
     font-family: var(--font-serif); font-weight: 600; font-size: 1.25rem;
   }
   .marker:hover { color: var(--ink); }
-  .marker-icon { width: 28px; height: 28px; }
-  .marker-icon rect { fill: var(--bark); }
-  .marker-icon path { fill: var(--ochre); }
+  .marker-icon { width: 34px; height: 34px; overflow: visible; transition: transform 200ms ease; }
+  .marker:hover .marker-icon { transform: rotate(-8deg) translateY(-2px); }
+  .marker-icon * { stroke: #1d2326; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .bird-body { fill: #e6a03c; }
+  .bird-tail { fill: #c97f22; }
+  .bird-wing { fill: #c97f22; stroke-width: 1.6; }
+  .bird-beak { fill: #e3553b; }
+  .bird-eye { fill: #fff; }
+  .bird-pupil { fill: #1d2326; stroke: none; }
+  .bird-legs path { fill: none; stroke-width: 1.8; }
+  :root[data-theme="dark"] .marker-icon * { stroke: #0f1416; }
+  :root[data-theme="dark"] .bird-legs path { stroke: #d9cfbd; }
+  @media (prefers-reduced-motion: reduce) { .marker-icon { transition: none; } }
 
   .bar-end { margin-left: auto; display: flex; align-items: center; gap: 10px; order: 2; }
 
