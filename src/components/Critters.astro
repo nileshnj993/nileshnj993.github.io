@@ -200,9 +200,9 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
 
   /* ---- waking up when the walker reaches the stop ---- */
   /* the kangaroo hops off to the left, out of the frame */
-  :global(.stop.here) .critter-kangaroo { animation: roo-away 4.5s cubic-bezier(.45,0,.7,1) 2.2s forwards; }
-  :global(.stop.here) .roo { animation: hop 0.55s cubic-bezier(.3,.7,.4,1) 2.2s 9; }
-  :global(.stop.here) .roo-shadow { opacity: 0; transition: opacity 0.2s 2.2s; }
+  :global(.stop.here) .critter-kangaroo { animation: roo-away 4.5s cubic-bezier(.45,0,.7,1) 0.8s forwards; }
+  :global(.stop.here) .roo { animation: hop 0.55s cubic-bezier(.3,.7,.4,1) 0.8s 9; }
+  :global(.stop.here) .roo-shadow { opacity: 0; transition: opacity 0.2s 0.8s; }
   @keyframes roo-away { to { transform: translateX(-110vw); } }
   @keyframes hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(2px) scale(1.05, 0.94); } 50% { transform: translateY(-26px) rotate(-8deg); } }
   :global(.stop.here) .kooka-head { animation: laugh 0.28s ease-in-out 8 alternate; }
