@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PostCard from "../../components/PostCard.astro";
+import { getPosts, TRACKS } from "../../lib/posts";
+
+const posts = await getPosts();
+const walks = posts.filter((p) => p.data.walk);
+const totalKm = walks.reduce((s, p) => s + (p.data.walk?.distanceKm ?? 0), 0);
+const filters = [["all", "Everything"], ...Object.entries(TRACKS).map(([k, v]) => [k, v.label])] as const;
+---
+<BaseLayout title="Trail Log" description="Nilesh Jain writes about AI, bushwalks around Melbourne, and whatever else is off-track.">
+  <section class="wrap page-head">
+    <p class="eyebrow">Writing</p>
+    <h1>Trail Log</h1>
+    <p class="prose lead">
+      Thoughts on AI, write-ups of walks around Melbourne, and the odd detour. Pick a track, or read the lot.
+    </p>
+    {walks.length > 0 && (
+      <p class="tally"><strong>{walks.length}</strong> walks logged · <strong>{totalKm.toFixed(1)} km</strong> on foot so far</p>
+    )}
+  </section>
+
+  <section class="wrap">
+    <div class="filters" role="group" aria-label="Filter by track">
+      {filters.map(([k, label]) => (
+        <button type="button" data-filter={k} aria-pressed={k === "all" ? "true" : "false"}>{label}</button>
+      ))}
+    </div>
+    <ol class="posts">
+      {posts.map((p) => <li data-track={p.data.track}><PostCard post={p} /></li>)}
+    </ol>
+    <p class="empty muted" hidden>Nothing on this track yet. Soon.</p>
+    <p class="rss muted"><a href="/rss.xml">Follow along with RSS</a></p>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".filters button");
+  const items = document.querySelectorAll<HTMLLIElement>(".posts > li");
+  const empty = document.querySelector<HTMLElement>(".empty");
+  function apply(track: string) {
+    let shown = 0;
+    items.forEach((li) => { const on = track === "all" || li.dataset.track === track; li.hidden = !on; if (on) shown++; });
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === track)));
+    if (empty) empty.hidden = shown > 0;
+  }
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    const t = b.dataset.filter || "all";
+    apply(t);
+    const url = new URL(location.href);
+    if (t === "all") url.searchParams.delete("track"); else url.searchParams.set("track", t);
+    history.replaceState(null, "", url);
+  }));
+  const initial = new URLSearchParams(location.search).get("track");
+  if (initial && [...buttons].some((b) => b.dataset.filter === initial)) apply(initial);
+</script>
+
+<style>
+  .page-head { padding-top: clamp(80px, 14vw, 150px); padding-bottom: 8px; }
+  .lead { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--ink-soft); }
+  .tally { font-size: 0.95rem; color: var(--ink-soft); }
+  .tally strong { color: var(--eucalypt-deep); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 20px; }
+  .filters button {
+    font: 600 0.95rem var(--font-sans); cursor: pointer;
+    padding: 8px 16px; border-radius: 999px;
+    border: 1.5px solid var(--granite); background: transparent; color: var(--ink);
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  }
+  .filters button:hover { border-color: var(--eucalypt); }
+  .filters button[aria-pressed="true"] { background: var(--eucalypt-deep); border-color: var(--eucalypt-deep); color: var(--paper); }
+  .posts { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; max-width: 800px; }
+  .rss { padding-block: 28px 56px; font-size: 0.95rem; }
+</style>

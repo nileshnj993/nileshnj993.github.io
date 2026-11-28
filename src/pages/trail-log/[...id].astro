@@ -1,0 +1,131 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import WalkMap from "../../components/WalkMap.astro";
+import { getPosts, TRACKS, walkingTime, fmtDate, type Post } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { id: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+interface Props { post: Post; newer?: Post; older?: Post }
+const { post, newer, older } = Astro.props;
+const { title, description, date, track, walk, photos, cover, coverAlt } = post.data;
+const { Content } = await render(post);
+---
+<BaseLayout title={title} description={description}>
+  <article class="wrap post">
+    <header class="post-head">
+      <p class="crumbs">
+        <a href="/trail-log/">Trail Log</a>
+        <span aria-hidden="true">›</span>
+        <a href={`/trail-log/?track=${track}`}>{TRACKS[track].label}</a>
+      </p>
+      <h1>{title}</h1>
+      <p class="meta">
+        <time datetime={date.toISOString()}>{fmtDate(date)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{walkingTime(post.body)}</span>
+      </p>
+    </header>
+
+    {walk && (
+      <section class="walk" aria-label="Walk details">
+        <dl class="stats">
+          <div><dt>Where</dt><dd>{walk.place}</dd></div>
+          <div><dt>Distance</dt><dd>{walk.distanceKm} km</dd></div>
+          <div><dt>Climb</dt><dd>{walk.elevationM} m</dd></div>
+          <div><dt>Moving time</dt><dd>{walk.movingTime}</dd></div>
+          <div><dt>Grade</dt><dd>{walk.difficulty}</dd></div>
+        </dl>
+        {walk.gpx && <WalkMap gpx={walk.gpx} title={title} />}
+      </section>
+    )}
+
+    {cover && <Image src={cover} alt={coverAlt ?? ""} widths={[640, 1100]} sizes="(max-width: 1100px) 100vw, 1100px" class="cover" />}
+
+    <div class="prose body">
+      <Content />
+    </div>
+
+    {photos.length > 0 && (
+      <section class="gallery" aria-label="Photos">
+        {photos.map((ph) => (
+          <figure class={ph.src.width > ph.src.height ? "wide" : "tall"}>
+            <a href={ph.src.src}>
+              <Image src={ph.src} alt={ph.alt} widths={[480, 900, 1400]} sizes="(max-width: 700px) 100vw, 50vw" />
+            </a>
+            {ph.caption && <figcaption>{ph.caption}</figcaption>}
+          </figure>
+        ))}
+      </section>
+    )}
+
+    {walk && (walk.notes.length > 0 || walk.gettingThere || walk.alltrails) && (
+      <aside class="notes" aria-label="Trail notes">
+        <h2>Trail notes</h2>
+        {walk.gettingThere && <p><strong>Getting there:</strong> {walk.gettingThere}</p>}
+        {walk.notes.length > 0 && <ul>{walk.notes.map((n) => <li>{n}</li>)}</ul>}
+        {walk.alltrails && (
+          <a class="alltrails" href={walk.alltrails}>
+            My review and recording on AllTrails <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </aside>
+    )}
+
+    <nav class="next" aria-label="More posts">
+      {older ? <a href={`/trail-log/${older.id}/`}><span>Previous</span>{older.data.title}</a> : <span></span>}
+      {newer && <a class="newer" href={`/trail-log/${newer.id}/`}><span>Next</span>{newer.data.title}</a>}
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .post { padding-top: clamp(80px, 14vw, 150px); padding-bottom: 56px; display: grid; gap: 28px; }
+  .post > * { max-width: 760px; }
+  .crumbs { font-size: 0.9rem; display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .meta { color: var(--ink-soft); display: flex; gap: 8px; flex-wrap: wrap; margin: 0; }
+  .post-head h1 { text-wrap: balance; }
+
+  .walk { display: grid; gap: 14px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0; margin: 0;
+    border: 1.5px solid color-mix(in srgb, var(--granite) 45%, transparent); border-radius: var(--radius); overflow: hidden; }
+  .stats div { padding: 10px 14px; border-right: 1px dashed color-mix(in srgb, var(--granite) 45%, transparent); }
+  .stats div:last-child { border-right: 0; }
+  .stats dt { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ochre); font-weight: 700; }
+  .stats dd { margin: 0; font-family: var(--font-serif); font-weight: 600; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+
+  .cover { border-radius: var(--radius); width: 100%; }
+  .body :global(h2) { margin-top: 1.4em; }
+  .body :global(blockquote) { margin: 1.2em 0; padding-left: 16px; border-left: 3px solid var(--ochre); color: var(--ink-soft); }
+  .body :global(img) { border-radius: var(--radius); }
+
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .gallery figure { margin: 0; }
+  .gallery .wide { grid-column: 1 / -1; }
+  .gallery img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--radius); }
+  .gallery .tall img { aspect-ratio: 3 / 4; }
+  .gallery figcaption { font-size: 0.88rem; color: var(--ink-soft); margin-top: 6px; }
+
+  .notes { padding: 18px 22px; border-radius: var(--radius); background: color-mix(in srgb, var(--paper-2) 80%, transparent); border-left: 4px solid var(--eucalypt); }
+  .notes h2 { font-size: 1.3rem; }
+  .notes ul { margin: 0 0 12px; padding-left: 1.2em; }
+  .notes li::marker { color: var(--ochre); }
+  .alltrails { font-weight: 600; }
+
+  .next { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px dashed color-mix(in srgb, var(--granite) 60%, transparent); padding-top: 18px; }
+  .next a { display: grid; gap: 2px; text-decoration: none; font-family: var(--font-serif); font-weight: 600; max-width: 45%; }
+  .next a span { font-family: var(--font-sans); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ochre); font-weight: 700; }
+  .next .newer { text-align: right; margin-left: auto; }
+  @media (max-width: 520px) {
+    .gallery { grid-template-columns: 1fr; }
+    .next a { max-width: 100%; }
+    .stats div { border-right: 0; border-bottom: 1px dashed color-mix(in srgb, var(--granite) 45%, transparent); }
+  }
+</style>

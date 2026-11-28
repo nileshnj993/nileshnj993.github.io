@@ -1,0 +1,40 @@
+---
+import { TRACKS, walkingTime, fmtDate, type Post } from "../lib/posts";
+interface Props { post: Post }
+const { post } = Astro.props;
+const { title, description, date, track, walk } = post.data;
+---
+<article class="post-card" data-track={track}>
+  <a href={`/trail-log/${post.id}/`}>
+    <span class="meta">
+      <span class={`track track-${track}`}>{TRACKS[track].label}</span>
+      <time datetime={date.toISOString()}>{fmtDate(date)}</time>
+      <span>{walkingTime(post.body)}</span>
+    </span>
+    <span class="title">{title}</span>
+    <span class="desc">{description}</span>
+    {walk && (
+      <span class="walkline">{walk.distanceKm} km · {walk.elevationM} m up · {walk.difficulty}</span>
+    )}
+  </a>
+</article>
+<style>
+  .post-card a {
+    display: grid; gap: 4px; padding: 18px 22px;
+    text-decoration: none; color: var(--ink);
+    border-radius: var(--radius);
+    border: 1.5px solid color-mix(in srgb, var(--granite) 40%, transparent);
+    background: color-mix(in srgb, var(--paper) 90%, transparent);
+    transition: border-color 160ms ease, transform 160ms ease;
+  }
+  .post-card a:hover { border-color: var(--eucalypt); transform: translateY(-2px); color: var(--ink); }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: 0.85rem; color: var(--ink-soft); }
+  .track { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.75rem; padding: 2px 9px; border-radius: 999px; color: var(--paper); }
+  .track-ai { background: var(--bark); }
+  .track-bushwalks { background: var(--eucalypt-deep); }
+  .track-off-track { background: var(--ochre); }
+  .title { font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.3rem, 3vw, 1.6rem); line-height: 1.2; color: var(--eucalypt-deep); }
+  .post-card a:hover .title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  .desc { color: var(--ink-soft); }
+  .walkline { font-size: 0.9rem; font-weight: 600; color: var(--bark); }
+</style>

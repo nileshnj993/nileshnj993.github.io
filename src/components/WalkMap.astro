@@ -1,0 +1,71 @@
+---
+import { readTrack, routeSvg, profileSvg } from "../lib/gpx";
+interface Props { gpx: string; title: string }
+const { gpx, title } = Astro.props;
+const pts = readTrack(gpx);
+const r = routeSvg(pts);
+const p = profileSvg(pts);
+const id = gpx.replace(/\W/g, "");
+---
+<figure class="walkmap">
+  <svg class="route" viewBox={`0 0 ${r.W} ${r.H}`} role="img" aria-label={`Route map of ${title}`}>
+    <defs>
+      <pattern id={`grid-${id}`} width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M40 0H0V40" class="grid" />
+      </pattern>
+    </defs>
+    <rect width={r.W} height={r.H} fill={`url(#grid-${id})`} />
+    <path d={r.d} class="route-casing" />
+    <path d={r.d} class="route-line" />
+    <circle cx={r.start[0]} cy={r.start[1]} r="8" class="pin-start" />
+    {!r.loop && <circle cx={r.end[0]} cy={r.end[1]} r="8" class="pin-end" />}
+    <g class="legend" transform={`translate(${r.W - 30} 34)`}>
+      <path d="M0 -16 L7 6 L0 1 L-7 6 Z" class="north" />
+      <text y="22" text-anchor="middle">N</text>
+    </g>
+    <g class="legend" transform={`translate(24 ${r.H - 22})`}>
+      <path d={`M0 0 H${r.scale.px.toFixed(1)}`} class="scale" />
+      <path d={`M0 -5 V5 M${r.scale.px.toFixed(1)} -5 V5`} class="scale" />
+      <text x={r.scale.px / 2} y="-9" text-anchor="middle">{r.scale.label}</text>
+    </g>
+  </svg>
+  <svg class="profile" viewBox={`0 0 ${p.W} ${p.H}`} role="img" aria-label={`Elevation profile, from ${p.lo} to ${p.hi} metres`}>
+    <path d={p.area} class="area" />
+    <path d={p.line} class="pline" />
+    <text x={p.padX - 6} y={p.padY + 4} text-anchor="end">{p.hi} m</text>
+    <text x={p.padX - 6} y={p.H - p.padY} text-anchor="end">{p.lo} m</text>
+    <text x={p.padX} y={p.H - 1}>0</text>
+    <text x={p.W - p.padX} y={p.H - 1} text-anchor="end">{p.totalKm.toFixed(1)} km</text>
+  </svg>
+  <figcaption>
+    <span><i class="key key-start"></i>Start{r.loop ? " and finish" : ""}</span>
+    {!r.loop && <span><i class="key key-end"></i>Finish</span>}
+    <span>Route recorded on the walk</span>
+  </figcaption>
+</figure>
+
+<style>
+  .walkmap {
+    margin: 0; padding: 14px; display: grid; gap: 8px;
+    border-radius: var(--radius);
+    border: 1.5px solid color-mix(in srgb, var(--granite) 45%, transparent);
+    background: color-mix(in srgb, var(--paper-2) 70%, var(--paper));
+  }
+  svg { width: 100%; height: auto; display: block; }
+  .grid { fill: none; stroke: var(--granite); stroke-opacity: 0.18; stroke-width: 1; }
+  .route-casing { fill: none; stroke: var(--paper); stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }
+  .route-line { fill: none; stroke: var(--ochre); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+  .pin-start { fill: var(--eucalypt-deep); stroke: var(--paper); stroke-width: 3; }
+  .pin-end { fill: var(--bark); stroke: var(--paper); stroke-width: 3; }
+  .north { fill: var(--ink); }
+  .scale { stroke: var(--ink); stroke-width: 2; fill: none; }
+  .legend text, .profile text { fill: var(--ink-soft); font: 600 12px var(--font-sans); }
+  .profile { border-top: 1px dashed color-mix(in srgb, var(--granite) 50%, transparent); padding-top: 6px; }
+  .area { fill: var(--eucalypt); fill-opacity: 0.22; }
+  .pline { fill: none; stroke: var(--eucalypt-deep); stroke-width: 2; stroke-linejoin: round; }
+  figcaption { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.85rem; color: var(--ink-soft); }
+  figcaption span { display: inline-flex; align-items: center; gap: 6px; }
+  .key { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .key-start { background: var(--eucalypt-deep); }
+  .key-end { background: var(--bark); }
+</style>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
 
 // The career, as a waymarked trail. Oldest first: you walk it from the trailhead to "you are here".
 const markers = [
@@ -35,12 +36,10 @@ const markers = [
   },
 ];
 
-const offTrail = [
-  { name: "Bushwalking", text: "Most weekends, somewhere around Melbourne. The Trail Log has the write-ups." },
-  { name: "Toastmasters", text: "Three years with the Travelators club in Bangalore, including a stint as President." },
-  { name: "Community gardens", text: "Weeding, composting and general upkeep. Good for the head." },
-  { name: "Watching sport", text: "Usually while second-guessing the tactics. It's half the reason I got into data." },
-];
+const offTrailEntries = (await getCollection("off-trail")).sort((x, y) => x.data.order - y.data.order);
+const offTrail = await Promise.all(
+  offTrailEntries.map(async (e) => ({ ...e.data, id: e.id, Content: (await render(e)).Content })),
+);
 ---
 <BaseLayout title="About" description="How Nilesh Jain got from Manipal to Melbourne: software at Sabre, AI study at UniMelb and medical imaging at Apollo.">
   <section class="wrap page-head">
@@ -89,7 +88,18 @@ const offTrail = [
     <h2 id="off-h">Off the trail</h2>
     <ul class="off">
       {offTrail.map((o) => (
-        <li><strong>{o.name}</strong><span>{o.text}</span></li>
+        <li>
+          <details>
+            <summary>
+              <span class="off-head">
+                <strong>{o.title}</strong>
+                <span>{o.teaser}</span>
+              </span>
+              <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg></span>
+            </summary>
+            <div class="off-body"><o.Content /></div>
+          </details>
+        </li>
       ))}
     </ul>
   </section>
@@ -154,10 +164,34 @@ const offTrail = [
   .where { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ochre); margin-bottom: 0.3em; }
 
   /* ---- off the trail ---- */
-  .off { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 14px 28px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-  .off li { display: grid; gap: 2px; padding-left: 16px; border-left: 3px solid var(--eucalypt); }
-  .off strong { font-family: var(--font-serif); font-size: 1.1rem; }
-  .off span { color: var(--ink-soft); }
+  .off { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; max-width: 760px; }
+  .off details {
+    border-radius: var(--radius);
+    border: 1.5px solid color-mix(in srgb, var(--granite) 40%, transparent);
+    border-left: 4px solid var(--eucalypt);
+    background: color-mix(in srgb, var(--paper) 90%, transparent);
+    transition: border-color 160ms ease;
+  }
+  .off details:hover, .off details[open] { border-color: var(--eucalypt); }
+  .off summary {
+    list-style: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 12px 14px 12px 18px;
+  }
+  .off summary::-webkit-details-marker { display: none; }
+  .off-head { display: grid; gap: 1px; min-width: 0; }
+  .off-head strong { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; }
+  .off-head span { color: var(--ink-soft); }
+  .chev {
+    flex: none; width: 34px; height: 34px; border-radius: 50%;
+    display: grid; place-items: center;
+    border: 1.5px solid var(--granite); color: var(--ink);
+    transition: transform 200ms ease, background-color 160ms ease;
+  }
+  .chev svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .off summary:hover .chev { background: var(--paper-2); }
+  .off details[open] .chev { transform: rotate(180deg); }
+  .off-body { padding: 0 18px 6px; max-width: 64ch; }
 
   .resume { padding-block: 32px 56px; }
   .resume a { font-weight: 600; }
