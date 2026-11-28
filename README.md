@@ -95,7 +95,25 @@ Write as much as you like here, in Markdown: paragraphs, lists, links, headings.
 
 ## AllTrails stats (Trail Log → Bushwalks)
 
-The *Boots on the ground* box only shows when the Bushwalks filter is picked. Until you fill in
-`src/data/alltrails.json`, it counts the walks written up on this site. To show your AllTrails
-totals and badges instead, copy them from your AllTrails profile into that file (any value left as
-`null` is hidden) and add today's date as `updated`.
+The *Trail register* card only shows when the Bushwalks filter is picked. Its numbers live in
+`src/data/alltrails.json`: copy them from your AllTrails profile (Stats → Year) now and then.
+`months` is kilometres per month, January to December. `bests` are the personal bests shown as
+stamps; `icon` can be `path`, `peak` or `streak`. Leave a value as `null` (or a list empty) to hide it.
+
+## Side trails (Waypoints page)
+
+Each pinned note under *Side trails* is a file in `src/content/side-trails/`:
+
+```md
+---
+name: Tennis match outcomes
+teaser: The one line written on the note.
+order: 2
+links:
+  - label: Code on GitHub
+    url: https://github.com/...
+---
+
+Anything written here (or any links above) gives the note a "Read the note" button
+that opens it up larger, with room for as much as you like.
+```

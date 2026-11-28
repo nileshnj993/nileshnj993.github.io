@@ -41,4 +41,14 @@ const posts = defineCollection({
     }),
 });
 
-export const collections = { "off-trail": offTrail, posts };
+const sideTrails = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/side-trails" }),
+  schema: z.object({
+    name: z.string(),
+    teaser: z.string(),
+    order: z.number().default(99),
+    links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
+  }),
+});
+
+export const collections = { "off-trail": offTrail, posts, "side-trails": sideTrails };

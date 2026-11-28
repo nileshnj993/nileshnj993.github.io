@@ -1,10 +1,16 @@
 {
-  "_howTo": "Copy these numbers from your AllTrails profile now and then. Leave a value as null to hide it. Badges are just names, e.g. \"Trailblazer\".",
-  "updated": null,
-  "profileUrl": null,
-  "activities": null,
-  "distanceKm": null,
-  "elevationM": null,
-  "timeHours": null,
-  "badges": []
+  "_howTo": "Copy these from your AllTrails profile (Stats > Year) now and then. Leave a value as null, or a list empty, to hide it. months = km walked each month, Jan to Dec.",
+  "profileUrl": "https://www.alltrails.com/members/nilesh-jain-7",
+  "year": 2026,
+  "updated": "29 Nov 2026",
+  "distanceKm": 239.6,
+  "elevationM": 3578,
+  "completed": 31,
+  "movingTime": "59 h+",
+  "months": [18.4, 19.2, 40.4, 50.5, 13.0, 24.4, 3.0, 22.4, 29.4, 0, 20.3, null],
+  "bests": [
+    { "label": "Longest walk", "value": "17.6 km", "icon": "path" },
+    { "label": "Highest point", "value": "994 m", "icon": "peak" },
+    { "label": "Longest streak", "value": "11 months", "icon": "streak" }
+  ]
 }
