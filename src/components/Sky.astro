@@ -22,7 +22,7 @@ const stars = Array.from({ length: 38 }, (_, i) => {
       </radialGradient>
       <mask id="crescent">
         <rect width="1200" height="260" fill="#fff" />
-        <circle cx="611" cy="76" r="23" fill="#000" />
+        <circle cx="431" cy="78" r="23" fill="#000" />
       </mask>
       <radialGradient id="moonGlow">
         <stop offset="0%" stop-color="#dfe8f5" stop-opacity="0.45" />
@@ -41,14 +41,14 @@ const stars = Array.from({ length: 38 }, (_, i) => {
 
     <!-- Sun: sinks behind the ridge at night -->
     <g class="sun">
-      <circle cx="640" cy="96" r="80" fill="url(#sunGlow)" />
-      <circle cx="640" cy="96" r="34" fill="#f6c453" />
+      <circle cx="440" cy="100" r="80" fill="url(#sunGlow)" />
+      <circle cx="440" cy="100" r="34" fill="#f6c453" />
     </g>
 
     <!-- Moon: rises from behind the ridge at night -->
     <g class="moon">
-      <circle cx="600" cy="84" r="70" fill="url(#moonGlow)" />
-      <circle cx="600" cy="84" r="26" fill="#eef1f4" mask="url(#crescent)" />
+      <circle cx="420" cy="86" r="70" fill="url(#moonGlow)" />
+      <circle cx="420" cy="86" r="26" fill="#eef1f4" mask="url(#crescent)" />
     </g>
 
     <!-- Far ridge -->

@@ -12,7 +12,8 @@
   --granite: #8b8c86;
   --sign: #7a5a3e;
   --sign-text: #fbf6ea;
-  --contour-opacity: 0.09;
+  --contour-opacity: 0.14;
+  --hills-opacity: 0.17;
   --sky-top: #9cc7e4;
   --sky-bottom: #f4eee2;
   --focus: #b8732e;
@@ -41,7 +42,8 @@
   --granite: #7f857f;
   --sign: #5a4330;
   --sign-text: #f3e9d5;
-  --contour-opacity: 0.07;
+  --contour-opacity: 0.12;
+  --hills-opacity: 0.15;
   --sky-top: #0b1424;
   --sky-bottom: #161c1f;
   --focus: #e4a35d;
@@ -64,16 +66,45 @@ body {
   transition: background-color var(--theme-ms) ease, color var(--theme-ms) ease;
   overflow-x: hidden;
 }
-/* Faint topographic contours behind everything */
+/* Topographic background, three layers:
+   - all over, very faint (paper printed with a map)
+   - stronger toward the page edges, clearing behind the reading column
+   - a green band of hills at the top of each page that fades out under the hero */
+body { position: relative; }
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
   background-color: var(--ink);
   opacity: var(--contour-opacity);
-  -webkit-mask: url("/contours.svg") 0 0 / 1200px 1200px repeat;
-  mask: url("/contours.svg") 0 0 / 1200px 1200px repeat;
+  -webkit-mask:
+    url("/contours.svg") 0 0 / 1200px 1200px repeat,
+    radial-gradient(ellipse 58% 70% at 34% 45%, rgba(0,0,0,0.25) 35%, #000 90%);
+  -webkit-mask-composite: source-in;
+  mask:
+    url("/contours.svg") 0 0 / 1200px 1200px repeat,
+    radial-gradient(ellipse 58% 70% at 34% 45%, rgba(0,0,0,0.25) 35%, #000 90%);
+  mask-composite: intersect;
+  pointer-events: none;
+  transition: opacity var(--theme-ms) ease, background-color var(--theme-ms) ease;
+}
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 620px;
+  z-index: -2;
+  background-color: var(--eucalypt);
+  opacity: var(--hills-opacity);
+  -webkit-mask:
+    url("/contours.svg") 0 0 / 1000px 1000px repeat,
+    linear-gradient(to bottom, #000 0%, #000 30%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask:
+    url("/contours.svg") 0 0 / 1000px 1000px repeat,
+    linear-gradient(to bottom, #000 0%, #000 30%, transparent 100%);
+  mask-composite: intersect;
   pointer-events: none;
   transition: opacity var(--theme-ms) ease, background-color var(--theme-ms) ease;
 }
