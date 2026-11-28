@@ -8,22 +8,22 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
 ---
 <div class:list={["critter", `critter-${kind}`, night ? "night" : "day"]} aria-hidden="true">
   {kind === "kangaroo" && (
-    <svg viewBox="0 0 120 110">
-      <g class="roo">
-        <path class="roo-tail" d="M12 100 C30 98 46 92 54 80" />
-        <ellipse class="roo-fur" cx="62" cy="64" rx="17" ry="27" transform="rotate(-24 62 64)" />
-        <ellipse class="roo-fur" cx="57" cy="84" rx="17" ry="12" />
-        <path class="roo-foot" d="M50 97 L88 99" />
-        <path class="roo-fur" d="M70 46 C74 38 76 34 80 30 L86 36 C82 40 78 46 74 52 Z" />
-        <ellipse class="roo-fur" cx="82" cy="31" rx="11" ry="7.5" transform="rotate(-8 82 31)" />
-        <ellipse class="roo-fur" cx="92" cy="34" rx="6" ry="4" />
-        <path class="roo-ear" d="M75 27 L72 12 L80 25 Z M80 25 L82 10 L86 25 Z" />
-        <path class="roo-arm" d="M76 58 L86 66 M74 62 L83 70" />
-        <circle class="roo-eye" cx="85" cy="29" r="1.6" />
-        <circle class="roo-eye" cx="97" cy="34" r="1.2" />
-        <ellipse class="roo-belly" cx="68" cy="68" rx="7" ry="14" transform="rotate(-24 68 68)" />
-      </g>
-      <ellipse class="ground-shadow" cx="62" cy="103" rx="40" ry="4" />
+    <svg viewBox="0 0 120 120">
+      <g class="roo-move"><g class="roo">
+        <path class="roo-dark" d="M46 92 C32 98 16 106 2 114 C14 102 28 92 42 84 Z" />
+        <ellipse class="roo-fur" cx="51" cy="86" rx="13" ry="11" />
+        <path class="roo-dark" d="M44 95 L80 101 C82 102 82 105 80 105 L44 102 Z" />
+        <path class="roo-fur" d="M40 86 C37 68 45 50 59 41 C65 38 70 42 68 50 C64 62 62 77 61 92 Z" />
+        <path class="roo-belly" d="M59 47 C55 60 55 75 57 89 C60 77 62 63 65 51 Z" />
+        <path class="roo-fur" d="M62 44 C63 38 66 33 70 30 L74 35 C70 38 67 42 66 47 Z" />
+        <ellipse class="roo-fur" cx="72" cy="31" rx="8.5" ry="6" transform="rotate(-12 72 31)" />
+        <ellipse class="roo-fur" cx="80" cy="33.5" rx="5.5" ry="3.6" transform="rotate(8 80 33.5)" />
+        <path class="roo-dark" d="M65 28 L62 13 L69 26 Z M68.5 26.5 L70 11.5 L73 26 Z" />
+        <path class="roo-arm" d="M63 54 L70 62 L73 61" />
+        <circle class="roo-eye" cx="74" cy="29.5" r="1.4" />
+        <circle class="roo-eye" cx="85" cy="33.5" r="1.1" />
+      </g></g>
+      <ellipse class="ground-shadow roo-shadow" cx="56" cy="107" rx="34" ry="3.5" />
     </svg>
   )}
   {kind === "kookaburra" && (
@@ -79,21 +79,36 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
   )}
   {kind === "flyingfoxes" && (
     <svg viewBox="0 0 130 110">
-      <path class="branch" d="M4 18 C40 12 80 16 126 10" />
-      {[[30, 0], [62, 1], [96, 2]].map(([x, i]) => (
-        <g class={`fox fox-${i}`} transform={`translate(${x} 18)`}>
-          <path class="fox-feet" d="M-3 0 V5 M3 0 V5" />
-          <path class="fox-body" d="M-10 6 C-12 22 -8 38 0 44 C8 38 12 22 10 6 Z" />
-          <path class="fox-ruff" d="M-7 34 C-4 40 4 40 7 34 C5 30 -5 30 -7 34 Z" />
-          <ellipse class="fox-head" cx="0" cy="47" rx="6" ry="7" />
-          <path class="fox-head" d="M-5 52 L-7 58 L-2 54 Z M5 52 L7 58 L2 54 Z" />
-          <circle class="fox-eye" cx="-2.2" cy="46" r="1" /><circle class="fox-eye" cx="2.2" cy="46" r="1" />
+      <path class="branch" d="M4 16 C40 10 80 14 126 8" />
+      {[[28, 0], [64, 1], [98, 2]].map(([x, i]) => (
+        <g class={`fox fox-${i}`} transform={`translate(${x} ${15 - i})`}>
+          <path class="fox-claw" d="M-3 0 C-4 3 -3 5 -1 6 M3 0 C4 3 3 5 1 6" />
+          <path class="fox-wing" d="M-10 6 C-15 22 -14 40 -7 50 L7 50 C14 40 15 22 10 6 Z" />
+          <path class="fox-fold" d="M-4 9 C-8 24 -7 38 -4 48 M4 9 C6 24 6 36 3 47" />
+          <path class="fox-thumb" d="M-12 40 l-3 3 M12 40 l3 3" />
+          <path class="fox-mantle" d="M-9 45 C-7 53 7 53 9 45 C6 42 -6 42 -9 45 Z" />
+          <path class="fox-head" d="M-6 51 L-10 46 L-7 55 Z M6 51 L10 46 L7 55 Z" />
+          <ellipse class="fox-head" cx="0" cy="55" rx="6.5" ry="5.5" />
+          <path class="fox-head" d="M-4 57 C-3 65 -1 67 0 67 C1 67 3 65 4 57 Z" />
+          <circle class="fox-nose" cx="0" cy="66" r="1.3" />
+          <circle class="fox-eye" cx="-2.6" cy="56" r="1.4" /><circle class="fox-eye" cx="2.6" cy="56" r="1.4" />
         </g>
       ))}
-      <g class="flyer">
-        <path class="fox-wing" d="M0 0 C-10 -10 -24 -8 -34 0 C-28 0 -24 4 -22 8 C-16 4 -8 6 0 6 C8 6 16 4 22 8 C24 4 28 0 34 0 C24 -8 10 -10 0 0 Z" />
-        <ellipse class="fox-body" cx="0" cy="2" rx="5" ry="8" />
-      </g>
+      <g class="flyer"><g class="flyer-inner">
+        <g class="fox-wings">
+          <path class="fox-wing" d="M4 -2 C20 -16 46 -22 72 -14 L64 -4 Q56 0 52 9 Q42 4 34 13 Q24 7 16 12 Q10 6 4 5 Z" />
+          <path class="fox-rib" d="M40 -17 L64 -4 M40 -17 L52 9 M40 -17 L34 13 M40 -17 L16 12" />
+          <g transform="scale(-1 1)">
+            <path class="fox-wing" d="M4 -2 C20 -16 46 -22 72 -14 L64 -4 Q56 0 52 9 Q42 4 34 13 Q24 7 16 12 Q10 6 4 5 Z" />
+            <path class="fox-rib" d="M40 -17 L64 -4 M40 -17 L52 9 M40 -17 L34 13 M40 -17 L16 12" />
+          </g>
+        </g>
+        <ellipse class="fox-wing" cx="0" cy="4" rx="6" ry="13" />
+        <path class="fox-mantle" d="M-6 -6 C-6 0 6 0 6 -6 C4 -9 -4 -9 -6 -6 Z" />
+        <ellipse class="fox-head" cx="0" cy="-11" rx="5.5" ry="5" />
+        <path class="fox-head" d="M-4 -14 L-6 -20 L-1 -15 Z M4 -14 L6 -20 L1 -15 Z M-3 -9 C-2 -3 2 -3 3 -9 Z" />
+        <circle class="fox-eye" cx="-2" cy="-12" r="1.1" /><circle class="fox-eye" cx="2" cy="-12" r="1.1" />
+      </g></g>
     </svg>
   )}
   {kind === "snake" && (
@@ -111,7 +126,7 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
 </div>
 
 <style>
-  .critter { position: absolute; pointer-events: none; z-index: 0; }
+  .critter { position: absolute; pointer-events: none; z-index: 1; }
   .critter svg { width: 100%; height: auto; display: block; overflow: visible; }
   .night { display: none; }
   :global(:root[data-theme="dark"]) .night { display: block; }
@@ -119,15 +134,14 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
   .ground-shadow { fill: color-mix(in srgb, var(--ink) 14%, transparent); }
   .branch { fill: none; stroke: #8a6a4c; stroke-width: 5; stroke-linecap: round; }
 
-  /* kangaroo */
-  .roo-fur { fill: #b8784e; }
-  .roo-belly { fill: #e2c2a0; }
-  .roo-tail { fill: none; stroke: #a86a42; stroke-width: 8; stroke-linecap: round; }
-  .roo-foot { fill: none; stroke: #8f5634; stroke-width: 6; stroke-linecap: round; }
-  .roo-ear { fill: #8f5634; }
-  .roo-arm { fill: none; stroke: #8f5634; stroke-width: 3; stroke-linecap: round; }
+  /* kangaroo (eastern grey) */
+  .roo-fur { fill: #9c7d63; }
+  .roo-dark { fill: #7b5f49; }
+  .roo-belly { fill: #dcc8ae; }
+  .roo-arm { fill: none; stroke: #7b5f49; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   .roo-eye { fill: #1d2326; }
   .roo { transform-box: fill-box; transform-origin: 50% 100%; }
+  .critter-kangaroo svg { transform: scaleX(-1); }
 
   /* kookaburra */
   .kooka-belly { fill: #f1ebdf; }
@@ -159,18 +173,21 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
   @keyframes flicker { from { transform: scale(1, 1) skewX(0deg); } to { transform: scale(0.92, 1.1) skewX(4deg); } }
   @keyframes glow { from { opacity: 0.7; } to { opacity: 1; transform: scale(1.06); } }
 
-  /* flying foxes */
-  .fox-body, .fox-head { fill: #3b2b23; }
-  .fox-ruff { fill: #b06a32; }
-  .fox-feet { stroke: #3b2b23; stroke-width: 2; }
-  .fox-eye { fill: #e9c27a; }
-  .fox-wing { fill: #4a372c; }
+  /* flying foxes (grey-headed): dark wings wrapped like a cloak, rusty mantle, grey fox face */
+  .fox-wing { fill: #33261f; }
+  .fox-fold, .fox-rib { fill: none; stroke: #54403a; stroke-width: 1.2; stroke-linecap: round; }
+  .fox-claw, .fox-thumb { fill: none; stroke: #2a1f19; stroke-width: 1.6; stroke-linecap: round; }
+  .fox-mantle { fill: #c47a35; }
+  .fox-head { fill: #7d7069; }
+  .fox-nose { fill: #2a1f19; }
+  .fox-eye { fill: #f0d79a; }
   .fox { transform-box: fill-box; transform-origin: 50% 0%; }
   .fox-1 { animation: sway 3.2s ease-in-out infinite alternate; }
   .fox-0, .fox-2 { animation: sway 4s ease-in-out infinite alternate-reverse; }
   @keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
-  .flyer { opacity: 0; transform: translate(62px, 40px); }
-  .fox-wing { transform-box: fill-box; transform-origin: 50% 40%; }
+  .flyer { opacity: 0; transform: translate(64px, 52px); }
+  .flyer-inner { transform: scale(0.35); }
+  .fox-wings { transform-box: fill-box; transform-origin: 50% 30%; }
 
   /* snake */
   .snake-body { fill: none; stroke: #3a3026; stroke-width: 10; stroke-linecap: round; }
@@ -180,17 +197,28 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
   .snake-tongue { fill: none; stroke: #d0463a; stroke-width: 1.6; stroke-linecap: round; opacity: 0; }
 
   /* ---- waking up when the walker reaches the stop ---- */
-  :global(.stop.here) .roo { animation: hop 0.55s cubic-bezier(.3,.7,.4,1) 3; }
-  @keyframes hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(2px) scale(1.04, 0.94); } 50% { transform: translateY(-22px) rotate(-6deg); } }
+  /* the kangaroo hops off to the left, out of the frame */
+  :global(.stop.here) .critter-kangaroo { animation: roo-away 3.4s cubic-bezier(.45,0,.7,1) 0.3s forwards; }
+  :global(.stop.here) .roo { animation: hop 0.5s cubic-bezier(.3,.7,.4,1) 0.3s 7; }
+  :global(.stop.here) .roo-shadow { opacity: 0; }
+  @keyframes roo-away { to { transform: translateX(-110vw); } }
+  @keyframes hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(2px) scale(1.05, 0.94); } 50% { transform: translateY(-26px) rotate(-8deg); } }
   :global(.stop.here) .kooka-head { animation: laugh 0.28s ease-in-out 8 alternate; }
   @keyframes laugh { from { transform: rotate(0); } to { transform: rotate(-14deg); } }
   :global(.stop.here) .hat { animation: swing 1.6s ease-in-out 2; }
   @keyframes swing { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(7deg); } 75% { transform: rotate(-6deg); } }
-  :global(.stop.here) .flyer { animation: flyoff 3.2s ease-in 0.2s 1 forwards; }
-  :global(.stop.here) .fox-1 { animation: none; opacity: 0; transition: opacity 0.2s; }
-  :global(.stop.here) .fox-wing { animation: flap 0.22s ease-in-out infinite alternate; }
-  @keyframes flyoff { 0% { opacity: 1; transform: translate(62px, 40px) scale(0.8); } 100% { opacity: 0; transform: translate(220px, -90px) scale(1); } }
-  @keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-0.5); } }
+  /* the middle flying fox lets go, opens its wings and flies off, big */
+  :global(.stop.here) .fox-1 { animation: none; opacity: 0; transition: opacity 0.25s; }
+  :global(.stop.here) .flyer { animation: flyoff 3.4s cubic-bezier(.4,0,.6,1) forwards; }
+  :global(.stop.here) .flyer-inner { animation: grow 0.6s ease-out forwards; }
+  :global(.stop.here) .fox-wings { animation: flap 0.34s ease-in-out infinite alternate; }
+  @keyframes flyoff {
+    0% { opacity: 1; transform: translate(64px, 52px); }
+    18% { opacity: 1; transform: translate(70px, 70px); }
+    100% { opacity: 1; transform: translate(560px, -240px); }
+  }
+  @keyframes grow { to { transform: scale(1.15); } }
+  @keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(0.35); } }
   .snake { transform: translateX(-30px); transition: transform 2.6s ease-out; }
   :global(.stop.here) .snake { transform: translateX(10px); }
   :global(.stop.here) .snake-body, :global(.stop.here) .snake-belly { animation: slither 0.7s ease-in-out 4 alternate; }
@@ -202,5 +230,6 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
     .critter *, :global(.stop.here) .critter * { animation: none !important; transition: none !important; }
     .snake { transform: none; }
     :global(.stop.here) .fox-1 { opacity: 1; }
+    .critter, :global(.stop.here) .critter-kangaroo { animation: none !important; transform: none; }
   }
 </style>
