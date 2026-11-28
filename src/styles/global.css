@@ -9,6 +9,7 @@
   --eucalypt-deep: #36503f;
   --bark: #6e4f37;
   --ochre: #b8732e;
+  --ochre-ink: #96581c; /* ochre dark enough for small text on paper */
   --granite: #8b8c86;
   --sign: #7a5a3e;
   --sign-text: #fbf6ea;
@@ -38,6 +39,7 @@
   --eucalypt-deep: #a9cdb6;
   --bark: #c9a37f;
   --ochre: #e4a35d;
+  --ochre-ink: #e4a35d;
   --granite: #7f857f;
   --sign: #5a4330;
   --sign-text: #f3e9d5;
@@ -100,7 +102,7 @@ h3 { font-size: 1.3rem; }
 p { margin: 0 0 1em; }
 
 a { color: var(--eucalypt-deep); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-a:hover { color: var(--ochre); }
+a:hover { color: var(--ochre-ink); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 
 img { max-width: 100%; height: auto; display: block; }
@@ -120,7 +122,7 @@ img { max-width: 100%; height: auto; display: block; }
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ochre);
+  color: var(--ochre-ink);
   margin-bottom: 0.6em;
 }
 .muted { color: var(--ink-soft); }

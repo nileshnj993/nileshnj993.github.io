@@ -252,8 +252,8 @@ const routes = [
   }
   .marker svg { width: 20px; height: 20px; fill: currentColor; }
   .marker.end svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
-  .marker.reached { background: var(--ochre); border-color: var(--ochre); color: #fff; transform: scale(1.08); }
-  .walk:not(.js) .marker { background: var(--ochre); border-color: var(--ochre); color: #fff; }
+  .marker.reached { background: var(--ochre); border-color: var(--ochre-ink); color: #fff; transform: scale(1.08); }
+  .walk:not(.js) .marker { background: var(--ochre); border-color: var(--ochre-ink); color: #fff; }
 
   .card {
     padding: 20px 22px; border-radius: var(--radius);
@@ -263,10 +263,10 @@ const routes = [
   }
   .card h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 3vw, 1.8rem); }
   .card > p { margin: 0 0 10px; }
-  .km { font-size: 0.75rem !important; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ochre); font-weight: 700; margin-bottom: 6px !important; }
+  .km { font-size: 0.75rem !important; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ochre-ink); font-weight: 700; margin-bottom: 6px !important; }
   .more { display: inline-block; margin-top: 8px; font-weight: 700; }
   .mini { margin: 0 0 6px; padding-left: 1.1em; display: grid; gap: 6px; color: var(--ink-soft); }
-  .mini li::marker { color: var(--ochre); }
+  .mini li::marker { color: var(--ochre-ink); }
   .mini strong { color: var(--ink); }
   .posts { display: grid; gap: 10px; margin: 6px 0 4px; }
   .tally strong { color: var(--eucalypt-deep); font-family: var(--font-serif); font-size: 1.1em; }
@@ -283,7 +283,7 @@ const routes = [
     transition: border-color 160ms ease, transform 160ms ease;
   }
   .route:hover { border-color: var(--eucalypt); transform: translateY(-2px); color: var(--ink); }
-  .route-dist { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ochre); font-weight: 600; }
+  .route-dist { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ochre-ink); font-weight: 600; }
   .route-name { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; color: var(--eucalypt-deep); }
   .route-text { color: var(--ink-soft); font-size: 0.95rem; }
 
