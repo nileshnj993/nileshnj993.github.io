@@ -79,8 +79,8 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
   )}
   {kind === "flyingfoxes" && (
     <svg viewBox="0 0 130 110">
-      <path class="branch" d="M4 16 C40 10 80 14 126 8" />
-      {[[28, 0], [64, 1], [98, 2]].map(([x, i]) => (
+      <path class="branch" d="M24 16 C50 12 80 14 110 10" />
+      {[[64, 1]].map(([x, i]) => (
         <g class={`fox fox-${i}`} transform={`translate(${x} ${15 - i})`}>
           <path class="fox-claw" d="M-3 0 C-4 3 -3 5 -1 6 M3 0 C4 3 3 5 1 6" />
           <path class="fox-wing" d="M-10 6 C-15 22 -14 40 -7 50 L7 50 C14 40 15 22 10 6 Z" />
@@ -185,7 +185,7 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
   .fox-1 { animation: sway 3.2s ease-in-out infinite alternate; }
   .fox-0, .fox-2 { animation: sway 4s ease-in-out infinite alternate-reverse; }
   @keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
-  .flyer { opacity: 0; transform: translate(64px, 52px); }
+  .flyer { opacity: 0; transform: translate(64px, 44px); }
   .flyer-inner { transform: scale(0.35); }
   .fox-wings { transform-box: fill-box; transform-origin: 50% 30%; }
 
@@ -198,9 +198,9 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
 
   /* ---- waking up when the walker reaches the stop ---- */
   /* the kangaroo hops off to the left, out of the frame */
-  :global(.stop.here) .critter-kangaroo { animation: roo-away 3.4s cubic-bezier(.45,0,.7,1) 0.3s forwards; }
-  :global(.stop.here) .roo { animation: hop 0.5s cubic-bezier(.3,.7,.4,1) 0.3s 7; }
-  :global(.stop.here) .roo-shadow { opacity: 0; }
+  :global(.stop.here) .critter-kangaroo { animation: roo-away 4.5s cubic-bezier(.45,0,.7,1) 2.2s forwards; }
+  :global(.stop.here) .roo { animation: hop 0.55s cubic-bezier(.3,.7,.4,1) 2.2s 9; }
+  :global(.stop.here) .roo-shadow { opacity: 0; transition: opacity 0.2s 2.2s; }
   @keyframes roo-away { to { transform: translateX(-110vw); } }
   @keyframes hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(2px) scale(1.05, 0.94); } 50% { transform: translateY(-26px) rotate(-8deg); } }
   :global(.stop.here) .kooka-head { animation: laugh 0.28s ease-in-out 8 alternate; }
@@ -208,14 +208,14 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
   :global(.stop.here) .hat { animation: swing 1.6s ease-in-out 2; }
   @keyframes swing { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(7deg); } 75% { transform: rotate(-6deg); } }
   /* the middle flying fox lets go, opens its wings and flies off, big */
-  :global(.stop.here) .fox-1 { animation: none; opacity: 0; transition: opacity 0.25s; }
-  :global(.stop.here) .flyer { animation: flyoff 3.4s cubic-bezier(.4,0,.6,1) forwards; }
-  :global(.stop.here) .flyer-inner { animation: grow 0.6s ease-out forwards; }
-  :global(.stop.here) .fox-wings { animation: flap 0.34s ease-in-out infinite alternate; }
+  :global(.stop.here) .fox-1 { animation: none; opacity: 0; transition: opacity 0.3s 0.6s; }
+  :global(.stop.here) .flyer { animation: flyoff 8s cubic-bezier(.35,0,.65,1) 0.6s forwards; }
+  :global(.stop.here) .flyer-inner { animation: grow 1.2s ease-out 0.6s forwards; }
+  :global(.stop.here) .fox-wings { animation: flap 0.5s ease-in-out infinite alternate; }
   @keyframes flyoff {
-    0% { opacity: 1; transform: translate(64px, 52px); }
-    18% { opacity: 1; transform: translate(70px, 70px); }
-    100% { opacity: 1; transform: translate(560px, -240px); }
+    0% { opacity: 1; transform: translate(64px, 44px); }
+    12% { opacity: 1; transform: translate(68px, 60px); }
+    100% { opacity: 1; transform: translate(900px, -420px); }
   }
   @keyframes grow { to { transform: scale(1.15); } }
   @keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(0.35); } }
