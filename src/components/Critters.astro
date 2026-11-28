@@ -1,0 +1,206 @@
+---
+// Bush critters and props that sit beside the home-page trail.
+// Day ones show in light mode, night ones in dark mode. Each one wakes up (moves) when the
+// walker reaches its stop: the stop <li> gets the class "here". Reduced motion keeps them still.
+interface Props { kind: "kangaroo" | "kookaburra" | "hat" | "camp" | "flyingfoxes" | "snake" }
+const { kind } = Astro.props;
+const night = ["camp", "flyingfoxes", "snake"].includes(kind);
+---
+<div class:list={["critter", `critter-${kind}`, night ? "night" : "day"]} aria-hidden="true">
+  {kind === "kangaroo" && (
+    <svg viewBox="0 0 120 110">
+      <g class="roo">
+        <path class="roo-tail" d="M12 100 C30 98 46 92 54 80" />
+        <ellipse class="roo-fur" cx="62" cy="64" rx="17" ry="27" transform="rotate(-24 62 64)" />
+        <ellipse class="roo-fur" cx="57" cy="84" rx="17" ry="12" />
+        <path class="roo-foot" d="M50 97 L88 99" />
+        <path class="roo-fur" d="M70 46 C74 38 76 34 80 30 L86 36 C82 40 78 46 74 52 Z" />
+        <ellipse class="roo-fur" cx="82" cy="31" rx="11" ry="7.5" transform="rotate(-8 82 31)" />
+        <ellipse class="roo-fur" cx="92" cy="34" rx="6" ry="4" />
+        <path class="roo-ear" d="M75 27 L72 12 L80 25 Z M80 25 L82 10 L86 25 Z" />
+        <path class="roo-arm" d="M76 58 L86 66 M74 62 L83 70" />
+        <circle class="roo-eye" cx="85" cy="29" r="1.6" />
+        <circle class="roo-eye" cx="97" cy="34" r="1.2" />
+        <ellipse class="roo-belly" cx="68" cy="68" rx="7" ry="14" transform="rotate(-24 68 68)" />
+      </g>
+      <ellipse class="ground-shadow" cx="62" cy="103" rx="40" ry="4" />
+    </svg>
+  )}
+  {kind === "kookaburra" && (
+    <svg viewBox="0 0 110 100">
+      <path class="branch" d="M2 74 C30 70 60 72 108 64 M78 68 C86 58 92 54 100 50" />
+      <g class="kooka">
+        <path class="kooka-tail" d="M34 62 L20 92 L30 94 L42 66 Z" />
+        <ellipse class="kooka-belly" cx="46" cy="50" rx="15" ry="19" />
+        <path class="kooka-wing" d="M34 38 C28 50 30 64 40 70 C44 58 46 46 42 36 Z" />
+        <path class="kooka-blue" d="M33 52 C32 58 34 63 38 66 C39 60 39 55 37 50 Z" />
+        <g class="kooka-head">
+          <circle class="kooka-belly" cx="50" cy="28" r="13" />
+          <path class="kooka-cap" d="M38 24 C42 14 56 13 62 22 C54 20 46 22 38 24 Z" />
+          <path class="kooka-stripe" d="M44 28 C50 27 56 28 60 30" />
+          <circle class="kooka-eye" cx="54" cy="28" r="2" />
+          <path class="kooka-beak" d="M60 27 L80 32 L60 34 Z" />
+          <path class="kooka-beak-lo" d="M60 32 L78 33 L60 35 Z" />
+        </g>
+        <path class="kooka-feet" d="M42 68 L40 74 M50 68 L50 73" />
+      </g>
+    </svg>
+  )}
+  {kind === "hat" && (
+    <svg viewBox="0 0 110 110">
+      <rect class="sign-post" x="50" y="22" width="8" height="84" rx="2" />
+      <path class="sign-board" d="M20 26 H78 L88 36 L78 46 H20 Z" />
+      <path class="sign-text" d="M28 36 H66" />
+      <g class="hat">
+        <path class="hat-crown" d="M38 66 C38 52 70 52 70 66 Z" />
+        <path class="hat-band" d="M38 63 H70 V67 H38 Z" />
+        <ellipse class="hat-brim" cx="54" cy="68" rx="26" ry="5" />
+        <circle class="hat-cork" cx="34" cy="76" r="2.4" /><path class="hat-string" d="M34 69 V74" />
+        <circle class="hat-cork" cx="44" cy="79" r="2.4" /><path class="hat-string" d="M44 71 V77" />
+        <circle class="hat-cork" cx="66" cy="78" r="2.4" /><path class="hat-string" d="M66 71 V76" />
+        <circle class="hat-cork" cx="75" cy="75" r="2.4" /><path class="hat-string" d="M75 69 V73" />
+      </g>
+      <ellipse class="ground-shadow" cx="54" cy="106" rx="22" ry="3" />
+    </svg>
+  )}
+  {kind === "camp" && (
+    <svg viewBox="0 0 150 100">
+      <circle class="fire-glow" cx="108" cy="78" r="40" />
+      <path class="tent" d="M8 92 L44 30 L80 92 Z" />
+      <path class="tent-side" d="M44 30 L80 92 L92 92 L58 34 Z" />
+      <path class="tent-door" d="M44 92 L44 58 L56 92 Z" />
+      <path class="tent-pole" d="M44 30 L44 22" />
+      <g class="fire">
+        <path class="log" d="M92 92 L124 82 M94 82 L126 92" />
+        <path class="flame flame-1" d="M108 86 C98 76 104 66 108 56 C112 66 120 74 108 86 Z" />
+        <path class="flame flame-2" d="M108 86 C102 80 105 73 108 68 C111 74 115 80 108 86 Z" />
+      </g>
+    </svg>
+  )}
+  {kind === "flyingfoxes" && (
+    <svg viewBox="0 0 130 110">
+      <path class="branch" d="M4 18 C40 12 80 16 126 10" />
+      {[[30, 0], [62, 1], [96, 2]].map(([x, i]) => (
+        <g class={`fox fox-${i}`} transform={`translate(${x} 18)`}>
+          <path class="fox-feet" d="M-3 0 V5 M3 0 V5" />
+          <path class="fox-body" d="M-10 6 C-12 22 -8 38 0 44 C8 38 12 22 10 6 Z" />
+          <path class="fox-ruff" d="M-7 34 C-4 40 4 40 7 34 C5 30 -5 30 -7 34 Z" />
+          <ellipse class="fox-head" cx="0" cy="47" rx="6" ry="7" />
+          <path class="fox-head" d="M-5 52 L-7 58 L-2 54 Z M5 52 L7 58 L2 54 Z" />
+          <circle class="fox-eye" cx="-2.2" cy="46" r="1" /><circle class="fox-eye" cx="2.2" cy="46" r="1" />
+        </g>
+      ))}
+      <g class="flyer">
+        <path class="fox-wing" d="M0 0 C-10 -10 -24 -8 -34 0 C-28 0 -24 4 -22 8 C-16 4 -8 6 0 6 C8 6 16 4 22 8 C24 4 28 0 34 0 C24 -8 10 -10 0 0 Z" />
+        <ellipse class="fox-body" cx="0" cy="2" rx="5" ry="8" />
+      </g>
+    </svg>
+  )}
+  {kind === "snake" && (
+    <svg viewBox="0 0 160 60">
+      <g class="snake">
+        <path class="snake-body" d="M6 40 C20 22 34 22 46 36 C58 50 72 50 84 36 C96 22 110 22 122 34" />
+        <path class="snake-belly" d="M6 40 C20 22 34 22 46 36 C58 50 72 50 84 36 C96 22 110 22 122 34" />
+        <ellipse class="snake-head" cx="128" cy="34" rx="10" ry="6.5" />
+        <circle class="snake-eye" cx="131" cy="31.5" r="1.4" />
+        <path class="snake-tongue" d="M138 35 L146 35 L150 32 M146 35 L150 38" />
+      </g>
+      <ellipse class="ground-shadow" cx="80" cy="54" rx="64" ry="3" />
+    </svg>
+  )}
+</div>
+
+<style>
+  .critter { position: absolute; pointer-events: none; z-index: 0; }
+  .critter svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .night { display: none; }
+  :global(:root[data-theme="dark"]) .night { display: block; }
+  :global(:root[data-theme="dark"]) .day { display: none; }
+  .ground-shadow { fill: color-mix(in srgb, var(--ink) 14%, transparent); }
+  .branch { fill: none; stroke: #8a6a4c; stroke-width: 5; stroke-linecap: round; }
+
+  /* kangaroo */
+  .roo-fur { fill: #b8784e; }
+  .roo-belly { fill: #e2c2a0; }
+  .roo-tail { fill: none; stroke: #a86a42; stroke-width: 8; stroke-linecap: round; }
+  .roo-foot { fill: none; stroke: #8f5634; stroke-width: 6; stroke-linecap: round; }
+  .roo-ear { fill: #8f5634; }
+  .roo-arm { fill: none; stroke: #8f5634; stroke-width: 3; stroke-linecap: round; }
+  .roo-eye { fill: #1d2326; }
+  .roo { transform-box: fill-box; transform-origin: 50% 100%; }
+
+  /* kookaburra */
+  .kooka-belly { fill: #f1ebdf; }
+  .kooka-wing, .kooka-cap { fill: #7a5a3e; }
+  .kooka-tail { fill: #a0603a; }
+  .kooka-blue { fill: #5b8fb0; }
+  .kooka-stripe { fill: none; stroke: #5a4330; stroke-width: 3; stroke-linecap: round; }
+  .kooka-eye { fill: #1d2326; }
+  .kooka-beak { fill: #2f3b3f; } .kooka-beak-lo { fill: #e9d8b8; }
+  .kooka-feet { stroke: #6b6056; stroke-width: 2; stroke-linecap: round; }
+  .kooka-head { transform-box: fill-box; transform-origin: 30% 80%; }
+
+  /* hat on a signpost */
+  .sign-post { fill: #8a6a4c; }
+  .sign-board { fill: var(--sign); }
+  .sign-text { stroke: rgba(255,255,255,0.55); stroke-width: 3; stroke-linecap: round; }
+  .hat-crown { fill: #b5a06a; } .hat-band { fill: #5f6b3a; } .hat-brim { fill: #a38d58; }
+  .hat-cork { fill: #c98a4b; } .hat-string { stroke: #5a4330; stroke-width: 1; }
+  .hat { transform-box: view-box; transform-origin: 54px 60px; }
+
+  /* camp */
+  .tent { fill: #c47a32; } .tent-side { fill: #9a5c25; } .tent-door { fill: #2a1f18; }
+  .tent-pole { stroke: #d9cbb4; stroke-width: 2.5; stroke-linecap: round; }
+  .log { stroke: #6e4527; stroke-width: 6; stroke-linecap: round; }
+  .flame-1 { fill: #f08a2c; } .flame-2 { fill: #ffd25e; }
+  .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 0.9s ease-in-out infinite alternate; }
+  .flame-2 { animation-duration: 0.6s; }
+  .fire-glow { fill: rgba(255, 170, 80, 0.16); animation: glow 1.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+  @keyframes flicker { from { transform: scale(1, 1) skewX(0deg); } to { transform: scale(0.92, 1.1) skewX(4deg); } }
+  @keyframes glow { from { opacity: 0.7; } to { opacity: 1; transform: scale(1.06); } }
+
+  /* flying foxes */
+  .fox-body, .fox-head { fill: #3b2b23; }
+  .fox-ruff { fill: #b06a32; }
+  .fox-feet { stroke: #3b2b23; stroke-width: 2; }
+  .fox-eye { fill: #e9c27a; }
+  .fox-wing { fill: #4a372c; }
+  .fox { transform-box: fill-box; transform-origin: 50% 0%; }
+  .fox-1 { animation: sway 3.2s ease-in-out infinite alternate; }
+  .fox-0, .fox-2 { animation: sway 4s ease-in-out infinite alternate-reverse; }
+  @keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+  .flyer { opacity: 0; transform: translate(62px, 40px); }
+  .fox-wing { transform-box: fill-box; transform-origin: 50% 40%; }
+
+  /* snake */
+  .snake-body { fill: none; stroke: #3a3026; stroke-width: 10; stroke-linecap: round; }
+  .snake-belly { fill: none; stroke: #c98a4b; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 6; }
+  .snake-head { fill: #3a3026; }
+  .snake-eye { fill: #e9c27a; }
+  .snake-tongue { fill: none; stroke: #d0463a; stroke-width: 1.6; stroke-linecap: round; opacity: 0; }
+
+  /* ---- waking up when the walker reaches the stop ---- */
+  :global(.stop.here) .roo { animation: hop 0.55s cubic-bezier(.3,.7,.4,1) 3; }
+  @keyframes hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(2px) scale(1.04, 0.94); } 50% { transform: translateY(-22px) rotate(-6deg); } }
+  :global(.stop.here) .kooka-head { animation: laugh 0.28s ease-in-out 8 alternate; }
+  @keyframes laugh { from { transform: rotate(0); } to { transform: rotate(-14deg); } }
+  :global(.stop.here) .hat { animation: swing 1.6s ease-in-out 2; }
+  @keyframes swing { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(7deg); } 75% { transform: rotate(-6deg); } }
+  :global(.stop.here) .flyer { animation: flyoff 3.2s ease-in 0.2s 1 forwards; }
+  :global(.stop.here) .fox-1 { animation: none; opacity: 0; transition: opacity 0.2s; }
+  :global(.stop.here) .fox-wing { animation: flap 0.22s ease-in-out infinite alternate; }
+  @keyframes flyoff { 0% { opacity: 1; transform: translate(62px, 40px) scale(0.8); } 100% { opacity: 0; transform: translate(220px, -90px) scale(1); } }
+  @keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-0.5); } }
+  .snake { transform: translateX(-30px); transition: transform 2.6s ease-out; }
+  :global(.stop.here) .snake { transform: translateX(10px); }
+  :global(.stop.here) .snake-body, :global(.stop.here) .snake-belly { animation: slither 0.7s ease-in-out 4 alternate; }
+  :global(.stop.here) .snake-tongue { animation: flick 0.5s steps(2) 6; }
+  @keyframes slither { to { transform: translateY(3px) scaleX(1.04); } }
+  @keyframes flick { 50% { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .critter *, :global(.stop.here) .critter * { animation: none !important; transition: none !important; }
+    .snake { transform: none; }
+    :global(.stop.here) .fox-1 { opacity: 1; }
+  }
+</style>
