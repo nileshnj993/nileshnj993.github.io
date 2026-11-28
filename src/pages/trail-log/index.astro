@@ -8,12 +8,16 @@ const filters = [["all", "Everything"], ...Object.entries(TRACKS).map(([k, v]) =
 import at from "../../data/alltrails.json";
 const fmt = (n: number) => n.toLocaleString("en-AU", { maximumFractionDigits: 1 });
 type Year = (typeof at.years)[number];
+// Plain-language comparisons so the numbers mean something at a glance.
+const hours = (t?: string | null) => { const m = t?.match(/(\d+)\s*h(?:\s*(\d+))?/); return m ? +m[1] + (+(m[2] ?? 0)) / 60 : null; };
+const times = (r: number) => (r < 1.25 ? "once" : r < 1.75 ? "one and a half times" : r < 2.25 ? "twice" : `${Math.round(r)} times`);
+const distNote = (km: number) => { const r = km / 116; return r >= 1.8 && r < 2.3 ? "Melbourne to Ballarat and back" : `Melbourne to Ballarat ${times(r)}`; };
 const totalsFor = (y: Year) => [
-  y.distanceKm != null && { label: "Walked", value: `${fmt(y.distanceKm)} km` },
-  y.elevationM != null && { label: "Climbed", value: `${fmt(y.elevationM)} m` },
-  y.completed != null && { label: "Walks", value: String(y.completed) },
-  y.movingTime && { label: "On the move", value: y.movingTime },
-].filter(Boolean) as { label: string; value: string }[];
+  y.distanceKm != null && { label: "Walked", value: `${fmt(y.distanceKm)} km`, note: distNote(y.distanceKm) },
+  y.elevationM != null && { label: "Climbed", value: `${fmt(y.elevationM)} m`, note: `Kosciuszko from sea level, ${times(y.elevationM / 2228)}` },
+  y.completed != null && { label: "Walks", value: String(y.completed), note: y.distanceKm ? `About ${fmt(y.distanceKm / y.completed)} km each` : null },
+  y.movingTime && { label: "On the move", value: y.movingTime, note: y.completed && hours(y.movingTime) ? `Around ${fmt(Math.round((hours(y.movingTime)! / y.completed) * 2) / 2)} h a walk` : null },
+].filter(Boolean) as { label: string; value: string; note?: string | null }[];
 const years = [...at.years].sort((a, b) => a.year - b.year);
 const latest = years.length - 1;
 const icons: Record<string, string> = {
@@ -56,7 +60,7 @@ const icons: Record<string, string> = {
                 )}
               </div>
               <dl class="reg-totals">
-                {totalsFor(y).map((t) => <div><dt>{t.label}</dt><dd>{t.value}</dd></div>)}
+                {totalsFor(y).map((t) => <div><dt>{t.label}</dt><dd>{t.value}</dd>{t.note && <dd class="note">{t.note}</dd>}</div>)}
               </dl>
               <p class="reg-foot">
                 {at.profileUrl && <a href={at.profileUrl}>Follow along on AllTrails <span aria-hidden="true">→</span></a>}
@@ -137,7 +141,7 @@ const icons: Record<string, string> = {
     transform: rotate(-0.4deg);
   }
   .register[hidden], .reg-year[hidden] { display: none; }
-  .reg-year { display: grid; grid-template-columns: minmax(0, 1fr) 260px; }
+  .reg-year { display: grid; }
   .reg-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .reg-nav { display: flex; gap: 6px; }
   .reg-nav button { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
@@ -147,16 +151,20 @@ const icons: Record<string, string> = {
   .reg-nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   .reg-main { padding: 20px 24px 18px; display: grid; gap: 18px; align-content: space-between; }
   .reg-kicker { margin: 0; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ochre); font-weight: 700; }
-  .reg-totals { margin: 0; display: flex; flex-wrap: wrap; gap: 14px 32px; }
+  .reg-totals { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 0; }
+  .reg-totals > div { padding: 0 18px; border-left: 1px dashed var(--edge); display: grid; align-content: start; gap: 2px; }
+  .reg-totals > div:first-child { padding-left: 0; border-left: 0; }
+  .reg-totals .note { font-family: var(--font-sans); font-weight: 400; font-size: 0.85rem; color: var(--ink-soft); white-space: normal; line-height: 1.35; margin-top: 4px; }
   .reg-totals dt { font-size: 0.82rem; color: var(--ink-soft); }
   .reg-totals dd { margin: 0; font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.4rem, 3vw, 1.8rem); line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--eucalypt-deep); }
   .reg-foot { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; font-size: 0.9rem; }
   .reg-foot a { font-weight: 700; }
-  .reg-stamps { position: relative; padding: 20px 20px 18px 24px; border-left: 2px dashed var(--edge); display: grid; gap: 10px; align-content: start; }
-  .reg-stamps::before, .reg-stamps::after { content: ""; position: absolute; left: -10px; width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--edge); }
-  .reg-stamps::before { top: -10px; clip-path: inset(50% 0 0 0); }
-  .reg-stamps::after { bottom: -10px; clip-path: inset(0 0 50% 0); }
-  .reg-stamps ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .reg-stamps { position: relative; padding: 16px 24px 18px; border-top: 2px dashed var(--edge); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+  .reg-stamps::before, .reg-stamps::after { content: ""; position: absolute; top: -10px; width: 18px; height: 18px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--edge); }
+  .reg-stamps::before { left: -10px; clip-path: inset(0 0 0 50%); }
+  .reg-stamps::after { right: -10px; clip-path: inset(0 50% 0 0); }
+  .reg-stamps .reg-kicker { writing-mode: vertical-rl; transform: rotate(180deg); }
+  .reg-stamps ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
   .stamp {
     width: 104px; height: 104px; border-radius: 50%; display: grid; place-content: center; justify-items: center; gap: 1px; text-align: center;
     color: #9a5a22; border: 2.5px solid currentColor; outline: 1px solid currentColor; outline-offset: -7px;
@@ -170,11 +178,14 @@ const icons: Record<string, string> = {
   .stamp span { font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; max-width: 80px; line-height: 1.15; }
   @media (max-width: 680px) {
     .register { transform: none; }
-    .reg-year { grid-template-columns: 1fr; }
-    .reg-stamps { border-left: 0; border-top: 2px dashed var(--edge); padding: 18px 16px; }
-    .reg-stamps::before, .reg-stamps::after { display: none; }
+    .reg-totals { grid-template-columns: 1fr 1fr; }
+    .reg-totals > div { padding: 0 0 0 12px; }
+    .reg-totals > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .reg-stamps { padding: 14px 12px; justify-content: center; }
+    .reg-stamps .reg-kicker { writing-mode: horizontal-tb; transform: none; width: 100%; text-align: center; }
+    .reg-stamps ul { justify-content: center; gap: 6px; }
     .reg-main { padding: 18px 18px 16px; }
-    .stamp { width: 98px; height: 98px; }
+    .stamp { width: 90px; height: 90px; }
     .stamp strong { font-size: 0.9rem; }
     .stamp span { font-size: 0.56rem; }
   }
