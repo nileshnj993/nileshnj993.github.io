@@ -1,16 +1,55 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import TrailClosed from "../components/TrailClosed.astro";
+
+const ways = [
+  { label: "Email", value: "nileshnj993@gmail.com", href: "mailto:nileshnj993@gmail.com", note: "Best for anything longer than a sentence." },
+  { label: "LinkedIn", value: "linkedin.com/in/nileshnj", href: "https://www.linkedin.com/in/nileshnj", note: "For work things." },
+  { label: "GitHub", value: "github.com/nileshnj993", href: "https://github.com/nileshnj993", note: "Where the code lives." },
+];
 ---
-<BaseLayout title="Say hi">
-  <section class="wrap page">
+<BaseLayout title="Say hi" description="How to get in touch with Nilesh Jain.">
+  <section class="wrap page-head">
     <p class="eyebrow">Contact</p>
     <h1>Say hi</h1>
-    <p class="prose lead">The best ways to reach me.</p>
-    <TrailClosed phase="Phase 2" />
+    <p class="prose lead">
+      Want to talk about AI, a project, a job, or a good walk near Melbourne? I'm always up for it.
+      Pick whichever track suits you.
+    </p>
+  </section>
+
+  <section class="wrap">
+    <ul class="ways">
+      {ways.map((w) => (
+        <li>
+          <a href={w.href}>
+            <span class="label">{w.label}</span>
+            <span class="value">{w.value}</span>
+            <span class="note">{w.note}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="muted based">Based in Melbourne, Australia (AEST/AEDT).</p>
   </section>
 </BaseLayout>
+
 <style>
-  .page { padding-top: clamp(80px, 14vw, 150px); padding-bottom: 48px; }
+  .page-head { padding-top: clamp(80px, 14vw, 150px); padding-bottom: 12px; }
   .lead { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--ink-soft); }
+  .ways { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; max-width: 640px; }
+  .ways a {
+    --notch: 22px;
+    display: grid; gap: 2px;
+    padding: 14px calc(var(--notch) + 20px) 14px 22px;
+    text-decoration: none;
+    background: var(--sign); color: var(--sign-text);
+    background-image: repeating-linear-gradient(176deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 7px), linear-gradient(var(--sign), var(--sign));
+    clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% 50%, calc(100% - var(--notch)) 100%, 0 100%);
+    transition: transform 160ms ease;
+  }
+  .ways a:hover { transform: translateX(4px); color: var(--sign-text); }
+  .label { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; }
+  .value { font-family: var(--font-serif); font-weight: 600; font-size: clamp(1.1rem, 3.6vw, 1.35rem); overflow-wrap: anywhere; }
+  .note { font-size: 0.92rem; opacity: 0.85; }
+  .based { padding-block: 28px 56px; }
 </style>

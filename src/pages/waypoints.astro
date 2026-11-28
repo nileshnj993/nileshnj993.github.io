@@ -1,16 +1,146 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import TrailClosed from "../components/TrailClosed.astro";
+
+// repo: null means "no link yet". Private repos are linked anyway and will open once made public.
+const projects = [
+  {
+    name: "Explaining AI exposure",
+    kind: "Research · in progress",
+    summary:
+      "Some jobs are said to be far more exposed to AI than others, but the scores rarely say why. I'm working on a way to explain them by breaking each occupation down into the kinds of tasks people actually do.",
+    why: "If a score is going to shape policy or what people study, it should be explainable to the people it's about.",
+    learned: "This one is still unpublished, so the details will come once it's out.",
+    tags: ["LLMs", "Labour economics", "Explainability"],
+    repo: null,
+  },
+  {
+    name: "Counting LEGO studs",
+    kind: "University project",
+    summary:
+      "Can a model learn what a LEGO brick is made of just by compressing pictures of it? I trained CNN autoencoders on over 20,000 brick images and tested whether their latent space captured how many studs each brick had.",
+    why: "I wanted to know whether learned representations pick up real physical structure, or just pixels that happen to correlate with it.",
+    learned:
+      "They do capture structure, but they blur neighbouring counts together. Getting the evaluation honest, with nested cross-validation and splits that didn't leak, took as long as the modelling.",
+    tags: ["PyTorch", "Autoencoders", "Representation learning"],
+    repo: null,
+  },
+  {
+    name: "t-and-see",
+    kind: "Chrome extension",
+    summary:
+      "Terms and conditions nobody reads, summarised in plain language. It pulls out the key points and flags clauses that look suspicious or risky before you click Agree.",
+    why: "Everyone clicks Agree without reading. I wanted the five-second version that tells you whether you should slow down.",
+    learned: "Most of the work is deciding what counts as risky and saying it plainly, not the summarising itself.",
+    tags: ["Chrome extension", "JavaScript"],
+    repo: "https://github.com/nileshnj993/t-and-see",
+  },
+  {
+    name: "placement-updates",
+    kind: "Side project · 2022",
+    summary:
+      "A small Node.js app that listed every company that came to MIT Manipal for placements in the 2022 batch, so nobody had to scroll through group chats to find out.",
+    why: "The information existed, it just lived in a hundred different messages.",
+    learned: "Building something your friends actually use teaches you more about shipping than most coursework does.",
+    tags: ["Node.js"],
+    repo: "https://github.com/nileshnj993/placement-updates",
+  },
+];
+
+const sideTrails = [
+  {
+    name: "House prices from photos alone",
+    text: "Predicting a house's price from its images only, using vision transformers (DINOv3, CLIP) to classify into price bands and then regress within them.",
+  },
+  {
+    name: "Tennis match outcomes",
+    text: "Predicting the winner of tennis matches before they are played.",
+  },
+];
 ---
-<BaseLayout title="Waypoints">
-  <section class="wrap page">
+<BaseLayout title="Waypoints" description="A few projects Nilesh Jain has built, from AI exposure research to a Chrome extension that reads the terms and conditions for you.">
+  <section class="wrap page-head">
     <p class="eyebrow">Projects</p>
     <h1>Waypoints</h1>
-    <p class="prose lead">A handful of things I've built, each with the story of why.</p>
-    <TrailClosed phase="Phase 2" />
+    <p class="prose lead">
+      A few places I've stopped along the way. Each one has a story about why I built it and what it taught me.
+    </p>
+  </section>
+
+  <section class="wrap" aria-label="Projects">
+    <ol class="waypoints">
+      {projects.map((p, i) => (
+        <li class="wp">
+          <div class="wp-pin" aria-hidden="true">
+            <svg viewBox="0 0 32 40"><path d="M16 1C8 1 2 7 2 15c0 10 14 24 14 24s14-14 14-24C30 7 24 1 16 1Z" /><text x="16" y="20" text-anchor="middle">{i + 1}</text></svg>
+          </div>
+          <article>
+            <p class="kind">{p.kind}</p>
+            <h2>{p.name}</h2>
+            <p>{p.summary}</p>
+            <dl>
+              <div><dt>Why I built it</dt><dd>{p.why}</dd></div>
+              <div><dt>What I learned</dt><dd>{p.learned}</dd></div>
+            </dl>
+            <div class="foot">
+              <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+              {p.repo ? (
+                <a class="repo" href={p.repo}>Code on GitHub <span aria-hidden="true">→</span></a>
+              ) : (
+                <span class="repo muted">Code not public yet</span>
+              )}
+            </div>
+          </article>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap side" aria-labelledby="side-h">
+    <h2 id="side-h">Side trails</h2>
+    <p class="muted">Smaller university projects, for the curious.</p>
+    <ul>
+      {sideTrails.map((s) => (
+        <li><strong>{s.name}.</strong> {s.text}</li>
+      ))}
+    </ul>
   </section>
 </BaseLayout>
+
 <style>
-  .page { padding-top: clamp(80px, 14vw, 150px); padding-bottom: 48px; }
+  .page-head { padding-top: clamp(80px, 14vw, 150px); padding-bottom: 12px; }
   .lead { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--ink-soft); }
+
+  .waypoints { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 28px; }
+  .wp { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .wp-pin svg { width: 40px; height: 50px; display: block; }
+  .wp-pin path { fill: var(--ochre); transition: fill var(--theme-ms) ease; }
+  .wp-pin text { fill: var(--paper); font: 700 14px var(--font-sans); }
+  article {
+    padding: 22px 24px 18px;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--paper) 90%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--granite) 40%, transparent);
+    max-width: 760px;
+  }
+  article h2 { font-size: clamp(1.4rem, 3vw, 1.75rem); margin-bottom: 0.4em; }
+  .kind { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ochre); margin-bottom: 0.3em; }
+  dl { display: grid; gap: 10px; margin: 0 0 16px; }
+  dl div { padding-left: 14px; border-left: 3px solid var(--eucalypt); }
+  dt { font-family: var(--font-serif); font-weight: 600; }
+  dd { margin: 0; color: var(--ink-soft); }
+  .foot { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+  .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags li { font-size: 0.82rem; padding: 2px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--granite) 60%, transparent); color: var(--ink-soft); }
+  .repo { font-weight: 600; font-size: 0.95rem; }
+
+  .side { padding-block: 40px 56px; }
+  .side h2 { margin-bottom: 0.2em; }
+  .side ul { margin: 12px 0 0; padding-left: 1.2em; max-width: var(--measure); display: grid; gap: 8px; }
+  .side li::marker { color: var(--ochre); }
+
+  @media (max-width: 520px) {
+    .wp { grid-template-columns: 1fr; gap: 6px; }
+    .wp-pin svg { width: 30px; height: 38px; }
+    article { padding: 18px 16px 14px; }
+  }
 </style>

@@ -1,16 +1,171 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import TrailClosed from "../components/TrailClosed.astro";
+
+// The career, as a waymarked trail. Oldest first: you walk it from the trailhead to "you are here".
+const markers = [
+  {
+    year: "2018",
+    place: "Manipal, India",
+    title: "Trailhead: engineering school",
+    body: "Four years of Computer and Communication Engineering at Manipal Institute of Technology. Somewhere between the coursework I built a small app that tracked which companies came for placements, because everyone in my batch kept asking.",
+  },
+  {
+    year: "2021",
+    place: "Remote",
+    title: "First real code: Mainstreamtek",
+    body: "An internship building backend services and real-time patient monitoring pipelines. My first brush with healthcare data, and with how much care it needs.",
+  },
+  {
+    year: "2022",
+    place: "Bangalore, India",
+    title: "Three years at Sabre",
+    body: "I joined as an intern and left as a Software Development Engineer III. Most of it was backend work in Java and Spring Boot, moving applications onto Google Cloud, and keeping release cycles on track. I also got used to demoing to leadership and answering customers directly, and I was trying out LLM tools on the team's day-to-day work before that was normal.",
+  },
+  {
+    year: "2025",
+    place: "Melbourne",
+    title: "Back to study",
+    body: "I moved to Melbourne for a Master of Information Technology in Artificial Intelligence at the University of Melbourne: computer vision, statistical machine learning, reinforcement learning and the ethics of AI. I've also mentored first-year students and spent a few mornings weeding the campus garden.",
+  },
+  {
+    year: "2025",
+    place: "Melbourne",
+    title: "AI at Apollo Medical Imaging",
+    body: "Part-time, I build deep learning systems that help predict stroke outcomes from CT imaging and clinical data, and help get them running inside hospitals. It's the most careful engineering I've done, because the end user is a clinician making a decision.",
+  },
+];
+
+const offTrail = [
+  { name: "Bushwalking", text: "Most weekends, somewhere around Melbourne. The Trail Log has the write-ups." },
+  { name: "Toastmasters", text: "Three years with the Travelators club in Bangalore, including a stint as President." },
+  { name: "Community gardens", text: "Weeding, composting and general upkeep. Good for the head." },
+  { name: "Watching sport", text: "Usually while second-guessing the tactics. It's half the reason I got into data." },
+];
 ---
-<BaseLayout title="About">
-  <section class="wrap page">
+<BaseLayout title="About" description="How Nilesh Jain got from Manipal to Melbourne: software at Sabre, AI study at UniMelb and medical imaging at Apollo.">
+  <section class="wrap page-head">
     <p class="eyebrow">My story</p>
     <h1>About</h1>
-    <p class="prose lead">How I got from Manipal to Melbourne, told as a trail with markers along the way.</p>
-    <TrailClosed phase="Phase 2" />
+    <div class="prose">
+      <p class="lead">
+        I'm Nilesh. I spent three years writing backend software before I went back to study AI, and
+        now I work somewhere in between: building models, and building the plumbing that gets them
+        into the real world.
+      </p>
+      <p>
+        I like problems where the data is messy and the stakes are real. Outside work you'll find me on
+        a bush track, at a Toastmasters meeting, or arguing with the TV about a team's strategy.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap trail-section" aria-labelledby="trail-h">
+    <h2 id="trail-h">The trail so far</h2>
+    <ol class="trail">
+      {markers.map((m) => (
+        <li class="marker">
+          <div class="post" aria-hidden="true">
+            <span class="km">{m.year}</span>
+          </div>
+          <div class="card">
+            <p class="where">{m.place}</p>
+            <h3>{m.title}</h3>
+            <p>{m.body}</p>
+          </div>
+        </li>
+      ))}
+      <li class="marker here">
+        <div class="post" aria-hidden="true"><span class="km">Now</span></div>
+        <div class="card">
+          <p class="where">You are here</p>
+          <h3>Still walking</h3>
+          <p>Finishing my Master's, building at Apollo, and writing things down in the <a href="/trail-log/">Trail Log</a>.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap" aria-labelledby="off-h">
+    <h2 id="off-h">Off the trail</h2>
+    <ul class="off">
+      {offTrail.map((o) => (
+        <li><strong>{o.name}</strong><span>{o.text}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap resume">
+    <p>
+      Prefer the one-page version?
+      <a href="/files/Nilesh-Jain-Resume.pdf">Download my resume (PDF)</a>
+    </p>
   </section>
 </BaseLayout>
+
 <style>
-  .page { padding-top: clamp(80px, 14vw, 150px); padding-bottom: 48px; }
-  .lead { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--ink-soft); }
+  .page-head { padding-top: clamp(80px, 14vw, 150px); padding-bottom: 12px; }
+  .lead { font-size: clamp(1.15rem, 2.4vw, 1.3rem); }
+  h2 { margin-top: 1.6em; }
+
+  /* ---- the waymarked trail ---- */
+  .trail {
+    --track: 4px;
+    --post-w: 64px;
+    list-style: none; margin: 24px 0 0; padding: 0;
+    position: relative;
+    display: grid; gap: 22px;
+  }
+  /* dashed walking track down the left */
+  .trail::before {
+    content: ""; position: absolute; top: 18px; bottom: 18px;
+    left: calc(var(--post-w) / 2 - var(--track) / 2);
+    width: var(--track);
+    background: repeating-linear-gradient(to bottom, var(--ochre) 0 10px, transparent 10px 18px);
+    opacity: 0.7;
+  }
+  .marker { display: grid; grid-template-columns: var(--post-w) minmax(0, 1fr); gap: 18px; align-items: start; position: relative; }
+  .post { display: grid; place-items: center; padding-top: 10px; }
+  /* trail marker: a triangle on a small board */
+  .km {
+    position: relative;
+    display: inline-grid; place-items: center;
+    min-width: 56px; padding: 6px 6px 5px;
+    background: var(--sign); color: var(--sign-text);
+    font-family: var(--font-serif); font-weight: 600; font-size: 0.95rem;
+    border-radius: 4px;
+    box-shadow: 0 0 0 4px var(--paper);
+    transition: background-color var(--theme-ms) ease, box-shadow var(--theme-ms) ease;
+  }
+  .km::before {
+    content: ""; position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+    border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 9px solid var(--ochre);
+  }
+  .here .km { background: var(--eucalypt-deep); }
+  :root[data-theme="dark"] .here .km { color: #10181b; }
+
+  .card {
+    padding: 16px 20px 6px;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--granite) 40%, transparent);
+    max-width: 62ch;
+  }
+  .card h3 { margin-bottom: 0.35em; }
+  .where { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ochre); margin-bottom: 0.3em; }
+
+  /* ---- off the trail ---- */
+  .off { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 14px 28px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .off li { display: grid; gap: 2px; padding-left: 16px; border-left: 3px solid var(--eucalypt); }
+  .off strong { font-family: var(--font-serif); font-size: 1.1rem; }
+  .off span { color: var(--ink-soft); }
+
+  .resume { padding-block: 32px 56px; }
+  .resume a { font-weight: 600; }
+
+  @media (max-width: 520px) {
+    .trail { --post-w: 52px; }
+    .marker { gap: 12px; }
+    .km { min-width: 48px; font-size: 0.85rem; }
+    .card { padding: 14px 16px 4px; }
+  }
 </style>
