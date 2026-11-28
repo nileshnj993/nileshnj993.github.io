@@ -10,18 +10,19 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
   {kind === "kangaroo" && (
     <svg viewBox="0 0 120 120">
       <g class="roo-move"><g class="roo">
-        <path class="roo-dark" d="M46 92 C32 98 16 106 2 114 C14 102 28 92 42 84 Z" />
-        <ellipse class="roo-fur" cx="51" cy="86" rx="13" ry="11" />
-        <path class="roo-dark" d="M44 95 L80 101 C82 102 82 105 80 105 L44 102 Z" />
-        <path class="roo-fur" d="M40 86 C37 68 45 50 59 41 C65 38 70 42 68 50 C64 62 62 77 61 92 Z" />
-        <path class="roo-belly" d="M59 47 C55 60 55 75 57 89 C60 77 62 63 65 51 Z" />
-        <path class="roo-fur" d="M62 44 C63 38 66 33 70 30 L74 35 C70 38 67 42 66 47 Z" />
-        <ellipse class="roo-fur" cx="72" cy="31" rx="8.5" ry="6" transform="rotate(-12 72 31)" />
-        <ellipse class="roo-fur" cx="80" cy="33.5" rx="5.5" ry="3.6" transform="rotate(8 80 33.5)" />
-        <path class="roo-dark" d="M65 28 L62 13 L69 26 Z M68.5 26.5 L70 11.5 L73 26 Z" />
-        <path class="roo-arm" d="M63 54 L70 62 L73 61" />
-        <circle class="roo-eye" cx="74" cy="29.5" r="1.4" />
-        <circle class="roo-eye" cx="85" cy="33.5" r="1.1" />
+        <path class="roo-dark" d="M40 92 C28 98 14 106 2 114 C14 100 26 90 38 81 Z" />
+        <path class="roo-fur" d="M33 82 C28 62 40 45 59 39 C72 35 82 42 84 53 C86 64 78 74 67 81 C60 87 48 93 40 93 Z" />
+        <ellipse class="roo-thigh" cx="49" cy="82" rx="20" ry="15.5" transform="rotate(-18 49 82)" />
+        <path class="roo-dark" d="M41 95 L83 101 C85 102.5 84 106 81 106 L41 102 Z" />
+        <path class="roo-belly" d="M68 50 C77 54 79 65 72 76 C65 71 63 60 68 50 Z" />
+        <path class="roo-fur" d="M69 45 C73 37 79 32 86 31.5 L90 38 C84 40 80 45 78 51 Z" />
+        <ellipse class="roo-fur" cx="89" cy="34" rx="8.5" ry="6.2" transform="rotate(12 89 34)" />
+        <ellipse class="roo-fur" cx="97" cy="38.5" rx="5.5" ry="3.6" transform="rotate(24 97 38.5)" />
+        <path class="roo-dark" d="M83.5 30 L80 16.5 L87.5 28 Z M87 29 L88.5 15 L91.5 29 Z" />
+        <path class="roo-thigh" d="M71 59 C78 60 84 65 86 72 L81.5 74 C79 69 75 66 69.5 65 Z" />
+        <path class="roo-arm" d="M85.5 72.5 L88.5 77 M83 74 L85 78.5" />
+        <circle class="roo-eye" cx="91" cy="32.6" r="1.4" />
+        <circle class="roo-eye" cx="101" cy="39.8" r="1.1" />
       </g></g>
       <ellipse class="ground-shadow roo-shadow" cx="56" cy="107" rx="34" ry="3.5" />
     </svg>
@@ -138,6 +139,7 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
   .roo-fur { fill: #9c7d63; }
   .roo-dark { fill: #7b5f49; }
   .roo-belly { fill: #dcc8ae; }
+  .roo-thigh { fill: #8c6d55; }
   .roo-arm { fill: none; stroke: #7b5f49; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   .roo-eye { fill: #1d2326; }
   .roo { transform-box: fill-box; transform-origin: 50% 100%; }
