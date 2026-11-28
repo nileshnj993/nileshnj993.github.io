@@ -1,0 +1,58 @@
+<button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+  <span class="visually-hidden" data-label>Switch to night</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <g class="icon-sun">
+      <circle cx="12" cy="12" r="4.5" />
+      <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
+    </g>
+    <path class="icon-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+  </svg>
+</button>
+
+<script>
+  const KEY = "trail-theme";
+  const root = document.documentElement;
+  const btn = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  const label = btn?.querySelector("[data-label]");
+
+  const sync = () => {
+    const night = root.dataset.theme === "dark";
+    btn?.setAttribute("aria-pressed", String(night));
+    if (label) label.textContent = night ? "Switch to day" : "Switch to night";
+    btn?.setAttribute("title", night ? "Back to daylight" : "Head into the night");
+  };
+  sync();
+
+  btn?.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.classList.add("theme-changing");
+    root.dataset.theme = next;
+    try { localStorage.setItem(KEY, next); } catch {}
+    sync();
+    window.setTimeout(() => root.classList.remove("theme-changing"), 1000);
+  });
+</script>
+
+<style>
+  .theme-toggle {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: inline-grid; place-items: center;
+    border: 1.5px solid var(--granite);
+    background: var(--paper);
+    color: var(--ochre);
+    cursor: pointer;
+    transition: background-color var(--theme-ms) ease, color var(--theme-ms) ease, transform 200ms ease;
+  }
+  .theme-toggle:hover { transform: rotate(-12deg); }
+  .theme-toggle svg { width: 22px; height: 22px; overflow: visible; }
+  .icon-sun circle { fill: currentColor; }
+  .icon-sun path { stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .icon-moon { fill: currentColor; }
+  .icon-sun, .icon-moon {
+    transform-origin: 12px 12px;
+    transition: transform 500ms ease, opacity 400ms ease;
+  }
+  .icon-moon { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+  :global(:root[data-theme="dark"]) .icon-sun { opacity: 0; transform: rotate(90deg) scale(0.6); }
+  :global(:root[data-theme="dark"]) .icon-moon { opacity: 1; transform: none; }
+</style>

@@ -1,0 +1,128 @@
+/* ---------- Design tokens ---------- */
+:root {
+  /* Day on the trail */
+  --paper: #f4eee2;
+  --paper-2: #ebe3d2;
+  --ink: #2a2823;
+  --ink-soft: #5c574d;
+  --eucalypt: #4f7360;
+  --eucalypt-deep: #36503f;
+  --bark: #6e4f37;
+  --ochre: #b8732e;
+  --granite: #8b8c86;
+  --sign: #7a5a3e;
+  --sign-text: #fbf6ea;
+  --contour-opacity: 0.09;
+  --sky-top: #9cc7e4;
+  --sky-bottom: #f4eee2;
+  --focus: #b8732e;
+
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+
+  --measure: 68ch;
+  --gutter: clamp(16px, 4vw, 32px);
+  --radius: 10px;
+  --theme-ms: 900ms;
+
+  color-scheme: light;
+}
+
+/* Dusk on the trail */
+:root[data-theme="dark"] {
+  --paper: #161c1f;
+  --paper-2: #1e2629;
+  --ink: #ece5d6;
+  --ink-soft: #b2ab9c;
+  --eucalypt: #8db59d;
+  --eucalypt-deep: #a9cdb6;
+  --bark: #c9a37f;
+  --ochre: #e4a35d;
+  --granite: #7f857f;
+  --sign: #5a4330;
+  --sign-text: #f3e9d5;
+  --contour-opacity: 0.07;
+  --sky-top: #0b1424;
+  --sky-bottom: #161c1f;
+  --focus: #e4a35d;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  transition: background-color var(--theme-ms) ease, color var(--theme-ms) ease;
+  overflow-x: hidden;
+}
+/* Faint topographic contours behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--ink);
+  opacity: var(--contour-opacity);
+  -webkit-mask: url("/contours.svg") 0 0 / 1200px 1200px repeat;
+  mask: url("/contours.svg") 0 0 / 1200px 1200px repeat;
+  pointer-events: none;
+  transition: opacity var(--theme-ms) ease, background-color var(--theme-ms) ease;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5em;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+}
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+h3 { font-size: 1.3rem; }
+p { margin: 0 0 1em; }
+
+a { color: var(--eucalypt-deep); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { color: var(--ochre); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+.skip-link {
+  position: absolute; left: 16px; top: -100px; z-index: 100;
+  background: var(--sign); color: var(--sign-text); padding: 8px 14px; border-radius: 6px;
+}
+.skip-link:focus { top: 12px; }
+
+.wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 var(--gutter); }
+.prose { max-width: var(--measure); }
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ochre);
+  margin-bottom: 0.6em;
+}
+.muted { color: var(--ink-soft); }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --theme-ms: 0ms; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

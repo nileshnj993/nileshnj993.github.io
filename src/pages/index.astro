@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TrailClosed from "../components/TrailClosed.astro";
+
+const routes = [
+  { href: "/trail-log/", name: "Trail Log", dist: "Writing", text: "Thoughts on AI, walk write-ups and the odd detour." },
+  { href: "/waypoints/", name: "Waypoints", dist: "Projects", text: "A few things I've built, and what each one taught me." },
+  { href: "/about/", name: "About", dist: "My story", text: "From Manipal to Sabre to Melbourne, the long way round." },
+];
+---
+<BaseLayout>
+  <section class="wrap hero">
+    <p class="eyebrow">Trailhead</p>
+    <h1>Hi, I'm Nilesh.</h1>
+    <div class="prose">
+      <p class="lead">
+        I build AI systems, these days deep learning for medical imaging, and I spend most weekends
+        on a bush track somewhere around Melbourne. This site is where I write about both, and about
+        whatever else is on my mind.
+      </p>
+      <p class="currently">
+        <span class="pin" aria-hidden="true"></span>
+        <span><strong>Currently:</strong> <span class="muted">[placeholder: what I'm building, studying or walking]</span></span>
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap routes" aria-labelledby="routes-h">
+    <h2 id="routes-h" class="visually-hidden">Where to go from here</h2>
+    <ul>
+      {routes.map((r) => (
+        <li>
+          <a href={r.href} class="route">
+            <span class="route-dist">{r.dist}</span>
+            <span class="route-name">{r.name} <span aria-hidden="true">→</span></span>
+            <span class="route-text">{r.text}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <TrailClosed phase="Phase 4, when this page becomes a walk down the trail" />
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { padding-top: clamp(80px, 14vw, 150px); padding-bottom: 24px; }
+  .lead { font-size: clamp(1.15rem, 2.4vw, 1.35rem); }
+  .currently {
+    display: flex; gap: 12px; align-items: baseline;
+    padding: 12px 16px; border-left: 4px solid var(--ochre);
+    background: color-mix(in srgb, var(--paper-2) 75%, transparent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .pin { width: 10px; height: 10px; border-radius: 50%; background: var(--ochre); flex: none; transform: translateY(-1px); }
+
+  .routes ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .route {
+    display: flex; flex-direction: column; gap: 4px; height: 100%;
+    padding: 20px 22px; text-decoration: none; color: var(--ink);
+    border: 1.5px solid color-mix(in srgb, var(--granite) 55%, transparent);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--paper) 85%, transparent);
+    transition: border-color 160ms ease, transform 160ms ease, background-color var(--theme-ms) ease;
+  }
+  .route:hover { border-color: var(--eucalypt); transform: translateY(-2px); color: var(--ink); }
+  .route-dist { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ochre); font-weight: 600; }
+  .route-name { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 600; color: var(--eucalypt-deep); }
+  .route-text { color: var(--ink-soft); }
+</style>

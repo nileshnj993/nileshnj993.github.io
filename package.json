@@ -1,0 +1,18 @@
+{
+  "name": "nileshnj993.github.io",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "contours": "node scripts/contours.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "d3-contour": "^4.0.2"
+  },
+  "private": true,
+  "type": "module"
+}

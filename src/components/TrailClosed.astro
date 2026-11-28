@@ -1,0 +1,32 @@
+---
+// Placeholder sign for sections that later phases will build.
+interface Props { phase: string }
+const { phase } = Astro.props;
+---
+<div class="closed" role="note">
+  <svg viewBox="0 0 120 90" aria-hidden="true">
+    <rect x="18" y="40" width="6" height="48" rx="2" class="leg" />
+    <rect x="96" y="40" width="6" height="48" rx="2" class="leg" />
+    <rect x="8" y="18" width="104" height="34" rx="4" class="board" />
+    <path d="M14 22 l14 26 M34 22 l14 26 M54 22 l14 26 M74 22 l14 26 M94 22 l14 26" class="stripes" />
+  </svg>
+  <div>
+    <p class="title">Track work ahead</p>
+    <p class="muted">This part of the trail is still being built. It opens in {phase}.</p>
+  </div>
+</div>
+<style>
+  .closed {
+    display: flex; align-items: center; gap: 20px;
+    padding: 18px 22px; margin: 28px 0;
+    border: 1.5px dashed var(--granite); border-radius: var(--radius);
+    background: color-mix(in srgb, var(--paper-2) 70%, transparent);
+    max-width: 560px;
+  }
+  .closed svg { width: 84px; flex: none; }
+  .leg { fill: var(--bark); }
+  .board { fill: var(--ochre); }
+  .stripes { stroke: var(--paper); stroke-width: 6; }
+  .title { font-family: var(--font-serif); font-weight: 600; font-size: 1.15rem; margin: 0 0 2px; }
+  .closed p:last-child { margin: 0; }
+</style>

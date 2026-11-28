@@ -1,0 +1,27 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p class="muted">
+      Made in Melbourne, between walks. © {year} Nilesh Jain.
+    </p>
+    <p class="muted links">
+      <a href="https://github.com/nileshnj993">GitHub</a>
+      <a href="https://www.linkedin.com/in/nileshnj">LinkedIn</a>
+      <a href="/say-hi/">Say hi</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: auto;
+    padding: 40px 0 32px;
+    border-top: 1px dashed color-mix(in srgb, var(--granite) 60%, transparent);
+    font-size: 0.95rem;
+  }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  .foot p { margin: 0; }
+  .links { display: flex; gap: 16px; }
+</style>

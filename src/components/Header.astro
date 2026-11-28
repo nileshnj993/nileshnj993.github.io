@@ -1,0 +1,153 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+
+const links = [
+  { href: "/", label: "Trailhead", hint: "Home" },
+  { href: "/trail-log/", label: "Trail Log", hint: "Writing" },
+  { href: "/waypoints/", label: "Waypoints", hint: "Projects" },
+  { href: "/about/", label: "About", hint: "My story" },
+  { href: "/say-hi/", label: "Say hi", hint: "Contact" },
+];
+
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="marker" href="/" aria-label="Nilesh Jain, back to the trailhead">
+      <svg class="marker-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <!-- a trail marker triangle on a post -->
+        <rect x="14.5" y="14" width="3" height="16" rx="1" />
+        <path d="M16 2 L28 20 H4 Z" />
+      </svg>
+      <span class="marker-name">Nilesh Jain</span>
+    </a>
+
+    <div class="bar-end">
+      <ThemeToggle />
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="signposts">
+        <span class="visually-hidden">Open the signpost</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+
+    <nav id="signposts" class="signposts" aria-label="Main">
+      <span class="post" aria-hidden="true"></span>
+      <ul>
+        {links.map((l, i) => (
+          <li class:list={["board", i % 2 ? "left" : "right"]}>
+            <a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>
+              <span class="board-label">{l.label}</span>
+              <span class="board-hint">{l.hint}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>(".menu-btn");
+  const nav = document.getElementById("signposts");
+  btn?.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!open));
+    nav?.classList.toggle("open", !open);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav?.classList.contains("open")) {
+      nav.classList.remove("open");
+      btn?.setAttribute("aria-expanded", "false");
+      btn?.focus();
+    }
+  });
+</script>
+
+<style>
+  .site-header { padding-top: 18px; }
+  .bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+  .marker {
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--ink);
+    font-family: var(--font-serif); font-weight: 600; font-size: 1.25rem;
+  }
+  .marker:hover { color: var(--ink); }
+  .marker-icon { width: 28px; height: 28px; }
+  .marker-icon rect { fill: var(--bark); }
+  .marker-icon path { fill: var(--ochre); }
+
+  .bar-end { margin-left: auto; display: flex; align-items: center; gap: 10px; order: 2; }
+
+  /* ---- Signpost boards (desktop: a row of arrow-shaped boards) ---- */
+  .signposts { order: 3; width: 100%; }
+  .post { display: none; }
+  .signposts ul {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: 10px 8px;
+  }
+  .board a {
+    --notch: 14px;
+    position: relative;
+    display: flex; flex-direction: column; justify-content: center;
+    min-height: 44px;
+    padding: 6px 26px 6px 16px;
+    background: var(--sign);
+    color: var(--sign-text);
+    text-decoration: none;
+    clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% 50%, calc(100% - var(--notch)) 100%, 0 100%);
+    /* wood grain */
+    background-image:
+      repeating-linear-gradient(176deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 7px),
+      linear-gradient(var(--sign), var(--sign));
+    transition: transform 160ms ease, background-color var(--theme-ms) ease;
+    line-height: 1.15;
+  }
+  .board a:hover { transform: translateX(3px); color: var(--sign-text); }
+  .board a[aria-current="page"] { background-image: repeating-linear-gradient(176deg, rgba(255,255,255,0.06) 0 2px, transparent 2px 7px), linear-gradient(var(--eucalypt-deep), var(--eucalypt-deep)); }
+  :root[data-theme="dark"] .board a[aria-current="page"] { color: #10181b; }
+  .board-label { font-family: var(--font-serif); font-weight: 600; font-size: 1.02rem; }
+  .board-hint { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; }
+  .board a:focus-visible { outline-offset: 2px; }
+
+  .menu-btn {
+    display: none;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1.5px solid var(--granite); background: var(--paper);
+    color: var(--ink); cursor: pointer;
+    transition: background-color var(--theme-ms) ease;
+  }
+  .menu-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+  @media (min-width: 900px) {
+    .signposts { order: 1; width: auto; margin-left: auto; }
+    .bar-end { margin-left: 0; }
+    .signposts ul { flex-wrap: nowrap; }
+  }
+
+  /* ---- Mobile: a single signpost with boards pointing both ways ---- */
+  @media (max-width: 640px) {
+    .menu-btn { display: inline-grid; place-items: center; }
+    .signposts { display: none; position: relative; padding: 8px 0 18px; }
+    .signposts.open { display: flex; justify-content: center; }
+    .post {
+      display: block; position: absolute; top: 0; bottom: 0; left: 50%;
+      width: 12px; margin-left: -6px; border-radius: 3px;
+      background: var(--bark);
+    }
+    .signposts ul { flex-direction: column; align-items: center; gap: 10px; position: relative; }
+    .board { width: 220px; }
+    .board.right { transform: translateX(28px); }
+    .board.left { transform: translateX(-28px); }
+    .board.left a {
+      padding: 6px 16px 6px 26px; text-align: right;
+      clip-path: polygon(var(--notch) 0, 100% 0, 100% 100%, var(--notch) 100%, 0 50%);
+    }
+    .board.left a:hover { transform: translateX(-3px); }
+  }
+</style>

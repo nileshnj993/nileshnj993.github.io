@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TrailClosed from "../components/TrailClosed.astro";
+---
+<BaseLayout title="Waypoints">
+  <section class="wrap page">
+    <p class="eyebrow">Projects</p>
+    <h1>Waypoints</h1>
+    <p class="prose lead">A handful of things I've built, each with the story of why.</p>
+    <TrailClosed phase="Phase 2" />
+  </section>
+</BaseLayout>
+<style>
+  .page { padding-top: clamp(80px, 14vw, 150px); padding-bottom: 48px; }
+  .lead { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--ink-soft); }
+</style>

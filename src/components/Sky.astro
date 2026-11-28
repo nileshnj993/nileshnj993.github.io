@@ -1,0 +1,128 @@
+---
+// The sky band at the top of every page. The sun sets and the moon rises
+// when the theme switches (driven purely by CSS on :root[data-theme]).
+const stars = Array.from({ length: 38 }, (_, i) => {
+  // deterministic scatter so the markup is stable between builds
+  const x = (i * 337) % 1200;
+  const y = 12 + ((i * 89) % 150);
+  const r = i % 5 === 0 ? 1.8 : 1.1;
+  return { x, y, r, d: (i % 7) * 0.4 };
+});
+---
+<div class="sky" aria-hidden="true">
+  <svg class="sky-svg" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" class="sky-top" />
+        <stop offset="100%" class="sky-bottom" />
+      </linearGradient>
+      <radialGradient id="sunGlow">
+        <stop offset="0%" stop-color="#ffd98a" stop-opacity="0.9" />
+        <stop offset="100%" stop-color="#ffd98a" stop-opacity="0" />
+      </radialGradient>
+      <mask id="crescent">
+        <rect width="1200" height="260" fill="#fff" />
+        <circle cx="611" cy="76" r="23" fill="#000" />
+      </mask>
+      <radialGradient id="moonGlow">
+        <stop offset="0%" stop-color="#dfe8f5" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#dfe8f5" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <rect width="1200" height="260" fill="url(#skyGrad)" />
+    <rect class="dusk-flush" width="1200" height="260" />
+
+    <g class="stars">
+      {stars.map((s) => (
+        <circle cx={s.x} cy={s.y} r={s.r} style={`animation-delay:${s.d}s`} />
+      ))}
+    </g>
+
+    <!-- Sun: sinks behind the ridge at night -->
+    <g class="sun">
+      <circle cx="640" cy="96" r="80" fill="url(#sunGlow)" />
+      <circle cx="640" cy="96" r="34" fill="#f6c453" />
+    </g>
+
+    <!-- Moon: rises from behind the ridge at night -->
+    <g class="moon">
+      <circle cx="600" cy="84" r="70" fill="url(#moonGlow)" />
+      <circle cx="600" cy="84" r="26" fill="#eef1f4" mask="url(#crescent)" />
+    </g>
+
+    <!-- Far ridge -->
+    <path class="ridge-far"
+      d="M0 190 C 90 160 170 170 250 150 S 420 130 520 160 S 700 175 790 140 S 980 120 1080 150 S 1170 170 1200 165 L1200 260 L0 260 Z" />
+    <!-- Near ridge with gum trees -->
+    <path class="ridge-near"
+      d="M0 228 C 120 205 230 222 340 210 S 560 196 660 214 S 860 230 980 208 S 1140 200 1200 214 L1200 260 L0 260 Z" />
+    <g class="gums">
+      <path d="M118 222 l3 -46 M121 196 c -18 -6 -30 -2 -38 -14 c 14 -4 26 0 38 8 M121 186 c 12 -10 26 -12 40 -8 c -10 10 -24 12 -40 12 M120 178 c -6 -14 -2 -26 6 -34 c 6 10 2 24 -6 34"
+        />
+      <ellipse cx="104" cy="182" rx="24" ry="13" />
+      <ellipse cx="140" cy="172" rx="26" ry="14" />
+      <ellipse cx="124" cy="158" rx="20" ry="12" />
+
+      <path d="M1032 214 l2 -58 M1034 176 c -14 -4 -22 -10 -26 -18" />
+      <ellipse cx="1016" cy="160" rx="22" ry="12" />
+      <ellipse cx="1050" cy="152" rx="26" ry="13" />
+      <ellipse cx="1032" cy="138" rx="18" ry="11" />
+
+      <path d="M712 214 l2 -30" />
+      <ellipse cx="704" cy="186" rx="15" ry="9" />
+      <ellipse cx="722" cy="180" rx="16" ry="9" />
+    </g>
+  </svg>
+</div>
+
+<style>
+  .sky {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 260px;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    /* fade the bottom of the sky into the paper */
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  }
+  .sky-svg { width: 100%; height: 100%; display: block; }
+
+  .sky-top { stop-color: var(--sky-top); transition: stop-color var(--theme-ms) ease; }
+  .sky-bottom { stop-color: var(--sky-bottom); transition: stop-color var(--theme-ms) ease; }
+
+  .ridge-far { fill: #a9b59f; transition: fill var(--theme-ms) ease; }
+  .ridge-near { fill: #7f977f; transition: fill var(--theme-ms) ease; }
+  .gums { fill: #5f7b66; stroke: #5d4634; stroke-width: 3; stroke-linecap: round; transition: fill var(--theme-ms) ease, stroke var(--theme-ms) ease; }
+  .gums ellipse { stroke: none; }
+
+  .sun, .moon {
+    transition: transform var(--theme-ms) cubic-bezier(.45, .05, .35, 1), opacity var(--theme-ms) ease;
+    transform-box: view-box;
+  }
+  .moon { transform: translateY(220px); opacity: 0; }
+
+  .stars circle { fill: #f2ecd8; }
+  .stars { opacity: 0; transition: opacity var(--theme-ms) ease; }
+
+  /* a quick orange flush as the sun goes down */
+  .dusk-flush { fill: #e98a4a; opacity: 0; }
+  :global(html.theme-changing) .dusk-flush { animation: flush var(--theme-ms) ease; }
+  @keyframes flush { 0% { opacity: 0; } 45% { opacity: 0.35; } 100% { opacity: 0; } }
+
+  :global(:root[data-theme="dark"]) .sun { transform: translateY(230px); opacity: 0; }
+  :global(:root[data-theme="dark"]) .moon { transform: translateY(0); opacity: 1; }
+  :global(:root[data-theme="dark"]) .stars { opacity: 1; }
+  :global(:root[data-theme="dark"]) .stars circle { animation: twinkle 4s ease-in-out infinite; }
+  :global(:root[data-theme="dark"]) .ridge-far { fill: #26323a; }
+  :global(:root[data-theme="dark"]) .ridge-near { fill: #1b2429; }
+  :global(:root[data-theme="dark"]) .gums { fill: #151d21; stroke: #151d21; }
+
+  @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  @media (max-width: 640px) {
+    .sky { height: 200px; }
+  }
+</style>
