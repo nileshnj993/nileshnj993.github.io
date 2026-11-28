@@ -23,12 +23,31 @@
   };
   sync();
 
+  // If storage is unavailable, keep the chosen theme by adding ?theme= to internal links.
+  // Previews on hosts that sandbox storage set PUBLIC_THEME_IN_URL=1 at build time.
+  const storageWorks = import.meta.env.PUBLIC_THEME_IN_URL !== "1" && (() => {
+    try { localStorage.setItem("__t", "1"); localStorage.removeItem("__t"); return true; } catch { return false; }
+  })();
+  function tagLinks() {
+    if (storageWorks) return;
+    const theme = root.dataset.theme || "light";
+    document.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((a) => {
+      const href = a.getAttribute("href") || "";
+      if (/^(https?:|mailto:|#|\/\/)/.test(href)) return;
+      const [path, hash] = href.split("#");
+      const clean = path.replace(/([?&])theme=(light|dark)&?/, "$1").replace(/[?&]$/, "");
+      a.setAttribute("href", clean + (clean.includes("?") ? "&" : "?") + "theme=" + theme + (hash ? "#" + hash : ""));
+    });
+  }
+  tagLinks();
+
   btn?.addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     root.classList.add("theme-changing");
     root.dataset.theme = next;
     try { localStorage.setItem(KEY, next); } catch {}
     sync();
+    tagLinks();
     window.setTimeout(() => root.classList.remove("theme-changing"), 1000);
   });
 </script>

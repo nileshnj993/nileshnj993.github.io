@@ -42,6 +42,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       (function () {
         var t;
         try { t = localStorage.getItem("trail-theme"); } catch (e) {}
+        // Fallback when storage is blocked (some embeds/private modes): carry it in the URL
+        if (t !== "light" && t !== "dark") {
+          var m = location.search.match(/[?&]theme=(light|dark)/);
+          if (m) t = m[1];
+        }
         if (t !== "light" && t !== "dark") {
           t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
