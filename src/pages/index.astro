@@ -1,11 +1,20 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import TrailClosed from "../components/TrailClosed.astro";
+import PostCard from "../components/PostCard.astro";
+import { getPosts } from "../lib/posts";
+import at from "../data/alltrails.json";
+
+// The home page is a short walk: scroll down the trail and stop at each marker.
+const posts = await getPosts();
+const latest = posts.filter((p) => !p.data.walk).slice(0, 2);
+const lastWalk = posts.find((p) => p.data.walk);
+const year = [...at.years].sort((a, b) => b.year - a.year)[0];
 
 const routes = [
   { href: "/waypoints/", name: "Waypoints", dist: "Projects", text: "A few things I've built, and what each one taught me." },
   { href: "/trail-log/", name: "Trail Log", dist: "Writing", text: "Thoughts on AI, walk write-ups and the odd detour." },
   { href: "/about/", name: "About", dist: "My story", text: "From Manipal to Sabre to Melbourne, the long way round." },
+  { href: "/say-hi/", name: "Say hi", dist: "Contact", text: "Email, LinkedIn or GitHub. Whichever suits." },
 ];
 ---
 <BaseLayout>
@@ -24,27 +33,188 @@ const routes = [
       </p>
       <p class="resume-link"><a href="/files/Nilesh-Jain-Resume.pdf">Access my resume here <span aria-hidden="true">→</span></a></p>
     </div>
+    <div class="start">
+      <a class="go" href="#stop-1">
+        Start the walk
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+      </a>
+      <a class="skip" href="#lookout">Skip to the lookout</a>
+    </div>
   </section>
 
-  <section class="wrap routes" aria-labelledby="routes-h">
-    <h2 id="routes-h" class="visually-hidden">Where to go from here</h2>
-    <ul>
-      {routes.map((r) => (
-        <li>
-          <a href={r.href} class="route">
-            <span class="route-dist">{r.dist}</span>
-            <span class="route-name">{r.name} <span aria-hidden="true">→</span></span>
-            <span class="route-text">{r.text}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-    <TrailClosed phase="Phase 4, when this page becomes a walk down the trail" />
+  <section class="walk" aria-label="A walk through the site">
+    <svg class="trail" aria-hidden="true">
+      <path class="trail-bed" />
+      <path class="trail-line" />
+      <g class="walker"><circle r="11" /><circle class="walker-dot" r="4.5" /></g>
+    </svg>
+
+    <ol class="wrap stops">
+      <li class="stop" id="stop-1">
+        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 15H3z" /></svg></span>
+        <div class="card">
+          <p class="km">0.4 km · First rise</p>
+          <h2>What I do</h2>
+          <p>
+            Three years of backend engineering at Sabre, then back to study AI at the University of Melbourne.
+            Now I build deep learning systems at Apollo Medical Imaging that help predict stroke outcomes from CT scans,
+            and the plumbing that gets them running inside hospitals.
+          </p>
+          <a class="more" href="/about/">The whole story <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+
+      <li class="stop" id="stop-2">
+        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 15H3z" /></svg></span>
+        <div class="card">
+          <p class="km">1.2 km · Waypoints</p>
+          <h2>Things I've built</h2>
+          <ul class="mini">
+            <li><strong>Explaining AI exposure.</strong> Why some jobs are more exposed to AI than others. Research, in progress.</li>
+            <li><strong>Counting LEGO studs.</strong> Can a model learn physical structure just from pictures?</li>
+            <li><strong>t-and-see.</strong> A Chrome extension that reads the terms and conditions for you.</li>
+          </ul>
+          <a class="more" href="/waypoints/">All the waypoints <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+
+      <li class="stop" id="stop-3">
+        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 15H3z" /></svg></span>
+        <div class="card">
+          <p class="km">2.1 km · Trail Log</p>
+          <h2>Latest writing</h2>
+          {latest.length > 0 ? (
+            <div class="posts">{latest.map((p) => <PostCard post={p} />)}</div>
+          ) : (
+            <p class="muted">First posts coming soon.</p>
+          )}
+          <a class="more" href="/trail-log/">Read the Trail Log <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+
+      <li class="stop" id="stop-4">
+        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 15H3z" /></svg></span>
+        <div class="card">
+          <p class="km">3.0 km · Creek crossing</p>
+          <h2>Out on the tracks</h2>
+          {year && (
+            <p class="tally">
+              <strong>{year.distanceKm} km</strong> walked and <strong>{year.elevationM?.toLocaleString("en-AU")} m</strong> climbed
+              in {year.year}, over {year.completed} walks.
+            </p>
+          )}
+          {lastWalk && (
+            <>
+              <p class="muted small">Most recent write-up</p>
+              <div class="posts"><PostCard post={lastWalk} /></div>
+            </>
+          )}
+          <a class="more" href="/trail-log/?track=bushwalks">All the bushwalks <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+
+      <li class="stop lookout" id="lookout">
+        <span class="marker end" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6" /></svg></span>
+        <div class="card wide">
+          <p class="km">3.6 km · The lookout</p>
+          <h2>Where to from here?</h2>
+          <ul class="routes">
+            {routes.map((r) => (
+              <li>
+                <a href={r.href} class="route">
+                  <span class="route-dist">{r.dist}</span>
+                  <span class="route-name">{r.name} <span aria-hidden="true">→</span></span>
+                  <span class="route-text">{r.text}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </li>
+    </ol>
   </section>
 </BaseLayout>
 
+<script>
+  // Draw a winding trail through the stop markers, then reveal it as the page scrolls.
+  const walk = document.querySelector<HTMLElement>(".walk");
+  const svg = walk?.querySelector<SVGSVGElement>(".trail");
+  const bed = svg?.querySelector<SVGPathElement>(".trail-bed");
+  const line = svg?.querySelector<SVGPathElement>(".trail-line");
+  const walker = svg?.querySelector<SVGGElement>(".walker");
+  const markers = [...document.querySelectorAll<HTMLElement>(".stop .marker")];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let length = 0;
+  let stopsAt: number[] = [];
+
+  function layout() {
+    if (!walk || !svg || !bed || !line || markers.length === 0) return;
+    const box = walk.getBoundingClientRect();
+    const W = box.width, H = walk.scrollHeight;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.style.height = `${H}px`;
+    const pts = markers.map((m) => {
+      const r = m.getBoundingClientRect();
+      return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2] as const;
+    });
+    // start a little above the first marker and wander between the markers
+    const all = [[pts[0][0] + (W > 700 ? 60 : 0), 0] as const, ...pts];
+    let d = `M${all[0][0]},${all[0][1]}`;
+    for (let i = 1; i < all.length; i++) {
+      const [x0, y0] = all[i - 1], [x1, y1] = all[i];
+      const dy = y1 - y0, sway = W > 700 ? (i % 2 ? 90 : -90) : (i % 2 ? 14 : -14);
+      d += ` C${x0 + sway},${y0 + dy * 0.45} ${x1 - sway},${y1 - dy * 0.45} ${x1},${y1}`;
+    }
+    bed.setAttribute("d", d);
+    line.setAttribute("d", d);
+    length = line.getTotalLength();
+    line.style.strokeDasharray = `${length}`;
+    // how far along the path each marker sits
+    stopsAt = pts.map(([, y]) => {
+      let lo = 0, hi = length;
+      for (let k = 0; k < 24; k++) { const mid = (lo + hi) / 2; (line.getPointAtLength(mid).y < y ? (lo = mid) : (hi = mid)); }
+      return lo;
+    });
+    update();
+  }
+
+  function update() {
+    if (!walk || !line || !walker || !length) return;
+    if (reduce.matches) {
+      line.style.strokeDashoffset = "0";
+      walker.style.display = "none";
+      markers.forEach((m) => m.classList.add("reached"));
+      return;
+    }
+    walker.style.display = "";
+    const box = walk.getBoundingClientRect();
+    // the walker sits roughly 60% down the screen
+    const target = innerHeight * 0.6 - box.top;
+    let lo = 0, hi = length;
+    for (let k = 0; k < 24; k++) { const mid = (lo + hi) / 2; (line.getPointAtLength(mid).y < target ? (lo = mid) : (hi = mid)); }
+    const at = Math.max(0, Math.min(length, lo));
+    line.style.strokeDashoffset = `${length - at}`;
+    const p = line.getPointAtLength(at);
+    walker.setAttribute("transform", `translate(${p.x},${p.y})`);
+    markers.forEach((m, i) => m.classList.toggle("reached", at >= stopsAt[i] - 2));
+  }
+
+  if (walk) {
+    walk.classList.add("js");
+    let raf = 0;
+    const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", () => requestAnimationFrame(layout));
+    reduce.addEventListener?.("change", update);
+    // fonts and images change heights, so lay out again once everything has loaded
+    layout();
+    addEventListener("load", layout);
+    document.fonts?.ready.then(layout);
+  }
+</script>
+
 <style>
-  .hero { padding-top: clamp(80px, 14vw, 150px); padding-bottom: 24px; }
+  .hero { padding-top: clamp(80px, 14vw, 150px); padding-bottom: 12px; }
   .lead { font-size: clamp(1.15rem, 2.4vw, 1.35rem); }
   .currently {
     display: flex; gap: 12px; align-items: baseline;
@@ -55,17 +225,79 @@ const routes = [
   .resume-link a { font-weight: 600; }
   .pin { width: 10px; height: 10px; border-radius: 50%; background: var(--ochre); flex: none; transform: translateY(-1px); }
 
-  .routes ul { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .start { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-top: 28px; }
+  .go {
+    display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px;
+    background: var(--eucalypt-deep); color: var(--paper); text-decoration: none; font-weight: 700;
+  }
+  .go:hover { color: var(--paper); filter: brightness(1.08); }
+  .go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: nudge 1.8s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateY(3px); } }
+  .skip { font-weight: 600; }
+
+  /* ---- the walk ---- */
+  .walk { position: relative; padding: 40px 0 64px; }
+  .trail { position: absolute; inset: 0 0 auto 0; width: 100%; pointer-events: none; overflow: visible; }
+  .trail-bed { fill: none; stroke: color-mix(in srgb, var(--granite) 55%, transparent); stroke-width: 3; stroke-dasharray: 2 10; stroke-linecap: round; }
+  .trail-line { fill: none; stroke: var(--ochre); stroke-width: 5; stroke-linecap: round; }
+  .walker circle { fill: var(--paper); stroke: var(--eucalypt-deep); stroke-width: 3; }
+  .walker .walker-dot { fill: var(--eucalypt-deep); stroke: none; }
+  .walk:not(.js) .trail { display: none; }
+
+  .stops { list-style: none; margin: 0 auto; display: grid; gap: clamp(90px, 16vh, 160px); position: relative; }
+  .stop { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 18px; align-items: start; max-width: 620px; }
+  .stop:nth-child(even) { margin-left: auto; }
+  .marker {
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; margin-top: 18px; position: relative; z-index: 1;
+    background: var(--paper); border: 2.5px solid color-mix(in srgb, var(--granite) 70%, transparent); color: var(--granite);
+    transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease, transform 300ms ease;
+  }
+  .marker svg { width: 20px; height: 20px; fill: currentColor; }
+  .marker.end svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+  .marker.reached { background: var(--ochre); border-color: var(--ochre); color: #fff; transform: scale(1.08); }
+  .walk:not(.js) .marker { background: var(--ochre); border-color: var(--ochre); color: #fff; }
+
+  .card {
+    padding: 20px 22px; border-radius: var(--radius);
+    border: 1.5px solid color-mix(in srgb, var(--granite) 45%, transparent);
+    background: var(--paper); position: relative; z-index: 1;
+    box-shadow: 0 10px 24px -18px rgba(0,0,0,0.45);
+  }
+  .card h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 3vw, 1.8rem); }
+  .card > p { margin: 0 0 10px; }
+  .km { font-size: 0.75rem !important; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ochre); font-weight: 700; margin-bottom: 6px !important; }
+  .more { display: inline-block; margin-top: 8px; font-weight: 700; }
+  .mini { margin: 0 0 6px; padding-left: 1.1em; display: grid; gap: 6px; color: var(--ink-soft); }
+  .mini li::marker { color: var(--ochre); }
+  .mini strong { color: var(--ink); }
+  .posts { display: grid; gap: 10px; margin: 6px 0 4px; }
+  .tally strong { color: var(--eucalypt-deep); font-family: var(--font-serif); font-size: 1.1em; }
+  .small { font-size: 0.85rem; margin-bottom: 0 !important; }
+
+  .lookout { max-width: none; }
+  .lookout .card { padding: 22px; }
+  .routes { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
   .route {
     display: flex; flex-direction: column; gap: 4px; height: 100%;
-    padding: 20px 22px; text-decoration: none; color: var(--ink);
-    border: 1.5px solid color-mix(in srgb, var(--granite) 55%, transparent);
-    border-radius: var(--radius);
+    padding: 16px 18px; text-decoration: none; color: var(--ink);
+    border: 1.5px solid color-mix(in srgb, var(--granite) 55%, transparent); border-radius: var(--radius);
     background: color-mix(in srgb, var(--paper) 85%, transparent);
-    transition: border-color 160ms ease, transform 160ms ease, background-color var(--theme-ms) ease;
+    transition: border-color 160ms ease, transform 160ms ease;
   }
   .route:hover { border-color: var(--eucalypt); transform: translateY(-2px); color: var(--ink); }
-  .route-dist { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ochre); font-weight: 600; }
-  .route-name { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 600; color: var(--eucalypt-deep); }
-  .route-text { color: var(--ink-soft); }
+  .route-dist { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ochre); font-weight: 600; }
+  .route-name { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; color: var(--eucalypt-deep); }
+  .route-text { color: var(--ink-soft); font-size: 0.95rem; }
+
+  @media (max-width: 700px) {
+    .stops { gap: 56px; }
+    .stop, .stop:nth-child(even) { margin-left: 0; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
+    .marker { width: 36px; height: 36px; }
+    .marker svg { width: 16px; height: 16px; }
+    .card { padding: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .go svg { animation: none; }
+    .marker { transition: none; }
+  }
 </style>
