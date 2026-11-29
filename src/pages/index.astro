@@ -11,12 +11,6 @@ const latest = posts.filter((p) => !p.data.walk).slice(0, 2);
 const lastWalk = posts.find((p) => p.data.walk);
 const year = [...at.years].sort((a, b) => b.year - a.year)[0];
 
-const routes = [
-  { href: "/waypoints/", name: "Waypoints", dist: "Projects", text: "A few things I've built, and what each one taught me." },
-  { href: "/trail-log/", name: "Trail Log", dist: "Writing", text: "Thoughts on AI, walk write-ups and the odd detour." },
-  { href: "/about/", name: "About", dist: "My story", text: "From Manipal to Sabre to Melbourne, the long way round." },
-  { href: "/say-hi/", name: "Say hi", dist: "Contact", text: "Email, LinkedIn or GitHub. Whichever suits." },
-];
 ---
 <BaseLayout>
   <section class="wrap hero">
@@ -68,7 +62,6 @@ const routes = [
       </li>
 
       <li class="stop" id="stop-3">
-        <Critters kind="hat" />
         <Critters kind="snake" />
         <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20L21 5H3z" /></svg></span>
         <div class="card">
@@ -85,7 +78,7 @@ const routes = [
 
       <li class="stop" id="stop-4">
         <Critters kind="kangaroo" />
-        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20L21 5H3z" /></svg></span>
+        <span class="marker end" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6" /></svg></span>
         <div class="card">
           <p class="km">3.0 km · Creek crossing</p>
           <h2>Out on the tracks</h2>
@@ -102,25 +95,6 @@ const routes = [
             </>
           )}
           <a class="more" href="/trail-log/?track=bushwalks">All the bushwalks <span aria-hidden="true">→</span></a>
-        </div>
-      </li>
-
-      <li class="stop lookout" id="lookout">
-        <span class="marker end" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6" /></svg></span>
-        <div class="card wide">
-          <p class="km">3.6 km · The lookout</p>
-          <h2>Where to from here?</h2>
-          <ul class="routes">
-            {routes.map((r) => (
-              <li>
-                <a href={r.href} class="route">
-                  <span class="route-dist">{r.dist}</span>
-                  <span class="route-name">{r.name} <span aria-hidden="true">→</span></span>
-                  <span class="route-text">{r.text}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </li>
     </ol>
@@ -150,7 +124,9 @@ const routes = [
       return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2] as const;
     });
     // start a little above the first marker and wander between the markers
-    const all = [[pts[0][0], 0] as const, ...pts];
+    // come in from above, already heading towards the second marker
+    const lead = pts.length > 1 ? (pts[1][0] - pts[0][0]) * 0.25 : 0;
+    const all = [[Math.max(8, pts[0][0] - lead), 0] as const, ...pts];
     // Sway out to alternate sides between markers, then run one smooth curve
     // (Catmull-Rom) through everything so the trail flows through each marker.
     // On wide screens the markers already alternate sides, so the trail just flows between them;
@@ -265,20 +241,6 @@ const routes = [
   .tally strong { color: var(--eucalypt-deep); font-family: var(--font-serif); font-size: 1.1em; }
   .small { font-size: 0.85rem; margin-bottom: 0 !important; }
 
-  .lookout { max-width: none; }
-  .lookout .card { padding: 22px; }
-  .routes { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
-  .route {
-    display: flex; flex-direction: column; gap: 4px; height: 100%;
-    padding: 16px 18px; text-decoration: none; color: var(--ink);
-    border: 1.5px solid color-mix(in srgb, var(--granite) 55%, transparent); border-radius: var(--radius);
-    background: color-mix(in srgb, var(--paper) 85%, transparent);
-    transition: border-color 160ms ease, transform 160ms ease;
-  }
-  .route:hover { border-color: var(--eucalypt); transform: translateY(-2px); color: var(--ink); }
-  .route-dist { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ochre-ink); font-weight: 600; }
-  .route-name { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; color: var(--eucalypt-deep); }
-  .route-text { color: var(--ink-soft); font-size: 0.95rem; }
 
   /* critters beside the trail */
   .stop :global(.critter-camp) { left: calc(100% + clamp(30px, 8vw, 140px)); }
