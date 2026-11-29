@@ -7,6 +7,9 @@ const posts = await getPosts();
 const DEFAULT = "bushwalks";
 const filters = (["bushwalks", "ai", "off-track"] as const).map((k) => [k, TRACKS[k].short] as const);
 import at from "../../data/alltrails.json";
+import wish from "../../data/wishlist.json";
+type Wish = { name: string; area?: string; url?: string; done?: boolean };
+const wishes = wish.walks as Wish[];
 const fmt = (n: number) => n.toLocaleString("en-AU", { maximumFractionDigits: 1 });
 type Year = (typeof at.years)[number];
 // Plain-language comparisons so the numbers mean something at a glance.
@@ -85,6 +88,32 @@ const icons: Record<string, string> = {
             )}
           </div>
         ))}
+        {wishes.length > 0 && (
+          <>
+            <button type="button" class="wish-open" popovertarget="wishlist">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14 9h3M14 15h3" /></svg>
+              <span><strong>Walks on my list</strong><span class="muted">{wishes.filter((w) => !w.done).length} still to do</span></span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <div class="wish-pop" id="wishlist" popover>
+              <button type="button" class="wish-close" popovertarget="wishlist" popovertargetaction="hide" aria-label="Close list">×</button>
+              <p class="reg-kicker">Next on the list</p>
+              <h2>Walks I want to do</h2>
+              <ul>
+                {wishes.map((w) => (
+                  <li class:list={{ done: w.done }}>
+                    <span class="box" aria-hidden="true">{w.done ? "✓" : ""}</span>
+                    <span>
+                      {w.url ? <a href={w.url}>{w.name}</a> : <strong>{w.name}</strong>}
+                      {w.done && <span class="visually-hidden"> (done)</span>}
+                      {w.area && <span class="muted"> · {w.area}</span>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </>
+        )}
       </aside>
     )}
       <div class="log-main">
@@ -135,6 +164,29 @@ const icons: Record<string, string> = {
   .page-head { padding-top: clamp(80px, 14vw, 150px); padding-bottom: 8px; }
   .lead { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--ink-soft); }
   /* A trail-register ticket: perforated stub of personal bests, inked like stamps */
+  .wish-open {
+    display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 12px; padding: 12px 14px; text-align: left; cursor: pointer;
+    font: inherit; color: var(--ink); background: var(--paper); border: 1.5px dashed color-mix(in srgb, var(--granite) 70%, transparent); border-radius: var(--radius);
+    transition: border-color 160ms ease, transform 160ms ease;
+  }
+  .wish-open:hover { border-color: var(--eucalypt); transform: translateY(-1px); }
+  .wish-open > span:nth-child(2) { display: grid; flex: 1; }
+  .wish-open .muted { font-size: 0.85rem; }
+  .wish-open svg { width: 26px; height: 26px; flex: none; fill: none; stroke: var(--eucalypt-deep); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .wish-pop {
+    width: min(480px, calc(100vw - 32px)); margin: auto; padding: 26px 26px 22px;
+    background: var(--paper); color: var(--ink); border: 1px solid color-mix(in srgb, var(--granite) 50%, transparent);
+    box-shadow: 0 24px 48px -16px rgba(0,0,0,0.45);
+  }
+  .wish-pop::backdrop { background: rgba(20, 24, 26, 0.45); }
+  .wish-pop h2 { margin: 2px 40px 14px 0; font-size: 1.5rem; }
+  .wish-pop ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .wish-pop li { display: flex; gap: 12px; align-items: baseline; }
+  .wish-pop .box { flex: none; width: 18px; height: 18px; border: 2px solid var(--eucalypt-deep); border-radius: 3px; display: inline-grid; place-items: center; font-size: 0.8rem; color: var(--eucalypt-deep); transform: translateY(3px); }
+  .wish-pop li.done strong, .wish-pop li.done a { text-decoration: line-through; opacity: 0.7; }
+  .wish-pop a { font-weight: 600; }
+  .wish-close { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+    border: 1px solid color-mix(in srgb, var(--granite) 60%, transparent); background: var(--paper-2); color: var(--ink); font-size: 1.3rem; line-height: 1; }
   .register {
     --edge: color-mix(in srgb, var(--granite) 55%, transparent);
     position: relative; margin: 0;

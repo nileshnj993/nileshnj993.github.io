@@ -1,0 +1,8 @@
+{
+  "_comment": "Walks on my list, shown from the trail register on the Bushwalks page. Paste each walk's AllTrails trail link into url. Set done to true once walked (it gets ticked off), or just delete it.",
+  "walks": [
+    { "name": "Cathedral Range Southern Circuit", "area": "Cathedral Range", "url": "", "done": false },
+    { "name": "Mount Oberon Summit", "area": "Wilsons Promontory", "url": "", "done": false },
+    { "name": "The Pinnacle", "area": "Grampians (Gariwerd)", "url": "", "done": false }
+  ]
+}

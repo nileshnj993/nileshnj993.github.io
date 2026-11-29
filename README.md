@@ -94,6 +94,14 @@ Write as much as you like here, in Markdown: paragraphs, lists, links, headings.
 
 `/rss.xml` lists every published post (drafts are left out).
 
+## On the bookshelf (home page)
+
+Edit `src/data/bookshelf.json`. It has two lists, `reading` and `learning`. Each item has a `title`, plus optional `by`, `note` (one line) and `url`. Keep each list to one or two items. If both lists are empty, the stop disappears.
+
+## Walks on my list (Trail Log → Bushwalks)
+
+Edit `src/data/wishlist.json`. Each walk has a `name`, an `area`, and a `url` (paste the AllTrails trail link). Set `"done": true` to tick a walk off, or just delete it. The list opens from the button under the trail register.
+
 ## AllTrails stats (Trail Log → Bushwalks)
 
 The *Trail register* card only shows when the Bushwalks filter is picked. Its numbers live in
