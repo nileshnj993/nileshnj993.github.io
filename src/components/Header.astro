@@ -61,6 +61,31 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
   </div>
 </header>
 
+<script is:inline>
+  // Park the sun/moon in the gap between the name and the signposts (or the buttons, when the boards wrap).
+  (function () {
+    var root = document.documentElement;
+    function place() {
+      var name = document.querySelector(".site-header .marker-name");
+      var boards = document.querySelector(".site-header .signposts ul");
+      var end = document.querySelector(".site-header .bar-end");
+      var sky = document.querySelector(".sky");
+      if (!name || !sky) return;
+      var n = name.getBoundingClientRect(), k = sky.getBoundingClientRect();
+      var b = boards && boards.getBoundingClientRect();
+      var right = b && b.width && b.top < n.bottom ? b.left : (end ? end.getBoundingClientRect().left : k.right);
+      var gap = right - n.right;
+      var size = Math.max(30, Math.min(64, gap - 36));
+      root.style.setProperty("--orb-x", (n.right + gap / 2 - k.left) + "px");
+      root.style.setProperty("--orb-y", (n.top + n.height / 2 - k.top) + "px");
+      root.style.setProperty("--orb-size", size + "px");
+    }
+    place();
+    addEventListener("resize", place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+  })();
+</script>
+
 <script>
   const btn = document.querySelector<HTMLButtonElement>(".menu-btn");
   const nav = document.getElementById("signposts");
@@ -89,10 +114,10 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
   .marker {
     display: inline-flex; align-items: center; gap: 10px;
     text-decoration: none; color: var(--ink);
-    font-family: var(--font-serif); font-weight: 600; font-size: 1.25rem;
+    font-family: var(--font-serif); font-weight: 600; font-size: 1.5rem;
   }
   .marker:hover { color: var(--ink); }
-  .marker-icon { width: 26px; height: 48px; margin-block: -8px; overflow: visible; transition: transform 200ms ease; }
+  .marker-icon { width: 30px; height: 55px; margin-block: -10px; overflow: visible; transition: transform 200ms ease; }
   .marker:hover .marker-icon { transform: rotate(-8deg); transform-origin: 50% 10%; }
   .pam path, .pam rect, .pam ellipse { stroke: #1d2326; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
   .pam-fill { fill: #e7e4dc; }
@@ -116,8 +141,8 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
     --notch: 14px;
     position: relative;
     display: flex; flex-direction: column; justify-content: center;
-    min-height: 44px;
-    padding: 6px 26px 6px 16px;
+    min-height: 48px;
+    padding: 6px 28px 6px 18px;
     background: var(--sign);
     color: var(--sign-text);
     text-decoration: none;
@@ -132,8 +157,8 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
   .board a:hover { transform: translateX(3px); color: var(--sign-text); }
   .board a[aria-current="page"] { background-image: repeating-linear-gradient(176deg, rgba(255,255,255,0.06) 0 2px, transparent 2px 7px), linear-gradient(var(--eucalypt-deep), var(--eucalypt-deep)); }
   :root[data-theme="dark"] .board a[aria-current="page"] { color: #10181b; }
-  .board-label { font-family: var(--font-serif); font-weight: 600; font-size: 1.02rem; }
-  .board-hint { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; }
+  .board-label { font-family: var(--font-serif); font-weight: 600; font-size: 1.16rem; }
+  .board-hint { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; }
   .board a:focus-visible { outline-offset: 2px; }
 
   .menu-btn {

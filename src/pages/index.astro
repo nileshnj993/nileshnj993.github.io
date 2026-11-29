@@ -23,13 +23,6 @@ const routes = [
     <p class="eyebrow">Trailhead</p>
     <h1>Hi, I'm Nilesh.</h1>
     <p class="resume-link"><a href="/files/Nilesh-Jain-Resume.pdf">Access my resume here <span aria-hidden="true">→</span></a></p>
-    <div class="start">
-      <a class="go" href="#stop-1">
-        Start the walk
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
-      </a>
-      <a class="skip" href="#lookout">Skip to the lookout</a>
-    </div>
   </section>
 
   <section class="walk" aria-label="A walk through the site">
@@ -45,7 +38,7 @@ const routes = [
     <ol class="wrap stops">
       <li class="stop" id="stop-1">
         <Critters kind="camp" />
-        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 15H3z" /></svg></span>
+        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20L21 5H3z" /></svg></span>
         <div class="card">
           <p class="km">0.4 km · First rise</p>
           <h2>What I do</h2>
@@ -61,7 +54,7 @@ const routes = [
       <li class="stop" id="stop-2">
         <Critters kind="kookaburra" />
         <Critters kind="flyingfoxes" />
-        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 15H3z" /></svg></span>
+        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20L21 5H3z" /></svg></span>
         <div class="card">
           <p class="km">1.2 km · Waypoints</p>
           <h2>Things I've built</h2>
@@ -77,7 +70,7 @@ const routes = [
       <li class="stop" id="stop-3">
         <Critters kind="hat" />
         <Critters kind="snake" />
-        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 15H3z" /></svg></span>
+        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20L21 5H3z" /></svg></span>
         <div class="card">
           <p class="km">2.1 km · Trail Log</p>
           <h2>Latest writing</h2>
@@ -92,7 +85,7 @@ const routes = [
 
       <li class="stop" id="stop-4">
         <Critters kind="kangaroo" />
-        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 15H3z" /></svg></span>
+        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20L21 5H3z" /></svg></span>
         <div class="card">
           <p class="km">3.0 km · Creek crossing</p>
           <h2>Out on the tracks</h2>
@@ -157,12 +150,21 @@ const routes = [
       return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2] as const;
     });
     // start a little above the first marker and wander between the markers
-    const all = [[pts[0][0] + (W > 700 ? 60 : 0), 0] as const, ...pts];
-    let d = `M${all[0][0]},${all[0][1]}`;
+    const all = [[pts[0][0], 0] as const, ...pts];
+    // Sway out to alternate sides between markers, then run one smooth curve
+    // (Catmull-Rom) through everything so the trail flows through each marker.
+    // On wide screens the markers already alternate sides, so the trail just flows between them;
+    // on phones they line up, so add a gentle sway.
+    const sway = W > 700 ? 0 : 14;
+    const via: (readonly [number, number])[] = [all[0]];
     for (let i = 1; i < all.length; i++) {
       const [x0, y0] = all[i - 1], [x1, y1] = all[i];
-      const dy = y1 - y0, sway = W > 700 ? (i % 2 ? 90 : -90) : (i % 2 ? 14 : -14);
-      d += ` C${x0 + sway},${y0 + dy * 0.45} ${x1 - sway},${y1 - dy * 0.45} ${x1},${y1}`;
+      via.push([(x0 + x1) / 2 + (i % 2 ? sway : -sway), (y0 + y1) / 2], all[i]);
+    }
+    let d = `M${via[0][0]},${via[0][1]}`;
+    for (let i = 0; i < via.length - 1; i++) {
+      const p0 = via[Math.max(0, i - 1)], p1 = via[i], p2 = via[i + 1], p3 = via[Math.min(via.length - 1, i + 2)];
+      d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`;
     }
     bed.setAttribute("d", d);
     line.setAttribute("d", d);
@@ -221,15 +223,6 @@ const routes = [
   .resume-link { margin: 4px 0 0; font-size: 1.1rem; }
   .resume-link a { font-weight: 600; }
 
-  .start { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-top: 28px; }
-  .go {
-    display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px;
-    background: var(--eucalypt-deep); color: var(--paper); text-decoration: none; font-weight: 700;
-  }
-  .go:hover { color: var(--paper); filter: brightness(1.08); }
-  .go svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: nudge 1.8s ease-in-out infinite; }
-  @keyframes nudge { 50% { transform: translateY(3px); } }
-  .skip { font-weight: 600; }
 
   /* ---- the walk ---- */
   .walk { position: relative; padding: 40px 0 64px; overflow-x: clip; }

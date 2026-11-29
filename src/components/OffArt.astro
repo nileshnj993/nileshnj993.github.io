@@ -7,13 +7,11 @@ const { kind } = Astro.props;
   <ellipse class="shadow" cx="80" cy="143" rx="58" ry="5" />
   {kind === "boots" && (
     <g>
-      <!-- walking boots at a trail marker, with bush behind -->
+      <!-- walking boots with bush and a gum behind -->
       <path class="hill" d="M0 142 C20 112 52 104 80 112 C108 98 140 104 160 130 V142 Z" />
       <g class="shrub"><circle cx="22" cy="116" r="16" /><circle cx="40" cy="108" r="14" /><circle cx="140" cy="112" r="15" /><circle cx="128" cy="104" r="12" /></g>
       <path class="gum" d="M96 142 C98 120 94 100 88 86 M94 110 C100 98 108 92 114 84" />
       <g class="shrub hi"><ellipse cx="86" cy="76" rx="18" ry="12" /><ellipse cx="114" cy="74" rx="16" ry="11" /><ellipse cx="100" cy="62" rx="16" ry="11" /></g>
-      <rect class="post" x="112" y="40" width="7" height="102" rx="2" />
-      <path class="marker" d="M115.5 30 L132 56 H99 Z" />
       <g class="boot">
         <path d="M30 140 V96 c0-6 4-10 10-10 h16 c4 0 6 3 6 6 v22 l20 10 c6 3 9 7 9 12 v4 z" />
         <path class="sole" d="M28 140 h65 v-6 H28 z" />

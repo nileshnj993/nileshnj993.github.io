@@ -16,18 +16,6 @@ const stars = Array.from({ length: 38 }, (_, i) => {
         <stop offset="0%" class="sky-top" />
         <stop offset="100%" class="sky-bottom" />
       </linearGradient>
-      <radialGradient id="sunGlow">
-        <stop offset="0%" stop-color="#ffd98a" stop-opacity="0.9" />
-        <stop offset="100%" stop-color="#ffd98a" stop-opacity="0" />
-      </radialGradient>
-      <mask id="crescent">
-        <rect width="1200" height="260" fill="#fff" />
-        <circle cx="701" cy="92" r="23" fill="#000" />
-      </mask>
-      <radialGradient id="moonGlow">
-        <stop offset="0%" stop-color="#dfe8f5" stop-opacity="0.45" />
-        <stop offset="100%" stop-color="#dfe8f5" stop-opacity="0" />
-      </radialGradient>
     </defs>
 
     <rect width="1200" height="260" fill="url(#skyGrad)" />
@@ -39,18 +27,36 @@ const stars = Array.from({ length: 38 }, (_, i) => {
       ))}
     </g>
 
-    <!-- Sun: sinks behind the ridge at night -->
+  </svg>
+
+  <!-- Sun and moon sit in the gap between the name and the signposts (placed by Header.astro).
+       They live in their own layer so they can sink behind the ridges. -->
+  <svg class="orb" viewBox="0 0 200 200">
+    <defs>
+      <radialGradient id="sunGlow">
+        <stop offset="0%" stop-color="#ffd98a" stop-opacity="0.9" />
+        <stop offset="100%" stop-color="#ffd98a" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="moonGlow">
+        <stop offset="0%" stop-color="#dfe8f5" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#dfe8f5" stop-opacity="0" />
+      </radialGradient>
+      <mask id="crescent">
+        <rect width="200" height="200" fill="#fff" />
+        <circle cx="111" cy="92" r="23" fill="#000" />
+      </mask>
+    </defs>
     <g class="sun">
-      <circle cx="700" cy="112" r="80" fill="url(#sunGlow)" />
-      <circle cx="700" cy="112" r="34" fill="#f6c453" />
+      <circle cx="100" cy="100" r="80" fill="url(#sunGlow)" />
+      <circle cx="100" cy="100" r="34" fill="#f6c453" />
     </g>
-
-    <!-- Moon: rises from behind the ridge at night -->
     <g class="moon">
-      <circle cx="690" cy="100" r="70" fill="url(#moonGlow)" />
-      <circle cx="690" cy="100" r="26" fill="#eef1f4" mask="url(#crescent)" />
+      <circle cx="100" cy="100" r="70" fill="url(#moonGlow)" />
+      <circle cx="100" cy="100" r="26" fill="#eef1f4" mask="url(#crescent)" />
     </g>
+  </svg>
 
+  <svg class="sky-svg ridges" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
     <!-- Far ridge -->
     <path class="ridge-far"
       d="M0 190 C 90 160 170 170 250 150 S 420 130 520 160 S 700 175 790 140 S 980 120 1080 150 S 1170 170 1200 165 L1200 260 L0 260 Z" />
@@ -89,6 +95,16 @@ const stars = Array.from({ length: 38 }, (_, i) => {
     mask-image: linear-gradient(to bottom, #000 70%, transparent);
   }
   .sky-svg { width: 100%; height: 100%; display: block; }
+  .ridges { position: absolute; inset: 0; }
+  /* --orb-x/--orb-y: centre of the sun, --orb-size: its disc. The glow takes the box to 200/68 of that. */
+  .orb {
+    position: absolute;
+    --box: calc(var(--orb-size, 64px) * 200 / 68);
+    width: var(--box); height: var(--box);
+    left: calc(var(--orb-x, calc(50% - 269px)) - var(--box) / 2);
+    top: calc(var(--orb-y, 42px) - var(--box) / 2);
+    overflow: visible;
+  }
 
   .sky-top { stop-color: var(--sky-top); transition: stop-color var(--theme-ms) ease; }
   .sky-bottom { stop-color: var(--sky-bottom); transition: stop-color var(--theme-ms) ease; }
@@ -100,9 +116,8 @@ const stars = Array.from({ length: 38 }, (_, i) => {
 
   .sun, .moon {
     transition: transform var(--theme-ms) cubic-bezier(.45, .05, .35, 1), opacity var(--theme-ms) ease;
-    transform-box: view-box;
   }
-  .moon { transform: translateY(220px); opacity: 0; }
+  .moon { transform: translateY(300px); opacity: 0; }
 
   .stars circle { fill: #f2ecd8; }
   .stars { opacity: 0; transition: opacity var(--theme-ms) ease; }
@@ -112,7 +127,7 @@ const stars = Array.from({ length: 38 }, (_, i) => {
   :global(html.theme-changing) .dusk-flush { animation: flush var(--theme-ms) ease; }
   @keyframes flush { 0% { opacity: 0; } 45% { opacity: 0.35; } 100% { opacity: 0; } }
 
-  :global(:root[data-theme="dark"]) .sun { transform: translateY(230px); opacity: 0; }
+  :global(:root[data-theme="dark"]) .sun { transform: translateY(300px); opacity: 0; }
   :global(:root[data-theme="dark"]) .moon { transform: translateY(0); opacity: 1; }
   :global(:root[data-theme="dark"]) .stars { opacity: 1; }
   :global(:root[data-theme="dark"]) .stars circle { animation: twinkle 4s ease-in-out infinite; }
