@@ -69,7 +69,6 @@ const shelves = [
 
       <li class="stop" id="stop-3">
         <Critters kind="bucket" />
-        <Critters kind="snake" />
         <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20L21 5H3z" /></svg></span>
         <div class="card">
           <p class="km">2.1 km · Trail Log</p>
@@ -85,6 +84,7 @@ const shelves = [
 
       <li class="stop" id="stop-4">
         <Critters kind="kangaroo" />
+        <Critters kind="snake" />
         <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20L21 5H3z" /></svg></span>
         <div class="card">
           <p class="km">3.0 km · Creek crossing</p>
@@ -292,7 +292,7 @@ const shelves = [
   .stop :global(.critter-kangaroo) { right: calc(100% + clamp(90px, 16vw, 240px)); top: 24px; width: clamp(200px, 22vw, 290px); }
   .stop :global(.critter-camp) { width: clamp(150px, 19vw, 240px); bottom: -6px; }
   .stop :global(.critter-bucket) { left: calc(100% + clamp(24px, 6vw, 110px)); bottom: -4px; width: clamp(180px, 22vw, 270px); }
-  .stop :global(.critter-snake) { left: calc(100% + clamp(20px, 6vw, 110px)); bottom: -20px; width: clamp(160px, 20vw, 250px); }
+  .stop :global(.critter-snake) { right: calc(100% + clamp(90px, 16vw, 240px)); top: 70px; width: clamp(160px, 20vw, 250px); }
   .stop :global(.critter-kookaburra) { right: 26px; top: -84px; width: 215px; z-index: 2; }
   .stop :global(.critter-flyingfoxes) { right: 40px; bottom: -112px; width: 170px; z-index: 2; }
 
