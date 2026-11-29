@@ -1,8 +1,8 @@
 {
   "_comment": "Walks on my list, shown from the trail register on the Bushwalks page. Paste each walk's AllTrails trail link into url. Set done to true once walked (it gets ticked off), or just delete it.",
   "walks": [
-    { "name": "Cathedral Range Southern Circuit", "area": "Cathedral Range", "url": "", "done": false },
-    { "name": "Mount Oberon Summit", "area": "Wilsons Promontory", "url": "", "done": false },
-    { "name": "The Pinnacle", "area": "Grampians (Gariwerd)", "url": "", "done": false }
+    { "name": "Forest Creek to Expedition Pass Reservoir and Major Mitchell Trail", "area": "Castlemaine Diggings", "url": "https://www.alltrails.com/explore/trail/australia/victoria/forest-creek-to-expedition-pass-reservoir-and-major-mitchell-trail", "done": false },
+    { "name": "Cape Woolamai Circuit", "area": "Phillip Island", "url": "https://www.alltrails.com/explore/trail/australia/victoria/cape-woolamai-circuit", "done": false },
+    { "name": "George Bass Coastal Walk: Kilcunda to Punchbowl", "area": "Bass Coast", "url": "https://www.alltrails.com/trail/australia/victoria/george-bass-coastal-walk-kilcunda-punchbowl", "done": false }
   ]
 }

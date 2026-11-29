@@ -9,24 +9,33 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
 <div class:list={["critter", `critter-${kind}`, night ? "night" : "day"]} aria-hidden="true">
   {kind === "kangaroo" && (
     <svg viewBox="0 0 120 120">
-      <!-- eastern grey in cut-paper layers, facing right (flipped in CSS) -->
-      <ellipse class="roo-ground roo-shadow" cx="50" cy="106" rx="42" ry="5" filter="url(#roo-pc)" />
-      <defs><filter id="roo-pc" x="-10%" y="-10%" width="130%" height="130%"><feDropShadow dx="0.7" dy="1.2" stdDeviation="0.8" flood-color="#3a2a1a" flood-opacity=".38"/></filter></defs>
-      <g class="roo-move"><g class="roo">
-        <path class="pc-tail" filter="url(#roo-pc)" d="M37 86 C29 94 16 100.6 3 105.5 C14 106.2 27 104 38 101 Z"/>
-        <path class="pc-arm-far" filter="url(#roo-pc)" d="M71.5 57 C74.5 62 76.5 67 77 72.5 L74.6 73.4 C74 68.5 72 64 69 60 Z"/>
-        <path class="pc-body" filter="url(#roo-pc)" d="M96.5 36.6 C95.5 33.6 91.5 31 87.6 30.6 L83.2 15 C82.2 21 81.6 25 81.6 29 L76.6 17 C76 23 76.4 28 77.4 31.6 C75 34.4 72 38.4 69 43 C64 46 56 50.4 49 57 C42 64 36.4 74 34.2 84 C33.2 88 32.6 91.5 33 95 C33.6 99 36.6 103 41 105.2 L78 106 C80.6 106 80.6 103.4 78.6 103 C70 101.4 58 100 49.4 98 C54 95 57 91 58.4 87 C62 84 64 79 67 73 C70 66 74 60 76 55 C78 50 80 46.4 83 43.6 C86 42 90 41.6 93 40.6 C95.6 39.6 97.2 38.4 96.5 36.6 Z"/>
+      <!-- eastern grey at golden hour: grainy print style, facing right (flipped in CSS) -->
+      <defs>
+      <filter id="roo-gg"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter><filter id="roo-grain" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.9" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+        <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.95  0 0 0 0 0.62  0 0 0 0 0.4  0 0 0 7 -4.75" result="flecks"/>
+        <feComposite in="flecks" in2="rough" operator="in" result="speckle"/>
+        <feMerge><feMergeNode in="rough"/><feMergeNode in="speckle"/></feMerge>
+      </filter></defs>
+      <ellipse class="roo-ground roo-shadow" cx="52" cy="106" rx="40" ry="4.5" filter="url(#roo-gg)" />
+      <g class="roo-move"><g class="roo" filter="url(#roo-grain)">
+        <path class="pc-tail" d="M37 86 C29 94 16 100.6 3 105.5 C14 106.2 27 104 38 101 Z"/>
+        <path class="pc-arm-far" d="M71.5 57 C74.5 62 76.5 67 77 72.5 L74.6 73.4 C74 68.5 72 64 69 60 Z"/>
+        <path class="pc-body" d="M96.5 36.6 C95.5 33.6 91.5 31 87.6 30.6 L83.2 15 C82.2 21 81.6 25 81.6 29 L76.6 17 C76 23 76.4 28 77.4 31.6 C75 34.4 72 38.4 69 43 C64 46 56 50.4 49 57 C42 64 36.4 74 34.2 84 C33.2 88 32.6 91.5 33 95 C33.6 99 36.6 103 41 105.2 L78 106 C80.6 106 80.6 103.4 78.6 103 C70 101.4 58 100 49.4 98 C54 95 57 91 58.4 87 C62 84 64 79 67 73 C70 66 74 60 76 55 C78 50 80 46.4 83 43.6 C86 42 90 41.6 93 40.6 C95.6 39.6 97.2 38.4 96.5 36.6 Z"/>
         <path class="pc-back" d="M69 43.4 C64 46.4 56 50.8 49.6 57.4 C43 64 37.6 73 35.2 82 C39 74 44.6 66.4 51 61 C57 55.6 63.6 50.6 70.6 46.4 Z"/>
-        <path class="pc-chest" filter="url(#roo-pc)" d="M82.4 45.2 C79.6 47.8 77.6 51.4 75.6 56 C73.4 61.4 70 67 67 73 C65.4 76.6 63.6 80 62 82.6 C66.4 79.4 70.4 73 73 66.4 C75.6 59.8 78.4 53.4 83.2 47.6 Z"/>
-        <path class="pc-thigh" filter="url(#roo-pc)" d="M35.4 80 C38.4 71.6 46.4 67.6 54.4 71.4 C60 74.4 62 81 60.6 86.4 C60 89 58.6 91 56.6 92.6 C52.4 96.6 45 98.6 39 97.4 C34.4 95.6 33.4 87.6 35.4 80 Z"/>
-        <path class="pc-foot" filter="url(#roo-pc)" d="M40 105.2 L78 106 C80.6 106 80.6 103.4 78.6 103 C70 101.4 58 100 49.4 98 C45 98.4 40.6 100.6 40 105.2 Z"/>
-        <path class="pc-arm" filter="url(#roo-pc)" d="M74.6 55.4 C78.6 60.6 81.6 66.6 82.4 72.6 C82.6 74.2 81 74.8 80 73.8 C79.4 69 76.8 64 72.2 59.6 Z"/>
+        <path class="pc-chest" d="M83.4 44.2 C80.6 46.6 78.4 50.4 76.6 55.2 C74.6 60.6 71 66.6 68 73 C66.2 77 64 80.6 61.6 83.6 C60 80 60.6 74 63 67.6 C65.6 60.6 69.6 53.6 74.6 49 C77.4 46.6 80.4 45 83.4 44.2 Z"/>
+        <path class="pc-red" d="M83.4 44.2 C80.4 45 77.4 46.6 74.6 49 C72.4 51 70.6 53.4 69.2 56 C72.2 55.2 75.2 54.8 77.4 53.6 C79 50.6 81 47.2 83.4 44.2 Z"/>
+        <path class="pc-thigh" d="M35.4 80 C38.4 71.6 46.4 67.6 54.4 71.4 C60 74.4 62 81 60.6 86.4 C60 89 58.6 91 56.6 92.6 C52.4 96.6 45 98.6 39 97.4 C34.4 95.6 33.4 87.6 35.4 80 Z"/>
+        <path class="pc-rim" d="M54.4 71.4 C60 74.4 62 81 60.6 86.4 C60 89 58.6 91 56.6 92.6 C58.4 87.6 58.8 83 57.6 79 C56.8 76 55.8 73.4 54.4 71.4 Z"/>
+        <path class="pc-foot" d="M40 105.2 L78 106 C80.6 106 80.6 103.4 78.6 103 C70 101.4 58 100 49.4 98 C45 98.4 40.6 100.6 40 105.2 Z"/>
+        <path class="pc-arm" d="M74.6 55.4 C78.6 60.6 81.6 66.6 82.4 72.6 C82.6 74.2 81 74.8 80 73.8 C79.4 69 76.8 64 72.2 59.6 Z"/>
         <path class="pc-dark" d="M79.6 73 C81 72.4 83 72.8 83.6 74.4 C84 75.8 83 76.8 81.4 76.6 C80 76.4 79 75 79.6 73 Z M74 72.4 C75.4 72 76.8 72.6 77 74 C77.2 75.2 76 75.8 74.8 75.4 C73.6 75 73.4 73.4 74 72.4 Z"/>
         <path class="pc-muzzle" d="M89.6 38.6 C92 37.4 95 37 96.6 37.2 C96.6 38.8 95 40 92.6 40.6 C91 41 89.6 40.4 89.6 38.6 Z"/>
         <path class="pc-ear" d="M82.6 27.6 L82.9 19 L84.4 26.6 Z M78.6 29.6 L77.4 20.6 L79.8 28.8 Z"/>
         <ellipse class="pc-nose" cx="95.8" cy="36.6" rx="1.3" ry="1"/>
         <circle class="pc-eye" cx="88.4" cy="34" r="1.15"/>
-        <circle class="pc-glint" cx="88.8" cy="33.6" r=".35"/>
+        
       </g></g>
     </svg>
   )}
@@ -51,22 +60,27 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
     </svg>
   )}
   {kind === "bucket" && (
-    <svg viewBox="0 0 110 84">
-      <!-- a bucket hat with sunglasses, left on a rock (the daytime partner to the tent) -->
-      <ellipse class="ground-shadow" cx="55" cy="78" rx="46" ry="3.5" />
-      <path class="rock" d="M8 76 C10 60 28 50 52 49 C78 48 98 56 102 76 Z" />
-      <path class="rock-top" d="M18 62 C26 54 40 51 54 51 C70 51 84 55 92 62 C80 58 66 56 54 56 C40 56 28 58 18 62 Z" />
-      <path class="bucket-brim-under" d="M25 47.5 C26 53 38 57 55 57 C72 57 84 53 85 47.5 C80 51 70 52.5 55 52.5 C40 52.5 30 51 25 47.5 Z" />
-      <path class="bucket-brim" d="M25 47.5 C28 41 82 41 85 47.5 C82 51 70 52.5 55 52.5 C40 52.5 28 51 25 47.5 Z" />
-      <path class="bucket-crown" d="M36.5 45.5 C36 33 40 24 55 24 C70 24 74 33 73.5 45.5 C66 47.5 44 47.5 36.5 45.5 Z" />
-      <path class="bucket-band" d="M36.8 40.5 C45 42.6 65 42.6 73.2 40.5 L73.5 45.5 C66 47.5 44 47.5 36.5 45.5 Z" />
-      <path class="bucket-stitch" d="M39 32 C46 29.5 64 29.5 71 32 M38 36.5 C46 34 64 34 72 36.5" />
-      <g class="shades">
-        <path class="shades-arm" d="M40 47 L33 44.5 M70 47 L77 44.5" />
-        <path class="shades-lens" d="M40 46.5 H52.5 C53.4 46.5 54 47.2 53.8 48.1 C53.2 51.6 51 53.6 47.2 53.6 C42.6 53.6 40.2 51 39.6 47.6 C39.5 47 39.7 46.5 40 46.5 Z" />
-        <path class="shades-lens" d="M57.5 46.5 H70 C70.3 46.5 70.5 47 70.4 47.6 C69.8 51 67.4 53.6 62.8 53.6 C59 53.6 56.8 51.6 56.2 48.1 C56 47.2 56.6 46.5 57.5 46.5 Z" />
-        <path class="shades-bridge" d="M53.8 47.6 C54.8 46.6 55.2 46.6 56.2 47.6" />
-        <path class="glint" d="M43 48.5 L46.5 52 M60.5 48.5 L64 52" />
+    <svg viewBox="0 0 180 110">
+      <!-- a trail signpost, with a bucket hat and sunglasses left on a rock beside it -->
+      <ellipse class="ground-shadow" cx="92" cy="106" rx="84" ry="3.5" />
+      <rect class="sign-post" x="40" y="22" width="8" height="84" rx="2" />
+      <path class="sign-board" d="M10 26 H68 L78 36 L68 46 H10 Z" />
+      <path class="sign-text" d="M18 36 H56" />
+      <g transform="translate(70 29)">
+        <path class="rock" d="M8 76 C10 60 28 50 52 49 C78 48 98 56 102 76 Z" />
+        <path class="rock-top" d="M18 62 C26 54 40 51 54 51 C70 51 84 55 92 62 C80 58 66 56 54 56 C40 56 28 58 18 62 Z" />
+        <path class="bucket-brim-under" d="M25 47.5 C26 53 38 57 55 57 C72 57 84 53 85 47.5 C80 51 70 52.5 55 52.5 C40 52.5 30 51 25 47.5 Z" />
+        <path class="bucket-brim" d="M25 47.5 C28 41 82 41 85 47.5 C82 51 70 52.5 55 52.5 C40 52.5 28 51 25 47.5 Z" />
+        <path class="bucket-crown" d="M36.5 45.5 C36 33 40 24 55 24 C70 24 74 33 73.5 45.5 C66 47.5 44 47.5 36.5 45.5 Z" />
+        <path class="bucket-band" d="M36.8 40.5 C45 42.6 65 42.6 73.2 40.5 L73.5 45.5 C66 47.5 44 47.5 36.5 45.5 Z" />
+        <path class="bucket-stitch" d="M39 32 C46 29.5 64 29.5 71 32 M38 36.5 C46 34 64 34 72 36.5" />
+        <g class="shades">
+          <path class="shades-arm" d="M40 47 L33 44.5 M70 47 L77 44.5" />
+          <path class="shades-lens" d="M40 46.5 H52.5 C53.4 46.5 54 47.2 53.8 48.1 C53.2 51.6 51 53.6 47.2 53.6 C42.6 53.6 40.2 51 39.6 47.6 C39.5 47 39.7 46.5 40 46.5 Z" />
+          <path class="shades-lens" d="M57.5 46.5 H70 C70.3 46.5 70.5 47 70.4 47.6 C69.8 51 67.4 53.6 62.8 53.6 C59 53.6 56.8 51.6 56.2 48.1 C56 47.2 56.6 46.5 57.5 46.5 Z" />
+          <path class="shades-bridge" d="M53.8 47.6 C54.8 46.6 55.2 46.6 56.2 47.6" />
+          <path class="glint" d="M43 48.5 L46.5 52 M60.5 48.5 L64 52" />
+        </g>
       </g>
     </svg>
   )}
@@ -141,23 +155,23 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
   .ground-shadow { fill: color-mix(in srgb, var(--ink) 14%, transparent); }
   .branch { fill: none; stroke: #8a6a4c; stroke-width: 5; stroke-linecap: round; }
 
-  /* kangaroo (eastern grey) */
-  .pc-tail{fill:#a87b52}
-  .pc-arm-far{fill:#a87b52}
-  .pc-body{fill:#c79a6b}
-  .pc-back{fill:#b8895b}
-  .pc-chest{fill:#efe2c8}
-  .pc-thigh{fill:#b58658}
-  .pc-foot{fill:#8d6544}
-  .pc-arm{fill:#b58658}
-  .pc-dark{fill:#5d4634}
-  .pc-muzzle{fill:#dcc3a2}
-  .pc-ear{fill:#e3b9a0}
-  .pc-nose{fill:#2a2120}
-  .pc-eye{fill:#1d2326}
-  .pc-glint{fill:#fff}
-  .roo-ground { fill: #7f977f; }
-  :global(:root[data-theme="dark"]) .roo-ground { fill: #3b4a40; }
+  /* kangaroo: eastern grey at golden hour, grainy print style */
+  .pc-tail{fill:#3b1f2b}
+  .pc-arm-far{fill:#3b1f2b}
+  .pc-body{fill:#4f2a37}
+  .pc-back{fill:#3b1f2b}
+  .pc-chest{fill:#d98a35}
+  .pc-red{fill:#c83a2a}
+  .pc-thigh{fill:#5c3141}
+  .pc-rim{fill:#c9772f}
+  .pc-foot{fill:#331a24}
+  .pc-arm{fill:#5c3141}
+  .pc-dark{fill:#24121a}
+  .pc-muzzle{fill:#7a4249}
+  .pc-ear{fill:#b9603a}
+  .pc-nose{fill:#1a0c12}
+  .pc-eye{fill:#f2c230}
+  .roo-ground{fill:#e0662c}
   .roo { transform-box: fill-box; transform-origin: 50% 100%; }
   .critter-kangaroo svg { transform: scaleX(-1); }
 
@@ -172,7 +186,10 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
   .kooka-feet { stroke: #6b6056; stroke-width: 2; stroke-linecap: round; }
   .kooka-head { transform-box: fill-box; transform-origin: 30% 80%; }
 
-  /* bucket hat and sunglasses on a rock */
+  /* signpost, plus a bucket hat and sunglasses on a rock */
+  .sign-post { fill: #8a6a4c; }
+  .sign-board { fill: var(--sign); }
+  .sign-text { stroke: rgba(255,255,255,0.55); stroke-width: 3; stroke-linecap: round; }
   .rock { fill: #a8a294; } .rock-top { fill: #bdb8aa; }
   .bucket-crown { fill: #cdb98a; } .bucket-brim { fill: #c2ad7e; } .bucket-brim-under { fill: #9c8a5f; }
   .bucket-band { fill: #6f7b4a; }

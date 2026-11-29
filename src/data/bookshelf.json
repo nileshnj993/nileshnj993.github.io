@@ -1,9 +1,8 @@
 {
-  "_comment": "The 'On the bookshelf' stop on the home page. Keep each list to one or two items; leave a list empty to hide it.",
+  "_comment": "The 'On the bookshelf' stop on the home page. Keep each list to one or two items; leave a list empty to hide it. Each item: title, optional by, note (one line) and url.",
   "reading": [
-    { "title": "Book title (placeholder)", "by": "Author", "note": "One line on why it's worth reading.", "url": "" }
+    { "title": "The Golden Road", "by": "William Dalrymple" },
+    { "title": "The Strangest Secret", "by": "Earl Nightingale" }
   ],
-  "learning": [
-    { "title": "Something you're learning (placeholder)", "note": "One line on what or why.", "url": "" }
-  ]
+  "learning": []
 }
