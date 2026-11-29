@@ -252,7 +252,7 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
   :global(.stop.here) .roo { animation: kg-launch-body 0.32s ease-in 0.8s forwards, kg-body 0.54s linear 1.12s 9; }
   :global(.stop.here) .kg-tail { animation: kg-launch 0.32s ease-in 0.8s forwards, kg-tail 0.54s linear 1.12s 9; }
   :global(.stop.here) .kg-hind { animation: kg-launch 0.32s ease-in 0.8s forwards, kg-hind 0.54s linear 1.12s 9; }
-  :global(.stop.here) .kg-foot { animation: kg-launch 0.32s ease-in 0.8s forwards; }
+  :global(.stop.here) .kg-foot { animation: kg-launch 0.32s ease-in 0.8s forwards, kg-foot 0.54s linear 1.12s 9; }
   :global(.stop.here) .kg-arm { animation: kg-launch 0.32s ease-in 0.8s forwards, kg-arm 0.54s linear 1.12s 9; }
   /* from standing: crouch a little, then spring into the first leap */
   @keyframes kg-launch-body { 40% { transform: translateY(32px) rotate(10deg); } to { transform: translateY(0) rotate(0deg); } }
@@ -260,7 +260,9 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
   /* angles and bounce measured from nine frames of a real hop */
   @keyframes kg-body { 0%, 100% { transform: translateY(0) rotate(0deg); } 11.1% { transform: translateY(0) rotate(-3deg); } 22.2% { transform: translateY(4px) rotate(-5deg); } 33.3% { transform: translateY(7px) rotate(-8deg); } 44.4% { transform: translateY(21px) rotate(-7deg); } 55.6% { transform: translateY(27px) rotate(-2deg); } 66.7% { transform: translateY(27px) rotate(3deg); } 77.8% { transform: translateY(20px) rotate(6deg); } 88.9% { transform: translateY(10px) rotate(5deg); } }
   @keyframes kg-tail { 0%, 100% { transform: rotate(0deg); } 11.1% { transform: rotate(-12deg); } 22.2% { transform: rotate(-17deg); } 33.3% { transform: rotate(-34deg); } 44.4% { transform: rotate(-29deg); } 55.6% { transform: rotate(-16deg); } 66.7% { transform: rotate(0deg); } 77.8% { transform: rotate(4deg); } 88.9% { transform: rotate(4deg); } }
-  @keyframes kg-hind { 0%, 100% { transform: rotate(0deg); } 11.1% { transform: rotate(30deg); } 22.2% { transform: rotate(42deg); } 33.3% { transform: rotate(52deg); } 44.4% { transform: rotate(72deg); } 55.6% { transform: rotate(62deg); } 66.7% { transform: rotate(22deg); } 77.8% { transform: rotate(5deg); } 88.9% { transform: rotate(-4deg); } }
+  @keyframes kg-hind { 0%, 100% { transform: rotate(0deg); } 11.1% { transform: rotate(8deg); } 22.2% { transform: rotate(15deg); } 33.3% { transform: rotate(20deg); } 44.4% { transform: rotate(22deg); } 55.6% { transform: rotate(20deg); } 66.7% { transform: rotate(12deg); } 77.8% { transform: rotate(4deg); } 88.9% { transform: rotate(0deg); } }
+  /* the foot folds forward at the ankle to land flat, then flicks back as he pushes off */
+  @keyframes kg-foot { 0%, 100% { transform: rotate(0deg); } 11.1% { transform: rotate(20deg); } 22.2% { transform: rotate(50deg); } 33.3% { transform: rotate(85deg); } 44.4% { transform: rotate(105deg); } 55.6% { transform: rotate(110deg); } 66.7% { transform: rotate(80deg); } 77.8% { transform: rotate(35deg); } 88.9% { transform: rotate(10deg); } }
   @keyframes kg-arm { 0%, 100% { transform: rotate(0deg); } 11.1% { transform: rotate(5deg); } 22.2% { transform: rotate(10deg); } 33.3% { transform: rotate(15deg); } 44.4% { transform: rotate(20deg); } 55.6% { transform: rotate(10deg); } 66.7% { transform: rotate(0deg); } 77.8% { transform: rotate(-5deg); } 88.9% { transform: rotate(-5deg); } }
   :global(.stop.here) .roo-shadow { opacity: 0; transition: opacity 0.2s 0.8s; }
   @keyframes roo-away { to { transform: translateX(-110vw); } }
