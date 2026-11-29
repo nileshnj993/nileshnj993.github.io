@@ -107,6 +107,7 @@ const shelves = [
 
       {shelves.length > 0 && (
         <li class="stop" id="stop-5">
+          <Critters kind="tram" />
           <span class="marker end" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6" /></svg></span>
           <div class="card">
             <p class="km">3.6 km · Rest stop</p>
@@ -289,21 +290,23 @@ const shelves = [
 
   /* critters beside the trail */
   .stop :global(.critter-camp) { left: calc(100% + clamp(30px, 8vw, 140px)); }
+  .stop :global(.critter-tram) { left: calc(100% + clamp(24px, 5vw, 90px)); bottom: 0; width: clamp(220px, 28vw, 360px); overflow: hidden; }
   .stop :global(.critter-kangaroo) { right: calc(100% + clamp(100px, 18vw, 260px)); top: 20px; width: clamp(170px, 19vw, 240px); }
   .stop :global(.critter-camp) { width: clamp(150px, 19vw, 240px); bottom: -6px; }
   .stop :global(.critter-bucket) { left: calc(100% + clamp(24px, 6vw, 110px)); bottom: -4px; width: clamp(180px, 22vw, 270px); }
   .stop :global(.critter-snake) { left: calc(100% + clamp(20px, 6vw, 110px)); bottom: -20px; width: clamp(160px, 20vw, 250px); }
-  .stop :global(.critter-kookaburra) { right: 26px; top: -84px; width: 130px; z-index: 2; }
+  .stop :global(.critter-kookaburra) { right: 26px; top: -84px; width: 215px; z-index: 2; }
   .stop :global(.critter-flyingfoxes) { right: 40px; bottom: -112px; width: 170px; z-index: 2; }
 
   @media (max-width: 700px) {
     .stops { gap: 84px; }
     .stop :global(.critter-kangaroo) { right: 10px; top: -64px; bottom: auto; width: 96px; }
+    .stop :global(.critter-tram) { left: auto; right: 6px; top: -62px; bottom: auto; width: 150px; }
     .stop :global(.critter-camp), .stop :global(.critter-bucket), .stop :global(.critter-snake) { left: auto; right: 6px; top: -78px; bottom: auto; width: 84px; }
     .stop :global(.critter-camp) { width: 110px; top: -70px; }
     .stop :global(.critter-snake) { width: 120px; top: -50px; }
     .stop :global(.critter-bucket) { width: 130px; top: -78px; }
-    .stop :global(.critter-kookaburra) { width: 76px; top: -50px; right: 12px; }
+    .stop :global(.critter-kookaburra) { width: 126px; top: -50px; right: 12px; }
     .stop :global(.critter-flyingfoxes) { width: 100px; bottom: -70px; }
     .stop, .stop:nth-child(even) { margin-left: 0; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
     .marker { width: 36px; height: 36px; }

@@ -2,34 +2,52 @@
 // Bush critters and props that sit beside the home-page trail.
 // Day ones show in light mode, night ones in dark mode. Each one wakes up (moves) when the
 // walker reaches its stop: the stop <li> gets the class "here". Reduced motion keeps them still.
-interface Props { kind: "kangaroo" | "kookaburra" | "bucket" | "camp" | "flyingfoxes" | "snake" }
+interface Props { kind: "kangaroo" | "kookaburra" | "bucket" | "tram" | "camp" | "flyingfoxes" | "snake" }
 const { kind } = Astro.props;
 const night = ["camp", "flyingfoxes", "snake"].includes(kind);
+const always = kind === "tram"; // the tram runs day and night
 ---
-<div class:list={["critter", `critter-${kind}`, night ? "night" : "day"]} aria-hidden="true">
+<div class:list={["critter", `critter-${kind}`, always ? "always" : night ? "night" : "day"]} aria-hidden="true">
   {kind === "kangaroo" && (
-    <svg viewBox="0 0 120 78">
-      <!-- eastern grey mid-leap, facing right (flipped in CSS). Drawn at 5x and scaled down. -->
-      <ellipse class="ground-shadow roo-shadow" cx="66" cy="75" rx="30" ry="2.4" />
-      <g class="roo-move"><g class="roo"><g transform="scale(0.2)">
-        <path class="lp-fur" d="M30 88 C42 110 66 136 100 140 C150 146 205 140 252 128 C268 145 282 165 292 188 C304 225 324 268 342 294 C360 312 395 326 430 334 C444 337 452 337 448 329 C434 320 420 314 405 308 C380 290 362 268 350 244 C342 226 344 210 352 200 C372 186 392 178 410 170 C430 160 448 146 462 130 C474 116 488 104 505 98 C525 94 548 92 562 86 C568 82 568 74 560 70 C548 64 530 58 515 52 L508 44 C506 28 500 14 490 6 C486 20 488 34 494 46 C490 44 486 40 480 32 C474 22 468 14 460 10 C462 26 468 42 476 56 C466 62 452 70 440 74 C420 60 400 50 380 48 C340 40 290 42 260 58 C240 70 234 88 240 105 C200 118 140 128 95 126 C65 124 45 110 30 88 Z"/>
-        <path class="lp-back" d="M440 74 C420 60 400 50 380 48 C340 40 290 42 260 58 C250 64 244 74 241 86 C262 66 298 56 334 58 C372 61 410 66 440 74 Z"/>
-        <path class="lp-haunch" d="M262 62 C248 84 252 120 278 150 C294 168 318 186 344 198 C352 170 346 132 326 104 C308 82 286 68 262 62 Z"/>
-        <path class="lp-tailtip" d="M30 88 C42 110 66 136 100 140 C86 128 72 112 62 98 C54 90 42 84 30 88 Z"/>
-        <path class="lp-belly" d="M505 98 C488 104 474 116 462 130 C448 146 430 160 410 170 C400 176 392 180 384 184 C400 170 420 156 440 140 C456 126 476 110 505 98 Z"/>
-        <path class="lp-foot" d="M342 294 C360 312 395 326 430 334 C444 337 452 337 448 329 C434 320 420 314 405 308 C385 304 365 300 342 294 Z"/>
-        <path class="lp-ear-far" d="M476 56 C468 42 462 26 460 10 C468 14 474 22 480 32 C484 40 488 46 490 50 Z"/>
-        <path class="lp-ear" d="M500 40 C498 28 494 18 490 12 C489 24 491 34 496 44 Z"/>
-        <path class="lp-arm" d="M458 136 C444 152 426 160 408 165 C394 169 384 176 378 188 C374 197 368 206 372 212 C377 216 384 210 383 203 C385 194 391 187 402 183 C424 178 446 168 466 150 Z"/>
-        <path class="lp-paw" d="M378 188 C374 197 368 206 372 212 C377 216 384 210 383 203 C382 198 380 193 378 188 Z"/>
-        <circle class="lp-eye" cx="522" cy="68" r="6"/>
-        <ellipse class="lp-nose" cx="561" cy="76" rx="6" ry="4.5"/>
+    <svg viewBox="0 0 120 80">
+      <!-- eastern grey mid-leap, traced from a photo; facing right (flipped in CSS) -->
+      <ellipse class="ground-shadow roo-shadow" cx="80" cy="78" rx="28" ry="1.8" />
+      <g class="roo-move"><g class="roo"><g transform="translate(-4 -7) scale(0.072)">
+      <path class="kg-arm-far" d="M1268 665 C1262 700 1256 740 1252 780 C1240 790 1225 800 1228 815 C1240 822 1255 812 1262 795 C1268 760 1276 710 1282 668 Z"/>
+      <path class="kg-fur" d="M72 118 C60 230 108 372 228 468 C330 520 560 495 700 470 C740 455 765 440 785 420 C850 370 950 305 1050 295 C1150 300 1250 350 1330 420 C1380 455 1440 450 1490 410 C1495 340 1505 275 1530 252 C1565 270 1572 340 1548 405 C1585 440 1620 480 1652 518 C1660 540 1640 560 1615 562 C1580 568 1545 565 1515 558 C1490 572 1465 590 1440 600 C1400 612 1370 615 1345 610 C1320 640 1300 700 1290 790 C1285 815 1270 828 1245 825 C1225 815 1225 795 1245 790 C1262 790 1270 760 1275 700 C1278 668 1270 660 1250 662 C1215 668 1180 640 1158 590 C1170 640 1200 760 1235 900 C1255 990 1290 1060 1330 1085 C1380 1110 1450 1130 1510 1140 C1540 1150 1540 1180 1510 1190 C1460 1195 1400 1170 1340 1150 C1280 1130 1220 1100 1180 1065 C1120 990 1070 880 1020 790 C980 730 930 680 880 660 C830 650 790 645 770 630 C700 575 520 575 330 535 C190 478 128 372 108 232 C100 182 90 136 72 118 Z"/>
+      <path class="kg-back" d="M785 420 C850 370 950 305 1050 295 C1150 300 1250 350 1330 420 C1380 455 1440 450 1490 410 L1494 440 C1440 480 1370 480 1310 445 C1240 395 1150 345 1050 340 C950 345 860 395 800 445 Z"/>
+      <path class="kg-pale" d="M1158 590 C1170 640 1200 760 1235 900 C1255 990 1290 1060 1330 1085 C1380 1110 1450 1130 1510 1140 C1540 1150 1540 1180 1510 1190 C1460 1195 1400 1170 1340 1150 C1280 1130 1220 1100 1180 1065 C1120 990 1070 880 1020 790 C990 745 960 710 930 690 C990 640 1080 600 1158 590 Z"/>
+      <path class="kg-pale" d="M1515 558 C1490 572 1465 590 1440 600 C1400 612 1370 615 1345 610 C1320 640 1300 660 1270 662 C1240 664 1200 640 1180 600 C1230 620 1280 610 1320 590 C1380 570 1440 560 1515 558 Z"/>
+      <path class="kg-pale" d="M770 630 C700 575 520 575 330 535 C420 540 560 540 690 545 C730 560 755 600 770 630 Z"/>
+      <path class="kg-shin" d="M1020 790 C1070 880 1120 990 1180 1065 C1150 1000 1110 900 1070 820 C1050 780 1030 760 1020 790 Z"/>
+      <path class="kg-dark" d="M72 118 C66 150 66 185 72 215 C84 210 98 200 100 185 C94 155 84 130 72 118 Z"/>
+      <path class="kg-dark" d="M1470 1135 C1510 1140 1540 1150 1540 1170 C1535 1188 1510 1192 1480 1188 C1490 1170 1488 1150 1470 1135 Z"/>
+      <path class="kg-dark" d="M1290 790 C1285 815 1270 828 1245 825 C1225 815 1225 795 1245 790 C1260 792 1275 788 1290 790 Z"/>
+      <path class="kg-ear" d="M1515 395 C1510 330 1520 285 1532 268 C1550 290 1552 340 1540 395 Z"/>
+      <path class="kg-muzzle" d="M1560 545 C1590 530 1625 520 1650 525 C1648 545 1630 558 1610 562 C1590 564 1570 558 1560 545 Z"/>
+      <circle class="kg-eye" cx="1592" cy="462" r="11"/>
+      <ellipse class="kg-nose" cx="1646" cy="522" rx="10" ry="8"/>
       </g></g></g>
     </svg>
   )}
   {kind === "kookaburra" && (
-    <svg viewBox="0 0 110 100">
-      <path class="branch" d="M2 74 C30 70 60 72 108 64 M78 68 C86 58 92 54 100 50" />
+    <svg viewBox="-72 0 182 100">
+      <path class="branch" d="M-70 78 C-50 75 -20 75 2 74 C30 70 60 72 108 64 M78 68 C86 58 92 54 100 50 M-52 77 C-58 70 -60 66 -66 62" />
+      <!-- Australian magpie, perched beside the kookaburra -->
+      <g class="magpie">
+        <path class="mag-black" d="M-50 60 L-64 84 L-56 86 L-44 64 Z" />
+        <path class="mag-white" d="M-49.5 60.5 L-53 66.5 L-46.5 68.5 L-44 62.5 Z" />
+        <ellipse class="mag-black" cx="-37" cy="54" rx="12.5" ry="17" transform="rotate(-22 -37 54)" />
+        <path class="mag-white" d="M-45 42 C-49.5 47 -49.5 54 -46 59 C-42.5 54 -41.5 48 -41 42 Z" />
+        <path class="mag-feet" d="M-38 70 L-39 76 M-32 70 L-31 76" />
+        <g class="mag-head">
+          <path class="mag-white" d="M-41 27 C-48 31 -50 41 -46 48 C-42 42 -39 37 -35 33 Z" />
+          <circle class="mag-black" cx="-33" cy="30" r="9" />
+          <path class="mag-beak" d="M-25.5 27.6 L-11 31.6 L-25.5 34.6 Z" />
+          <path class="mag-tip" d="M-15.5 30.4 L-11 31.6 L-15.5 32.9 Z" />
+          <circle class="mag-eye" cx="-29.5" cy="28.6" r="1.7" />
+        </g>
+      </g>
       <g class="kooka">
         <path class="kooka-tail" d="M34 62 L20 92 L30 94 L42 66 Z" />
         <ellipse class="kooka-belly" cx="46" cy="50" rx="15" ry="19" />
@@ -44,6 +62,36 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
           <path class="kooka-beak-lo" d="M60 32 L78 33 L60 35 Z" />
         </g>
         <path class="kooka-feet" d="M42 68 L40 74 M50 68 L50 73" />
+      </g>
+    </svg>
+  )}
+  {kind === "tram" && (
+    <svg viewBox="0 0 220 96">
+      <!-- a Melbourne W-class tram, rolling in along the line -->
+      <path class="tram-wire" d="M0 6 H220" />
+      <path class="tram-rail" d="M0 89 H220" />
+      <g class="tram-move">
+        <path class="tram-pole" d="M96 22 L126 6.5" />
+        <path class="tram-roof" d="M22 22 H198 C204 22 206 25 206 28 H14 C14 25 16 22 22 22 Z" />
+        <path class="tram-upper" d="M12 28 H208 C212 28 214 32 214 36 V54 H6 V36 C6 32 8 28 12 28 Z" />
+        <g class="tram-win">
+          <rect x="12" y="32" width="10" height="16" rx="2" />
+          <rect x="28" y="32" width="14" height="16" rx="1.5" /><rect x="46" y="32" width="14" height="16" rx="1.5" />
+          <rect x="64" y="32" width="14" height="16" rx="1.5" /><rect x="82" y="32" width="14" height="16" rx="1.5" />
+          <rect x="124" y="32" width="14" height="16" rx="1.5" /><rect x="142" y="32" width="14" height="16" rx="1.5" />
+          <rect x="160" y="32" width="14" height="16" rx="1.5" /><rect x="178" y="32" width="14" height="16" rx="1.5" />
+          <rect x="198" y="32" width="10" height="16" rx="2" />
+        </g>
+        <path class="tram-lower" d="M6 54 H214 V76 C214 80 211 82 207 82 H13 C9 82 6 80 6 76 Z" />
+        <path class="tram-stripe" d="M6 54 H214 V57 H6 Z" />
+        <rect class="tram-door" x="100" y="31" width="20" height="48" rx="1.5" />
+        <path class="tram-door-line" d="M110 33 V77" />
+        <rect class="tram-sign" x="196" y="23.5" width="12" height="4" rx="1" />
+        <circle class="tram-lamp" cx="212" cy="66" r="2.6" />
+        <g class="tram-wheels">
+          <circle cx="36" cy="84" r="5" /><circle cx="56" cy="84" r="5" />
+          <circle cx="164" cy="84" r="5" /><circle cx="184" cy="84" r="5" />
+        </g>
       </g>
     </svg>
   )}
@@ -143,14 +191,18 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
   .ground-shadow { fill: color-mix(in srgb, var(--ink) 14%, transparent); }
   .branch { fill: none; stroke: #8a6a4c; stroke-width: 5; stroke-linecap: round; }
 
-  /* kangaroo: eastern grey mid-leap, natural colours */
-  .lp-fur { fill: #a2846a; } .lp-back { fill: #937660; } .lp-haunch { fill: #9a7c63; } .lp-arm { fill: #977a61; }
-  .lp-tailtip, .lp-foot, .lp-ear-far { fill: #6f5644; } .lp-belly { fill: #dcc8ae; } .lp-paw { fill: #4f3d31; }
-  .lp-ear { fill: #cfa58b; } .lp-eye { fill: #1d2326; } .lp-nose { fill: #2a2120; }
+  /* kangaroo: eastern grey mid-leap */
+  .kg-fur { fill: #9a8676; } .kg-back { fill: #87735f; } .kg-pale { fill: #e2d6c4; } .kg-shin { fill: #cbbca8; }
+  .kg-dark { fill: #4a3d35; } .kg-arm-far { fill: #7d6a5a; } .kg-ear { fill: #7a6758; } .kg-muzzle { fill: #d3c5b3; }
+  .kg-eye { fill: #1d2326; } .kg-nose { fill: #2a2120; }
   .roo { transform-box: fill-box; transform-origin: 50% 100%; }
   .critter-kangaroo svg { transform: scaleX(-1); }
 
   /* kookaburra */
+  .mag-black { fill: #1f2224; } .mag-white { fill: #f4f3ef; } .mag-beak { fill: #dfe0dc; } .mag-tip { fill: #2a2d2f; }
+  .mag-eye { fill: #9b4a2a; stroke: #1f2224; stroke-width: 0.6; }
+  .mag-feet { stroke: #2a2d2f; stroke-width: 1.8; stroke-linecap: round; }
+  .mag-head { transform-box: fill-box; transform-origin: 30% 90%; }
   .kooka-belly { fill: #f1ebdf; }
   .kooka-wing, .kooka-cap { fill: #7a5a3e; }
   .kooka-tail { fill: #a0603a; }
@@ -161,6 +213,14 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
   .kooka-feet { stroke: #6b6056; stroke-width: 2; stroke-linecap: round; }
   .kooka-head { transform-box: fill-box; transform-origin: 30% 80%; }
 
+  /* Melbourne W-class tram */
+  .tram-wire { stroke: #6b6056; stroke-width: 1; } .tram-rail { stroke: #8d8578; stroke-width: 2; }
+  .tram-pole { stroke: #3a3f40; stroke-width: 2; stroke-linecap: round; }
+  .tram-roof { fill: #cdbf98; } .tram-upper { fill: #e6d9b0; } .tram-lower { fill: #2f6040; } .tram-stripe { fill: #d9b54a; }
+  .tram-win rect { fill: #3b4b4d; } .tram-door { fill: #3b4b4d; } .tram-door-line { stroke: #e6d9b0; stroke-width: 1; }
+  .tram-sign { fill: #f1e7c4; } .tram-lamp { fill: #f4e6a6; } .tram-wheels circle { fill: #2b2f30; }
+  :global(:root[data-theme="dark"]) .tram-win rect, :global(:root[data-theme="dark"]) .tram-door { fill: #f2c86a; }
+  :global(:root[data-theme="dark"]) .tram-lamp { fill: #fff3c4; filter: drop-shadow(0 0 3px #ffe9a0); }
   /* signpost, plus a bucket hat and sunglasses on a rock */
   .sign-post { fill: #8a6a4c; }
   .sign-board { fill: var(--sign); }
@@ -214,6 +274,13 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
   @keyframes roo-away { to { transform: translateX(-110vw); } }
   @keyframes hop { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(2px) scale(1.05, 0.94); } 50% { transform: translateY(-26px) rotate(-8deg); } }
   :global(.stop.here) .kooka-head { animation: laugh 0.28s ease-in-out 8 alternate; }
+  /* the tram rolls in from the right and pulls up at the stop */
+  .tram-move { transform-box: view-box; }
+  :global(.stop.here) .tram-move { animation: tram-in 4s cubic-bezier(.2,.6,.3,1) both; }
+  @keyframes tram-in { from { transform: translateX(240px); } to { transform: translateX(0); } }
+  /* the magpie carols: head back, twice */
+  :global(.stop.here) .mag-head { animation: carol 0.9s ease-in-out 2.4s 2; }
+  @keyframes carol { 40%, 60% { transform: rotate(-16deg); } }
   @keyframes laugh { from { transform: rotate(0); } to { transform: rotate(-14deg); } }
   :global(.stop.here) .glint { animation: glint 1.4s ease-in-out 0.4s 2; }
   @keyframes glint { 50% { opacity: 1; stroke-width: 2; } }
