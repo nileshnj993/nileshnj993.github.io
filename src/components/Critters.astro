@@ -31,12 +31,14 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
         <circle class="kg-eye" cx="103" cy="89" r="2.6" />
         <circle class="kg-nose" cx="85.6" cy="96" r="2" />
         <g class="kg-hind">
-          <path class="kg-legfill" d="M222 80 C232 66 258 68 270 84 C285 102 305 120 325 138 C338 146 352 152 364 160 C369 163 367 168 360 167 C346 164 330 158 316 152 C300 140 280 126 262 116 C248 112 228 110 222 100 C218 94 218 86 222 80 Z" />
-          <path class="kg-foot" d="M332 150 C342 154 354 158 364 160 C369 163 367 168 360 167 C348 165 336 160 326 156 Z" />
+          <path class="kg-legfill" d="M222 80 C232 66 258 68 270 84 C285 102 305 120 324 137 C331 142 331 151 322 154 C306 145 282 128 262 116 C248 112 228 110 222 100 C218 94 218 86 222 80 Z" />
+          <g class="kg-foot">
+            <path class="kg-footfill" d="M316 141 C330 145 347 152 362 158 C371 161 372 168 364 169 C349 168 333 162 319 157 C311 153 310 144 316 141 Z" />
+            <path class="kg-toe" d="M356 156 C362 158 368 160 370 163 C371 167 368 169 363 169 C360 168 357 166 355 163 Z" />
+          </g>
         </g>
         <g class="kg-arm">
           <path class="kg-fur" d="M158 98 C156 112 158 124 162 132 C164 138 171 142 176 139 C173 134 168 130 168 123 C169 114 172 106 174 98 Z" />
-          <path class="kg-paw" d="M162 132 C164 138 171 142 176 139 C173 136 170 133 168 130 Z" />
         </g>
       </g>
     </svg>
@@ -172,14 +174,17 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
   .ground-shadow { fill: color-mix(in srgb, var(--ink) 14%, transparent); }
   .branch { fill: none; stroke: #8a6a4c; stroke-width: 5; stroke-linecap: round; }
 
-  /* kangaroo: eastern grey, one fixed drawing with jointed tail, hind leg and arm */
+  /* kangaroo: eastern grey, one fixed drawing with jointed tail, hind leg, foot and arm */
+  .critter-kangaroo svg { overflow: visible; }
   .kg-fur { fill: url(#kg-fur); } .kg-back { fill: url(#kg-back); } .kg-legfill { fill: url(#kg-leg); }
   .kg-belly { fill: #c9bdae; opacity: .7; } .kg-arm-far, .kg-ear-far { fill: #6f645b; } .kg-ear-in { fill: #5e534a; }
-  .kg-tip, .kg-foot, .kg-paw, .kg-nose { fill: #3d3530; } .kg-eye { fill: #1f1a17; }
-  .critter-kangaroo svg { overflow: visible; }
-  .roo, .kg-tail, .kg-hind, .kg-arm { transform-box: view-box; }
+  .kg-tip { fill: #615449; } .kg-footfill { fill: #b3a697; } .kg-toe { fill: #8e8175; } .kg-nose { fill: #3d3530; } .kg-eye { fill: #1f1a17; }
+  .roo, .kg-tail, .kg-hind, .kg-foot, .kg-arm { transform-box: view-box; }
   .roo { transform-origin: 220px 90px; } .kg-tail { transform-origin: 290px 84px; }
-  .kg-hind { transform-origin: 242px 90px; } .kg-arm { transform-origin: 166px 100px; }
+  .kg-hind { transform-origin: 242px 90px; } .kg-arm { transform-origin: 166px 100px; } .kg-foot { transform-origin: 322px 147px; }
+  /* standing pose until the walker arrives */
+  .roo { transform: translateY(var(--stand-y, 24px)) rotate(22deg); } .kg-hind { transform: rotate(15deg); }
+  .kg-foot { transform: rotate(115deg); } .kg-tail { transform: rotate(-32deg); } .kg-arm { transform: rotate(-15deg); }
 
   /* kookaburra */
   .mag-black { fill: #1f2224; } .mag-white { fill: #f4f3ef; } .mag-beak { fill: #dfe0dc; } .mag-tip { fill: #2a2d2f; }
@@ -243,16 +248,20 @@ const night = ["camp", "flyingfoxes", "snake"].includes(kind);
 
   /* ---- waking up when the walker reaches the stop ---- */
   /* the kangaroo hops off to the left, out of the frame */
-  :global(.stop.here) .critter-kangaroo { animation: roo-away 4.5s cubic-bezier(.45,0,.7,1) 0.8s forwards; }
-  :global(.stop.here) .roo { animation: kg-body 0.54s linear 0.8s 9; }
-  :global(.stop.here) .kg-tail { animation: kg-tail 0.54s linear 0.8s 9; }
-  :global(.stop.here) .kg-hind { animation: kg-hind 0.54s linear 0.8s 9; }
-  :global(.stop.here) .kg-arm { animation: kg-arm 0.54s linear 0.8s 9; }
+  :global(.stop.here) .critter-kangaroo { animation: roo-away 4.5s cubic-bezier(.45,0,.7,1) 1s forwards; }
+  :global(.stop.here) .roo { animation: kg-launch-body 0.32s ease-in 0.8s forwards, kg-body 0.54s linear 1.12s 9; }
+  :global(.stop.here) .kg-tail { animation: kg-launch 0.32s ease-in 0.8s forwards, kg-tail 0.54s linear 1.12s 9; }
+  :global(.stop.here) .kg-hind { animation: kg-launch 0.32s ease-in 0.8s forwards, kg-hind 0.54s linear 1.12s 9; }
+  :global(.stop.here) .kg-foot { animation: kg-launch 0.32s ease-in 0.8s forwards; }
+  :global(.stop.here) .kg-arm { animation: kg-launch 0.32s ease-in 0.8s forwards, kg-arm 0.54s linear 1.12s 9; }
+  /* from standing: crouch a little, then spring into the first leap */
+  @keyframes kg-launch-body { 40% { transform: translateY(32px) rotate(10deg); } to { transform: translateY(0) rotate(0deg); } }
+  @keyframes kg-launch { to { transform: rotate(0deg); } }
   /* angles and bounce measured from nine frames of a real hop */
-  @keyframes kg-body { 11.1% { transform: translateY(0) rotate(-3deg); } 22.2% { transform: translateY(4px) rotate(-5deg); } 33.3% { transform: translateY(7px) rotate(-8deg); } 44.4% { transform: translateY(21px) rotate(-7deg); } 55.6% { transform: translateY(27px) rotate(-2deg); } 66.7% { transform: translateY(27px) rotate(3deg); } 77.8% { transform: translateY(20px) rotate(6deg); } 88.9% { transform: translateY(10px) rotate(5deg); } }
-  @keyframes kg-tail { 11.1% { transform: rotate(-12deg); } 22.2% { transform: rotate(-17deg); } 33.3% { transform: rotate(-34deg); } 44.4% { transform: rotate(-29deg); } 55.6% { transform: rotate(-16deg); } 66.7% { transform: rotate(0deg); } 77.8% { transform: rotate(4deg); } 88.9% { transform: rotate(4deg); } }
-  @keyframes kg-hind { 11.1% { transform: rotate(30deg); } 22.2% { transform: rotate(42deg); } 33.3% { transform: rotate(52deg); } 44.4% { transform: rotate(72deg); } 55.6% { transform: rotate(62deg); } 66.7% { transform: rotate(22deg); } 77.8% { transform: rotate(5deg); } 88.9% { transform: rotate(-4deg); } }
-  @keyframes kg-arm { 11.1% { transform: rotate(5deg); } 22.2% { transform: rotate(10deg); } 33.3% { transform: rotate(15deg); } 44.4% { transform: rotate(20deg); } 55.6% { transform: rotate(10deg); } 66.7% { transform: rotate(0deg); } 77.8% { transform: rotate(-5deg); } 88.9% { transform: rotate(-5deg); } }
+  @keyframes kg-body { 0%, 100% { transform: translateY(0) rotate(0deg); } 11.1% { transform: translateY(0) rotate(-3deg); } 22.2% { transform: translateY(4px) rotate(-5deg); } 33.3% { transform: translateY(7px) rotate(-8deg); } 44.4% { transform: translateY(21px) rotate(-7deg); } 55.6% { transform: translateY(27px) rotate(-2deg); } 66.7% { transform: translateY(27px) rotate(3deg); } 77.8% { transform: translateY(20px) rotate(6deg); } 88.9% { transform: translateY(10px) rotate(5deg); } }
+  @keyframes kg-tail { 0%, 100% { transform: rotate(0deg); } 11.1% { transform: rotate(-12deg); } 22.2% { transform: rotate(-17deg); } 33.3% { transform: rotate(-34deg); } 44.4% { transform: rotate(-29deg); } 55.6% { transform: rotate(-16deg); } 66.7% { transform: rotate(0deg); } 77.8% { transform: rotate(4deg); } 88.9% { transform: rotate(4deg); } }
+  @keyframes kg-hind { 0%, 100% { transform: rotate(0deg); } 11.1% { transform: rotate(30deg); } 22.2% { transform: rotate(42deg); } 33.3% { transform: rotate(52deg); } 44.4% { transform: rotate(72deg); } 55.6% { transform: rotate(62deg); } 66.7% { transform: rotate(22deg); } 77.8% { transform: rotate(5deg); } 88.9% { transform: rotate(-4deg); } }
+  @keyframes kg-arm { 0%, 100% { transform: rotate(0deg); } 11.1% { transform: rotate(5deg); } 22.2% { transform: rotate(10deg); } 33.3% { transform: rotate(15deg); } 44.4% { transform: rotate(20deg); } 55.6% { transform: rotate(10deg); } 66.7% { transform: rotate(0deg); } 77.8% { transform: rotate(-5deg); } 88.9% { transform: rotate(-5deg); } }
   :global(.stop.here) .roo-shadow { opacity: 0; transition: opacity 0.2s 0.8s; }
   @keyframes roo-away { to { transform: translateX(-110vw); } }
   :global(.stop.here) .kooka-head { animation: laugh 0.28s ease-in-out 8 alternate; }
