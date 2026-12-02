@@ -188,6 +188,14 @@ const shelves = [
       for (let k = 0; k < 24; k++) { const mid = (lo + hi) / 2; (line.getPointAtLength(mid).y < y ? (lo = mid) : (hi = mid)); }
       return lo;
     });
+    // turn each arrow to point along the trail where it sits
+    markers.forEach((m, i) => {
+      const icon = m.querySelector<SVGElement>("svg");
+      if (!icon || m.classList.contains("end")) return;
+      const a = line.getPointAtLength(Math.max(0, stopsAt[i] - 3)), b = line.getPointAtLength(Math.min(length, stopsAt[i] + 3));
+      const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI - 90;
+      icon.style.transform = `rotate(${deg.toFixed(1)}deg)`;
+    });
     update();
   }
 

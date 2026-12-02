@@ -2,11 +2,11 @@
 import ThemeToggle from "./ThemeToggle.astro";
 
 const links = [
-  { href: "/", label: "Trailhead", hint: "Home" },
-  { href: "/waypoints/", label: "Waypoints", hint: "Projects" },
-  { href: "/trail-log/", label: "Trail Log", hint: "Writing" },
-  { href: "/about/", label: "About", hint: "My story" },
-  { href: "/say-hi/", label: "Say hi", hint: "Contact" },
+  { href: "/", label: "Home" },
+  { href: "/waypoints/", label: "Projects" },
+  { href: "/trail-log/", label: "Writing" },
+  { href: "/about/", label: "About" },
+  { href: "/say-hi/", label: "Contact" },
 ];
 
 const path = Astro.url.pathname.replace(/\/?$/, "/");
@@ -51,7 +51,6 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
           <li class:list={["board", i % 2 ? "left" : "right"]}>
             <a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>
               <span class="board-label">{l.label}</span>
-              <span class="board-hint">{l.hint}</span>
             </a>
           </li>
         ))}
@@ -157,7 +156,6 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
   .board a[aria-current="page"] { background-image: repeating-linear-gradient(176deg, rgba(255,255,255,0.06) 0 2px, transparent 2px 7px), linear-gradient(var(--eucalypt-deep), var(--eucalypt-deep)); }
   :root[data-theme="dark"] .board a[aria-current="page"] { color: #10181b; }
   .board-label { font-family: var(--font-serif); font-weight: 600; font-size: 1.16rem; }
-  .board-hint { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; }
   .board a:focus-visible { outline-offset: 2px; }
 
   .menu-btn {

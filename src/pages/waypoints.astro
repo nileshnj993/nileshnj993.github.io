@@ -56,10 +56,10 @@ const sideTrails = await Promise.all(
     .map(async (e) => ({ ...e.data, id: e.id, hasMore: !!e.body?.trim() || e.data.links.length > 0, Content: (await render(e)).Content })),
 );
 ---
-<BaseLayout title="Waypoints" description="A few projects Nilesh Jain has built, from AI exposure research to a Chrome extension that reads the terms and conditions for you.">
+<BaseLayout title="Projects" description="A few projects Nilesh Jain has built, from AI exposure research to a Chrome extension that reads the terms and conditions for you.">
   <section class="wrap page-head">
-    <p class="eyebrow">Projects</p>
-    <h1>Waypoints</h1>
+    <p class="eyebrow">Waypoints</p>
+    <h1>Projects</h1>
     <p class="prose lead">
       A few places I've stopped along the way. Open any of them for the story of why I built it and what it taught me.
     </p>
