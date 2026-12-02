@@ -1,4 +1,5 @@
 ---
+import { resumeHref } from "../lib/resume";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection, render } from "astro:content";
 import OffArt from "../components/OffArt.astro";
@@ -112,7 +113,7 @@ const offTrail = await Promise.all(
 
   <section class="wrap resume">
     <p>
-      <a href="/files/Nilesh-Jain-Resume.pdf">Access my resume here <span aria-hidden="true">→</span></a>
+      <a href={resumeHref}>Access my resume here <span aria-hidden="true">→</span></a>
     </p>
   </section>
 </BaseLayout>
