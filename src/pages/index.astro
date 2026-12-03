@@ -1,15 +1,20 @@
 ---
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 // Where he's been, oldest first, for the "What I do" card. Each badge links to the place's website.
-// BADGES = "icons" shows public/icons/<key>.png (Flaticon icons, tinted by CSS; credited in the footer);
+// BADGES = "icons" shows src/assets/badge-icons/<key>.png (Flaticon icons, tinted by CSS; credited in the footer);
 // "logos" uses public/logos/<key>.png instead.
 const BADGES: "icons" | "logos" = "icons";
+// icons are inlined as data URLs so the CSS mask works wherever the page is served from
+const iconFor = (key: string) => {
+  const f = `src/assets/badge-icons/${key}.png`;
+  return existsSync(f) ? `data:image/png;base64,${readFileSync(f).toString("base64")}` : "";
+};
 const logoFor = (key: string) => [".svg", ".png"].map((x) => `/logos/${key}${x}`).find((f) => existsSync(`public${f}`));
 const legs = [
   { key: "sabre", name: "Sabre", what: "Backend engineering", when: "2022 to 2025", url: "https://www.sabre.com/" },
   { key: "unimelb", name: "University of Melbourne", what: "Master's in AI", when: "2025 on", url: "https://www.unimelb.edu.au/" },
   { key: "apollo", name: "Apollo Medical Imaging", what: "AI for stroke care", when: "2025 on", url: "https://www.apollomit.com/" },
-].map((l) => ({ ...l, logo: BADGES === "logos" ? logoFor(l.key) : undefined }));
+].map((l) => ({ ...l, logo: BADGES === "logos" ? logoFor(l.key) : undefined, icon: iconFor(l.key) }));
 import { resumeHref } from "../lib/resume";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PostCard from "../components/PostCard.astro";
@@ -59,7 +64,7 @@ const shelves = [
             {legs.map((l) => (
               <li>
                 <a class="leg" href={l.url} target="_blank" rel="noopener">
-                  <span class="badge">{l.logo ? <img src={l.logo} alt="" /> : <span class="ico" style={`--ico: url(/icons/${l.key}.png)`}></span>}</span>
+                  <span class="badge">{l.logo ? <img src={l.logo} alt="" /> : <span class="ico" style={`--ico: url(${l.icon})`}></span>}</span>
                   <span class="leg-name">{l.name}</span>
                   <span class="leg-what">{l.what}</span>
                   <span class="leg-when">{l.when}</span>
