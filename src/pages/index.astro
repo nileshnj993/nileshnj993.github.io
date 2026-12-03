@@ -1,4 +1,13 @@
 ---
+import { existsSync } from "node:fs";
+// Where he's been, oldest first, for the "What I do" card. Drop a logo into public/logos/<key>.svg (or .png)
+// and it replaces the initials badge.
+const logoFor = (key: string) => [".svg", ".png"].map((x) => `/logos/${key}${x}`).find((f) => existsSync(`public${f}`));
+const legs = [
+  { key: "sabre", mono: "S", name: "Sabre", what: "Backend engineering", when: "2022 to 2025" },
+  { key: "unimelb", mono: "UoM", name: "University of Melbourne", what: "Master's in AI", when: "2025 on" },
+  { key: "apollo", mono: "A", name: "Apollo Medical Imaging", what: "AI for stroke care", when: "2025 on" },
+].map((l) => ({ ...l, logo: logoFor(l.key) }));
 import { resumeHref } from "../lib/resume";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PostCard from "../components/PostCard.astro";
@@ -43,11 +52,17 @@ const shelves = [
         <div class="card">
           <p class="km">0.4 km · First rise</p>
           <h2>What I do</h2>
-          <p>
-            Three years of backend engineering at Sabre, then back to study AI at the University of Melbourne.
-            Now I build deep learning systems at Apollo Medical Imaging that help predict stroke outcomes from CT scans,
-            and the plumbing that gets them running inside hospitals.
-          </p>
+          <p>I build deep learning systems that help predict stroke outcomes from CT scans, and the plumbing that gets them running inside hospitals.</p>
+          <ol class="legs" aria-label="Where I've been">
+            {legs.map((l) => (
+              <li class="leg">
+                <span class="badge">{l.logo ? <img src={l.logo} alt="" /> : <span class="mono">{l.mono}</span>}</span>
+                <span class="leg-name">{l.name}</span>
+                <span class="leg-what">{l.what}</span>
+                <span class="leg-when">{l.when}</span>
+              </li>
+            ))}
+          </ol>
           <a class="more" href="/about/">The whole story <span aria-hidden="true">→</span></a>
         </div>
       </li>
@@ -274,6 +289,23 @@ const shelves = [
     border: 1.5px solid color-mix(in srgb, var(--granite) 45%, transparent);
     background: var(--paper); position: relative; z-index: 1;
     box-shadow: 0 10px 24px -18px rgba(0,0,0,0.45);
+  }
+  /* the three legs of the walk so far, on the "What I do" card */
+  .legs { list-style: none; margin: 16px 0 18px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; position: relative; }
+  .legs::before { content: ""; position: absolute; left: 16%; right: 16%; top: 26px; border-top: 2.5px dotted color-mix(in srgb, var(--ochre) 70%, transparent); }
+  .leg { display: grid; align-content: start; justify-items: center; text-align: center; gap: 2px; position: relative; }
+  .badge { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 6px;
+    background: var(--paper); border: 2px solid color-mix(in srgb, var(--granite) 55%, transparent); overflow: hidden; }
+  .badge img { width: 70%; height: 70%; object-fit: contain; filter: grayscale(1) contrast(1.1); opacity: .85; }
+  .mono { font-family: var(--font-serif); font-weight: 700; font-size: 1rem; color: var(--eucalypt-deep); }
+  .leg-name { font-weight: 700; font-size: 0.95rem; line-height: 1.25; }
+  .leg-what { font-size: 0.88rem; opacity: .8; line-height: 1.3; }
+  .leg-when { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ochre-ink); font-weight: 700; margin-top: 2px; }
+  @media (max-width: 520px) {
+    .legs { grid-template-columns: 1fr; gap: 10px; }
+    .legs::before { left: 25px; right: auto; top: 26px; bottom: 26px; border-top: 0; border-left: 2.5px dotted color-mix(in srgb, var(--ochre) 70%, transparent); }
+    .leg { grid-template-columns: 52px 1fr; justify-items: start; text-align: left; column-gap: 12px; row-gap: 0; }
+    .badge { grid-row: span 3; margin: 0; }
   }
   .card h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 3vw, 1.8rem); }
   .card > p { margin: 0 0 10px; }
