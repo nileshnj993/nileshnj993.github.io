@@ -11,9 +11,9 @@ const iconFor = (key: string) => {
 };
 const logoFor = (key: string) => [".svg", ".png"].map((x) => `/logos/${key}${x}`).find((f) => existsSync(`public${f}`));
 const legs = [
-  { key: "sabre", name: "Sabre", what: "Backend engineering", when: "2022 to 2025", url: "https://www.sabre.com/" },
-  { key: "unimelb", name: "University of Melbourne", what: "Master's in AI", when: "2025 on", url: "https://www.unimelb.edu.au/" },
-  { key: "apollo", name: "Apollo Medical Imaging", what: "AI for stroke care", when: "2025 on", url: "https://www.apollomit.com/" },
+  { key: "sabre", name: "Sabre", what: "Backend engineering", when: "2022–2025", url: "https://www.sabre.com/" },
+  { key: "unimelb", name: "University of Melbourne", what: "Master's in AI", when: "2025–2026", url: "https://www.unimelb.edu.au/" },
+  { key: "apollo", name: "Apollo Medical Imaging", what: "AI for stroke care", when: "2025–2026", url: "https://www.apollomit.com/" },
 ].map((l) => ({ ...l, logo: BADGES === "logos" ? logoFor(l.key) : undefined, icon: iconFor(l.key) }));
 import { resumeHref } from "../lib/resume";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -55,11 +55,14 @@ const shelves = [
     <ol class="wrap stops">
       <li class="stop" id="stop-1">
         <Critters kind="camp" />
-        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20L21 5H3z" /></svg></span>
+        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21L19.5 4.5L12 9L4.5 4.5z" /></svg></span>
         <div class="card">
-          <p class="km">0.4 km · First rise</p>
           <h2>What I do</h2>
-          <p>I build deep learning systems that help predict stroke outcomes from CT scans, and the plumbing that gets them running inside hospitals.</p>
+          <p>
+            Four years into building software, the part I still love most is taking a messy problem and seeing it all the
+            way through to something that works. I'm curious by default, I do my best work alongside good people, and I think
+            most things get better when we work on them together.
+          </p>
           <ol class="legs" aria-label="Where I've been">
             {legs.map((l) => (
               <li>
@@ -79,9 +82,8 @@ const shelves = [
       <li class="stop" id="stop-2">
         <Critters kind="kookaburra" />
         <Critters kind="flyingfoxes" />
-        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20L21 5H3z" /></svg></span>
+        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21L19.5 4.5L12 9L4.5 4.5z" /></svg></span>
         <div class="card">
-          <p class="km">1.2 km · Waypoints</p>
           <h2>Things I've built</h2>
           <ul class="mini">
             <li><strong>Explaining AI exposure.</strong> Why some jobs are more exposed to AI than others. Research, in progress.</li>
@@ -94,9 +96,8 @@ const shelves = [
 
       <li class="stop" id="stop-3">
         <Critters kind="bucket" />
-        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20L21 5H3z" /></svg></span>
+        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21L19.5 4.5L12 9L4.5 4.5z" /></svg></span>
         <div class="card">
-          <p class="km">2.1 km · Trail Log</p>
           <h2>Latest writing</h2>
           {latest.length > 0 ? (
             <div class="posts">{latest.map((p) => <PostCard post={p} />)}</div>
@@ -110,9 +111,8 @@ const shelves = [
       <li class="stop" id="stop-4">
         <Critters kind="kangaroo" />
         <Critters kind="snake" />
-        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20L21 5H3z" /></svg></span>
+        <span class="marker" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21L19.5 4.5L12 9L4.5 4.5z" /></svg></span>
         <div class="card">
-          <p class="km">3.0 km · Creek crossing</p>
           <h2>Out on the tracks</h2>
           {year && (
             <p class="tally">
@@ -134,7 +134,6 @@ const shelves = [
         <li class="stop" id="stop-5">
           <span class="marker end" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6" /></svg></span>
           <div class="card">
-            <p class="km">3.6 km · Rest stop</p>
             <h2>On the bookshelf</h2>
             <div class="shelf">
               {shelves.map(({ label, items }) => (
